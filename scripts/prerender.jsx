@@ -64,7 +64,7 @@ ${alternates}
 <meta property="og:locale" content="${ogLocale}" />
 <meta property="og:locale:alternate" content="${ogAlt}" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/icon.png" type="image/png" />
 <link rel="stylesheet" href="/assets/app.css" />
 <script>${redirectScript(locale)}</script>
 ${jsonLdStr}

@@ -361,7 +361,7 @@ export default function App({ initial }) {
     <div className="app">
       <header className="navbar">
         <a className="brand" href={localizedPath(locale, '/')} aria-label={fmt(t(locale, 'homeAria'), { name: siteName })}>
-          <span className="brand__mark" aria-hidden="true">n</span>
+          <img src="/icon.png" alt="" className="brand__icon" aria-hidden="true" />
           <span className="brand__name">{siteName}</span>
           <span className="brand__domain">{DOMAIN.replace('https://', '')}</span>
         </a>
