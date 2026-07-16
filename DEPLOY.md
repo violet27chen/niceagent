@@ -1,15 +1,17 @@
 # NiceAgent 部署指南
 
-全球 AI Agent 产品导航站（纯静态 SSG，无后端）。本文档覆盖本地开发、Cloudflare Pages 部署、双域名策略与 AI-SEO 校验。
+全球 AI Agent 产品导航站（纯静态 SSG，无后端）。本文档覆盖本地开发、Cloudflare 部署、双域名策略与 AI-SEO 校验。
+
+> **部署形态说明**：本项目通过 `wrangler deploy`（Cloudflare **Workers + Static Assets**）部署——这是 Cloudflare 当前托管静态站点的标准方式。`wrangler.jsonc` 已在仓库根目录，`build` 产出 `dist/` 后由 `wrangler deploy` 上传为静态资源 Worker。下文统称“Cloudflare 部署”。
 
 ---
 
 ## 一、环境要求
 
-- Node.js ≥ 18（构建脚本使用 ESM + 顶层 `await`，Cloudflare Pages 构建环境选 Node 18 即可）
-- npm（或 pnpm / yarn）
-- 一个 GitHub 仓库（用于 Cloudflare Pages 连接）
-- Cloudflare 账号 + 两个域名：
+- Node.js ≥ 18（构建脚本使用 ESM + 顶层 `await`）
+- npm
+- 一个 GitHub 仓库（已推送到 `https://github.com/violet27chen/niceagent`，分支 `main`）
+- Cloudflare 账号 + 两个域名（均需在 Cloudflare 的 DNS 中托管）：
   - 主域名 `niceagent.cloud`（所有 SEO 信号归集于此）
   - 辅助域名 `agent.qiyuan.icu`（301 重定向到主域名，路径保留）
 
@@ -42,47 +44,49 @@ dist/
 
 ---
 
-## 三、Cloudflare Pages 部署（主流程）
+## 三、Cloudflare 部署（Workers + Static Assets）
 
-1. 在 GitHub 创建仓库（如 `niceagent`），把本仓库代码推上去：
-   ```bash
-   git init            # 若尚未初始化（本仓库已 init 并有首次提交）
-   git add .
-   git commit -m "init: NiceAgent static site"
-   git remote add origin git@github.com:<you>/niceagent.git
-   git push -u origin main
-   ```
-2. 登录 Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**。
-3. 选择上述 GitHub 仓库。
-4. 构建设置：
-   - **Build command**：`npm run build`
-   - **Build output directory**：`dist`
-   - **Node.js version**：`18`（或更高）
+本项目以 **Cloudflare Worker + 静态资源（Static Assets）** 部署——这是 Cloudflare 当前托管静态站点的标准方式（即原 “Pages” 形态）。仓库根已包含 `wrangler.jsonc`，部署由 `wrangler deploy` 完成。
+
+1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**（或“导入仓库”）。
+2. 选择 GitHub 仓库 `violet27chen/niceagent`，分支 `main`。
+3. 构建设置：
+   - **Build command**：`npm run build`（产出 `dist/`）
+   - **Deploy command**：`npx wrangler deploy`（读取仓库内 `wrangler.jsonc`，把 `dist/` 部署为静态资源 Worker）
+   - **Node.js version**：`18`
    - **Root directory**：留空（仓库根即项目根）
-5. 点击 **Save and Deploy**。首次构建约 1–2 分钟。
-6. 构建完成后，Cloudflare 会分配一个 `*.pages.dev` 预览地址，先验证页面与 JSON-LD 是否正常。
+4. 保存并部署。Cloudflare 会分配一个 `*.workers.dev` 预览地址，先验证页面与 JSON-LD 是否正常。
 
-> 本项目**无密钥/环境变量**需求（纯静态）。未来启用 `/functions/api/*` 公开 API 时，密钥只放 Cloudflare 环境变量，**绝不**写入前端代码或提交仓库。
+> 本项目**无密钥/环境变量**需求（纯静态）。`wrangler.jsonc` 仅声明静态资源目录 `dist` 与 SPA 回退（`assets.not_found_handling = "single-page-application"`），不含任何密钥。本地也可用 `npm run deploy`（即 `wrangler deploy`）手动部署。
 
 ---
 
 ## 四、双域名与 301 重定向策略
 
-目标：所有 SEO 权重、索引、AI 搜索引擎信号集中在主域名 `niceagent.cloud`；辅助域名 `agent.qiyuan.icu` 仅做 301 跳转。
+目标：所有 SEO 权重、索引、AI 搜索引擎信号集中在主域名 `niceagent.cloud`；辅助域名 `agent.qiyuan.icu` 仅做 301 跳转并保留路径。
 
-`public/_redirects`（已随 `dist/` 部署到 Pages，自动生效）：
+> **重要约束**：Cloudflare Workers Static Assets 的 `_redirects` 解析器**只支持同域（相对）URL**，不支持跨域绝对 URL；且 `/* /index.html 200` 会被判定为重定向死循环。因此本项目的两条规则改用如下方式实现：
+> - **跨域 301**（agent.qiyuan.icu → niceagent.cloud）：用 Cloudflare 控制台的 **Redirect Rule**（见下），不在 `_redirects` 里写绝对 URL。
+> - **SPA / 未知路径回退**：用 `wrangler.jsonc` 的 `assets.not_found_handling = "single-page-application"`（已配置），不再写 `/* /index.html 200`。
+> - `public/_redirects` 当前仅含说明注释，可保持为空或补充分流规则。
 
-```
-https://agent.qiyuan.icu/* https://niceagent.cloud/:splat 301
-/* /index.html 200
-```
+### 在 Cloudflare 控制台配置跨域 301（一次性）
 
-- 第 1 行：辅助域名任意路径 301 跳主域名并**保留路径**（`/category/image` → `https://niceagent.cloud/category/image`）。
-- 第 2 行：SPA / 静态回退，保证深链（如 `/tool/cursor`）可访问。
+1. 进入 **agent.qiyuan.icu** 所在 zone 的 Dashboard → **Rules** → **Redirect Rules**（或 **Bulk Redirects**）。
+2. 新建 **Single Redirect Rule**：
+   - **Rule name**：`agent.qiyuan.icu -> niceagent.cloud`
+   - **When**（表达式）：`(http.host eq "agent.qiyuan.icu")`
+   - **Then**：Dynamic redirect（动态重定向）
+     - **Destination URL**：`concat("https://niceagent.cloud", http.request.uri.path)`
+     - **Status code**：`301`（永久）
+     - **Preserve query string**：开启
+3. 保存并部署规则。
 
-**Cloudflare 自定义域名配置**：
-1. **Custom Domains** 中添加 `niceagent.cloud`，按提示在 DNS 处添加 CNAME 记录并完成证书签发。
-2. 同样添加 `agent.qiyuan.icu`（或在其 DNS 处直接 CNAME 到 Pages 域名）。301 由 `_redirects` 统一处理，无需额外页面规则。
+效果：`https://agent.qiyuan.icu/category/image` → `301` → `https://niceagent.cloud/category/image`（路径与查询参数均保留）。
+
+**自定义域名绑定**：
+1. 在 Worker 的 **Settings → Domains & Routes**（或 **Custom Domains**）中添加 `niceagent.cloud`，按提示在 DNS 处添加记录并完成证书签发。
+2. 同样把 `agent.qiyuan.icu` 也加到该 Worker 的路由 / Domain，使其流量进入本 Worker，再由上面的 Redirect Rule 301 跳走。
 3. 两个域名均开启 **Always Use HTTPS** 与 **Automatic HTTPS Rewrites**。
 
 > 确认：用 `curl -I https://agent.qiyuan.icu/category/image` 应返回 `301` 且 `Location: https://niceagent.cloud/category/image`。
@@ -111,7 +115,7 @@ https://agent.qiyuan.icu/* https://niceagent.cloud/:splat 301
 - `USE_API = false`（默认）：前端直接读取构建时注入的 `window.__NICEAGENT__.data` 与 `/data/links.json`，无需后端。
 - `USE_API = true`：前端改为请求 `/api/tools`、`/api/categories`、`/api/tools/:id`（对应 `functions/api/*`）。
 
-切换时**无需改动任何组件**，只需改 `USE_API` 并部署 Pages Functions。`functions/` 目录已放置读取 `data/links.json` 的示例 Function，且不含任何密钥。
+切换时**无需改动任何组件**，只需改 `USE_API` 并重新部署。当前以 Workers Static Assets 部署，`functions/` 目录（Pages Functions 格式）暂不参与部署；未来启用 API 时，建议改为 Worker 路由（在 `wrangler.jsonc` 中配 `main` 入口处理 `/api/*`，或保留静态资源 + 一个轻量 Worker 脚本）来处理请求，`functions/` 目录已放置读取 `data/links.json` 的示例逻辑可复用，且不含任何密钥。
 
 ---
 
@@ -121,6 +125,7 @@ https://agent.qiyuan.icu/* https://niceagent.cloud/:splat 301
 |------|------|
 | `npm run dev` | 本地开发（自动重建 + 热静态服务，5173） |
 | `npm run build` | 生产构建到 `dist/` |
-| `npm run preview` | 本地预览 `dist/`（4173，最接近 Pages 行为） |
-| `curl -I https://agent.qiyuan.icu/<path>` | 验证 301 重定向 |
+| `npm run preview` | 本地预览 `dist/`（4173，最接近部署行为） |
+| `npm run deploy` | 本地手动部署（`wrangler deploy`，读取 `wrangler.jsonc`） |
+| `curl -I https://agent.qiyuan.icu/<path>` | 验证 301 重定向（需在控制台配 Redirect Rule） |
 | `curl -s https://niceagent.cloud/sitemap.xml \| grep -c '<loc>'` | 校验 sitemap URL 数（应为 66） |
