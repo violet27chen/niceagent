@@ -1,0 +1,41 @@
+import React, { useState, useRef } from 'react';
+import { SearchIcon, CloseIcon } from '../uiIcons';
+
+// Controlled input with 300ms debounce (spec section 5.3).
+export function SearchBox({ onChange }) {
+  const [val, setVal] = useState('');
+  const timer = useRef(null);
+
+  const handle = (e) => {
+    const v = e.target.value;
+    setVal(v);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => onChange(v), 300);
+  };
+
+  const clear = () => {
+    setVal('');
+    if (timer.current) clearTimeout(timer.current);
+    onChange('');
+  };
+
+  return (
+    <div className="search">
+      <SearchIcon className="search__icon" width={18} height={18} />
+      <input
+        className="search__input"
+        type="search"
+        value={val}
+        onChange={handle}
+        placeholder="搜索工具、描述或标签…"
+        aria-label="搜索 AI 工具"
+        autoComplete="off"
+      />
+      {val && (
+        <button type="button" className="search__clear" onClick={clear} aria-label="清除搜索">
+          <CloseIcon width={16} height={16} />
+        </button>
+      )}
+    </div>
+  );
+}

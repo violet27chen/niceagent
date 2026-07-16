@@ -1,0 +1,5 @@
+# Auxiliary domain -> primary domain (301, path preserved)
+https://agent.qiyuan.icu/* https://niceagent.cloud/:splat 301
+
+# SPA fallback for unknown paths
+/* /index.html 200
