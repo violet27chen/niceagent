@@ -23,3 +23,6 @@ scripts/_iconprobe*.mjs
 Thumbs.db
 .idea/
 .vscode/
+
+# WorkBuddy local workspace state (memory notes, etc.)
+.workbuddy/

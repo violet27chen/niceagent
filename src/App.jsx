@@ -9,6 +9,9 @@ import { BrandIcon } from './components/BrandIcon';
 import { MenuIcon, ArrowRightIcon } from './uiIcons';
 import { BRAND_ICONS } from './iconRegistry';
 import { DOMAIN } from './seo';
+import {
+  DEFAULT_LOCALE, pick, t, pricingLabel, fmt, localizedPath, stripLocale
+} from './i18n';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -20,11 +23,7 @@ const SHADOW_HOVER = '0 14px 34px rgba(16,16,31,0.15)';
 const BORDER_REST = '#E5E5EA';
 
 // Placeholder -> replace with the project's source repository.
-const GITHUB_URL = 'https://github.com';
-
-const PRICING_LABEL = {
-  Free: '免费', Freemium: '免费增值', Paid: '付费', Trial: '免费试用'
-};
+const GITHUB_URL = 'https://github.com/violet27chen/niceagent';
 
 function prefersReducedMotion() {
   return (
@@ -34,23 +33,27 @@ function prefersReducedMotion() {
   );
 }
 
-function updateMeta(activeCat, categories, site, count) {
+function updateMeta(locale, activeCat, categories, site, count) {
+  const siteName = pick(site.name, locale);
   let title;
   let desc;
   if (activeCat === 'all') {
-    title = `${site.name} - ${site.tagline}`;
-    desc = site.description;
+    title = `${siteName} - ${pick(site.tagline, locale)}`;
+    desc = pick(site.description, locale);
   } else {
     const cat = categories.find((c) => c.id === activeCat);
-    title = `${cat ? cat.name : site.name} - ${site.name}`;
-    desc = cat ? `${cat.description} 共收录 ${count} 款工具，点击直达官网。` : site.description;
+    const catName = cat ? pick(cat.name, locale) : siteName;
+    title = `${catName} - ${siteName}`;
+    desc = cat
+      ? `${pick(cat.description, locale)} ${fmt(t(locale, 'catCountTpl'), { count })}`
+      : pick(site.description, locale);
   }
   document.title = title;
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute('content', desc);
 }
 
-function DirectoryApp({ initial, query }) {
+function DirectoryApp({ initial, query, locale }) {
   const { site, categories, tools } = initial.data;
   const [activeCat, setActiveCat] = useState(
     initial.view.type === 'category' ? initial.view.id : 'all'
@@ -61,26 +64,30 @@ function DirectoryApp({ initial, query }) {
 
   const counts = useMemo(() => {
     const m = {};
-    for (const t of tools) m[t.category] = (m[t.category] || 0) + 1;
+    for (const tool of tools) m[tool.category] = (m[tool.category] || 0) + 1;
     return m;
   }, [tools]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return tools.filter((t) => {
-      if (activeCat !== 'all' && t.category !== activeCat) return false;
+    return tools.filter((tool) => {
+      if (activeCat !== 'all' && tool.category !== activeCat) return false;
       if (!q) return true;
-      const hay = (t.name + ' ' + t.description + ' ' + t.tags.join(' ')).toLowerCase();
-      return hay.includes(q);
+      const name = pick(tool.name, locale);
+      const desc = pick(tool.description, locale);
+      const tags = (pick(tool.tags, locale) || []).join(' ');
+      return (`${name} ${desc} ${tags}`).toLowerCase().includes(q);
     });
-  }, [tools, activeCat, query]);
+  }, [tools, activeCat, query, locale]);
 
   const activeCategory = activeCat === 'all' ? null : categories.find((c) => c.id === activeCat);
 
   useEffect(() => {
-    const url = activeCat === 'all' ? '/' : `/category/${activeCat}`;
+    const url = activeCat === 'all'
+      ? localizedPath(locale, '/')
+      : localizedPath(locale, `/category/${activeCat}`);
     window.history.pushState({ cat: activeCat }, '', url);
-    updateMeta(activeCat, categories, site, filtered.length);
+    updateMeta(locale, activeCat, categories, site, filtered.length);
   }, [activeCat]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSelect = (id) => {
@@ -151,13 +158,14 @@ function DirectoryApp({ initial, query }) {
 
   return (
     <div className="shell" ref={containerRef}>
-      <aside className={`sidebar${menuOpen ? ' is-open' : ''}`} aria-label="分类侧栏">
+      <aside className={`sidebar${menuOpen ? ' is-open' : ''}`} aria-label={t(locale, 'sidebarAria')}>
         <CategoryNav
           categories={categories}
           active={activeCat}
           counts={counts}
           total={tools.length}
           onSelect={handleSelect}
+          locale={locale}
         />
       </aside>
 
@@ -169,48 +177,48 @@ function DirectoryApp({ initial, query }) {
             type="button"
             className="hero__menu"
             onClick={() => setMenuOpen(true)}
-            aria-label="打开分类菜单"
+            aria-label={t(locale, 'openMenu')}
           >
             <MenuIcon width={20} height={20} />
           </button>
           <div className="hero__text">
             <h1 className="hero__title">
-              {activeCategory ? activeCategory.name : '发现最好的 AI 工具'}
+              {activeCategory ? pick(activeCategory.name, locale) : t(locale, 'heroTitle')}
             </h1>
             <p className="hero__sub">
               {activeCategory
-                ? activeCategory.description
-                : `按场景浏览全球 AI Agent 与智能工具，共 ${tools.length} 款真实在运营的产品。`}
+                ? pick(activeCategory.description, locale)
+                : fmt(t(locale, 'heroSubTpl'), { count: tools.length })}
             </p>
           </div>
           <div className="hero__count">
-            共 <strong>{filtered.length}</strong> 款
+            {t(locale, 'countUnitPre')}<strong>{filtered.length}</strong>{t(locale, 'countUnitPost')}
           </div>
         </header>
 
         <div className="grid" ref={gridRef}>
-          {filtered.map((t) => (
-            <ToolCard key={t.id} tool={t} />
+          {filtered.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} locale={locale} />
           ))}
         </div>
 
         {filtered.length === 0 && (
-          <p className="empty">没有找到匹配的工具，换个关键词试试。</p>
+          <p className="empty">{t(locale, 'emptyResult')}</p>
         )}
       </main>
     </div>
   );
 }
 
-function ToolDetailApp({ initial }) {
-  const { site, categories, tools } = initial.data;
-  const tool = tools.find((t) => t.id === initial.view.id) || null;
+function ToolDetailApp({ initial, locale }) {
+  const { categories, tools } = initial.data;
+  const tool = tools.find((tl) => tl.id === initial.view.id) || null;
   const containerRef = useRef(null);
   const gridRef = useRef(null);
 
   const category = tool ? categories.find((c) => c.id === tool.category) : null;
   const related = tool
-    ? tools.filter((t) => t.category === tool.category && t.id !== tool.id).slice(0, 4)
+    ? tools.filter((tl) => tl.category === tool.category && tl.id !== tool.id).slice(0, 4)
     : [];
 
   useGSAP(
@@ -238,54 +246,66 @@ function ToolDetailApp({ initial }) {
       <div className="shell" ref={containerRef}>
         <main className="main">
           <div className="detail detail--missing">
-            <h1>未找到该工具</h1>
-            <a className="backlink" href="/">← 返回首页</a>
+            <h1>{t(locale, 'notFound')}</h1>
+            <a className="backlink" href={localizedPath(locale, '/')}>← {t(locale, 'backHome')}</a>
           </div>
         </main>
       </div>
     );
   }
 
+  const name = pick(tool.name, locale);
+  const desc = pick(tool.description, locale);
+  const tags = pick(tool.tags, locale) || [];
+  const hasIcon = Boolean(tool.icon);
+
   return (
     <div className="shell" ref={containerRef}>
       <main className="main">
-        <a className="backlink" href={category ? `/category/${category.id}` : '/'}>
-          ← {category ? category.name : '全部工具'}
+        <a
+          className="backlink"
+          href={category ? localizedPath(locale, `/category/${category.id}`) : localizedPath(locale, '/')}
+        >
+          ← {category ? pick(category.name, locale) : t(locale, 'allTools')}
         </a>
 
         <section className="detail">
-          <div className="detail__icon">
-            <BrandIcon name={tool.icon} emoji={tool.emoji} size={72} />
-          </div>
+          {hasIcon && (
+            <div className="detail__icon">
+              <BrandIcon name={tool.icon} size={72} />
+            </div>
+          )}
           <div className="detail__head">
-            <h1 className="detail__name">{tool.name}</h1>
+            <h1 className="detail__name">{name}</h1>
             <div className="detail__rating">
               <span className="card__rating">
                 <span className="card__rating-val">{tool.rating.toFixed(1)}</span>
-                <span className="card__reviews">/ 5 · {tool.reviews.toLocaleString()} 条评价</span>
+                <span className="card__reviews">
+                  {t(locale, 'ratingMid')}{tool.reviews.toLocaleString(locale === 'en' ? 'en-US' : 'zh-CN')}{t(locale, 'reviewsSuffix')}
+                </span>
               </span>
               <span className={`badge badge--${tool.pricing.toLowerCase()}`}>
-                {PRICING_LABEL[tool.pricing] || tool.pricing}
+                {pricingLabel(locale, tool.pricing)}
               </span>
             </div>
           </div>
-          <p className="detail__desc">{tool.description}</p>
+          <p className="detail__desc">{desc}</p>
           <div className="detail__tags">
-            {tool.tags.map((t) => (
-              <span className="tag" key={t}>{t}</span>
+            {tags.map((tg) => (
+              <span className="tag" key={tg}>{tg}</span>
             ))}
           </div>
           <a className="detail__visit" href={tool.url} target="_blank" rel="noopener noreferrer">
-            访问官网 <ArrowRightIcon width={16} height={16} />
+            {t(locale, 'visit')} <ArrowRightIcon width={16} height={16} />
           </a>
         </section>
 
         {related.length > 0 && (
           <>
-            <h2 className="related__title">同类推荐</h2>
+            <h2 className="related__title">{t(locale, 'related')}</h2>
             <div className="grid" ref={gridRef}>
-              {related.map((t) => (
-                <ToolCard key={t.id} tool={t} />
+              {related.map((rt) => (
+                <ToolCard key={rt.id} tool={rt} locale={locale} />
               ))}
             </div>
           </>
@@ -295,24 +315,63 @@ function ToolDetailApp({ initial }) {
   );
 }
 
+function currentAppPath(view) {
+  if (view && view.type === 'category') return `/category/${view.id}`;
+  if (view && view.type === 'tool') return `/tool/${view.id}`;
+  return '/';
+}
+
+function LangSwitch({ locale, view }) {
+  const other = locale === 'zh' ? 'en' : 'zh';
+  const ssrHref = localizedPath(other, currentAppPath(view));
+
+  const go = (target) => (e) => {
+    if (typeof window === 'undefined') return;
+    e.preventDefault();
+    const appPath = stripLocale(window.location.pathname);
+    window.location.href = localizedPath(target, appPath);
+  };
+
+  return (
+    <div className="langswitch" role="group" aria-label="Language">
+      <a
+        className={`langswitch__opt${locale === 'zh' ? ' is-active' : ''}`}
+        href={locale === 'zh' ? undefined : localizedPath('zh', currentAppPath(view))}
+        onClick={locale === 'zh' ? undefined : go('zh')}
+        aria-current={locale === 'zh' ? 'true' : undefined}
+      >中</a>
+      <span className="langswitch__sep" aria-hidden="true">/</span>
+      <a
+        className={`langswitch__opt${locale === 'en' ? ' is-active' : ''}`}
+        href={locale === 'en' ? undefined : ssrHref}
+        onClick={locale === 'en' ? undefined : go('en')}
+        aria-current={locale === 'en' ? 'true' : undefined}
+      >EN</a>
+    </div>
+  );
+}
+
 export default function App({ initial }) {
+  const locale = (initial && initial.locale) || DEFAULT_LOCALE;
   const isTool = initial.view && initial.view.type === 'tool';
   const [query, setQuery] = useState('');
+  const siteName = pick(initial.data.site.name, locale);
 
   return (
     <div className="app">
       <header className="navbar">
-        <a className="brand" href="/" aria-label={`${initial.data.site.name} 首页`}>
-          <span className="brand__mark" aria-hidden="true">N</span>
-          <span className="brand__name">{initial.data.site.name}</span>
+        <a className="brand" href={localizedPath(locale, '/')} aria-label={fmt(t(locale, 'homeAria'), { name: siteName })}>
+          <span className="brand__mark" aria-hidden="true">n</span>
+          <span className="brand__name">{siteName}</span>
           <span className="brand__domain">{DOMAIN.replace('https://', '')}</span>
         </a>
 
         <div className="navbar__search">
-          {!isTool && <SearchBox onChange={setQuery} />}
+          {!isTool && <SearchBox onChange={setQuery} locale={locale} />}
         </div>
 
-        <nav className="navbar__links" aria-label="外部链接">
+        <nav className="navbar__links" aria-label="Site links">
+          <LangSwitch locale={locale} view={initial.view} />
           <a
             className="navbar__github"
             href={GITHUB_URL}
@@ -326,14 +385,14 @@ export default function App({ initial }) {
       </header>
 
       {isTool ? (
-        <ToolDetailApp initial={initial} />
+        <ToolDetailApp initial={initial} locale={locale} />
       ) : (
-        <DirectoryApp initial={initial} query={query} />
+        <DirectoryApp initial={initial} query={query} locale={locale} />
       )}
 
       <footer className="footer">
-        <span>{initial.data.site.name} · 全球 AI Agent 产品导航</span>
-        <span className="footer__domain">主域名 {DOMAIN.replace('https://', '')}（权威来源）</span>
+        <span>{siteName} · {t(locale, 'footerTagline')}</span>
+        <span className="footer__domain">{fmt(t(locale, 'footerDomainTpl'), { domain: DOMAIN.replace('https://', '') })}</span>
       </footer>
     </div>
   );

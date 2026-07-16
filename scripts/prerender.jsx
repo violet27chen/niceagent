@@ -3,9 +3,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { mkdirSync, writeFileSync, readFileSync } from 'fs';
 import { dirname, join } from 'path';
 import App from '../src/App.jsx';
+import { LOCALES, DEFAULT_LOCALE, pick, localizedPath } from '../src/i18n.js';
 import {
-  DOMAIN,
   siteUrl,
+  localizedUrl,
+  altLinks,
   websiteJsonLd,
   faqJsonLd,
   collectionPageJsonLd,
@@ -15,27 +17,56 @@ import {
 
 const data = JSON.parse(readFileSync(join(process.cwd(), 'data', 'links.json'), 'utf8'));
 
-function doc({ title, description, jsonLd, bodyHtml, initial, canonical }) {
+const htmlLang = (locale) => (locale === 'en' ? 'en' : 'zh-Hans');
+
+// First-visit language redirect. Runs before hydration on every page. If the
+// visitor has not chosen a language yet, and their browser prefers the *other*
+// locale, send them to the equivalent URL once. Choice is remembered so it
+// never fights the language switcher afterwards.
+function redirectScript(locale) {
+  return `(function(){try{var K='na_lang';var cur=${JSON.stringify(locale)};` +
+    `var stored=localStorage.getItem(K);if(stored){return;}` +
+    `var langs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];` +
+    `var want='zh';for(var i=0;i<langs.length;i++){var l=String(langs[i]).toLowerCase();` +
+    `if(l.indexOf('zh')===0){want='zh';break;}if(l.indexOf('en')===0){want='en';break;}}` +
+    `if(want===cur){localStorage.setItem(K,cur);return;}` +
+    `localStorage.setItem(K,want);var p=location.pathname;` +
+    `var app=(p==='/en'||p==='/en/')?'/':(p.indexOf('/en/')===0?p.slice(3):p);` +
+    `var target=want==='en'?(app==='/'?'/en/':'/en'+app):app;` +
+    `if(target!==p){location.replace(target+location.search+location.hash);}` +
+    `}catch(e){}})();`;
+}
+
+function doc({ locale, title, description, jsonLd, bodyHtml, initial, canonical, appPath, siteName }) {
   const jsonLdStr = jsonLd
     .map((b) => `<script type="application/ld+json">${JSON.stringify(b)}</script>`)
     .join('\n');
   const initialJson = JSON.stringify(initial).replace(/</g, '\\u003c');
+  const alternates = altLinks(appPath)
+    .map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
+    .join('\n');
+  const ogLocale = locale === 'en' ? 'en_US' : 'zh_CN';
+  const ogAlt = locale === 'en' ? 'zh_CN' : 'en_US';
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="${htmlLang(locale)}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${title}</title>
 <meta name="description" content="${description}" />
 <link rel="canonical" href="${canonical}" />
+${alternates}
 <meta property="og:title" content="${title}" />
 <meta property="og:description" content="${description}" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="${canonical}" />
-<meta property="og:site_name" content="${data.site.name}" />
+<meta property="og:site_name" content="${siteName}" />
+<meta property="og:locale" content="${ogLocale}" />
+<meta property="og:locale:alternate" content="${ogAlt}" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/app.css" />
+<script>${redirectScript(locale)}</script>
 ${jsonLdStr}
 </head>
 <body>
@@ -52,63 +83,92 @@ function write(rel, html) {
   writeFileSync(full, html, 'utf8');
 }
 
+// Where a localized app path is written on disk.
+//   zh "/"                 -> index.html
+//   en "/"                 -> en/index.html
+//   zh "/category/coding"  -> category/coding/index.html
+//   en "/category/coding"  -> en/category/coding/index.html
+function outFile(locale, appPath) {
+  const p = localizedPath(locale, appPath);
+  const clean = p.replace(/^\/+|\/+$/g, '');
+  return clean ? `${clean}/index.html` : 'index.html';
+}
+
 let distDir = process.cwd() + '/dist';
 
 export async function run(outDir) {
   distDir = outDir;
+  let pages = 0;
 
-  // ---- Home ----
-  {
-    const initial = { data, view: { type: 'home' } };
-    const body = renderToStaticMarkup(React.createElement(App, { initial }));
-    const html = doc({
-      title: `${data.site.name} - ${data.site.tagline}`,
-      description: data.site.description,
-      jsonLd: [websiteJsonLd(data.site), faqJsonLd()],
-      bodyHtml: body,
-      initial,
-      canonical: siteUrl('/')
-    });
-    write('index.html', html);
+  for (const locale of LOCALES) {
+    const siteName = pick(data.site.name, locale);
+
+    // ---- Home ----
+    {
+      const initial = { data, locale, view: { type: 'home' } };
+      const body = renderToStaticMarkup(React.createElement(App, { initial }));
+      const html = doc({
+        locale,
+        title: `${siteName} - ${pick(data.site.tagline, locale)}`,
+        description: pick(data.site.description, locale),
+        jsonLd: [websiteJsonLd(data.site, locale), faqJsonLd(locale)],
+        bodyHtml: body,
+        initial,
+        canonical: localizedUrl(locale, '/'),
+        appPath: '/',
+        siteName
+      });
+      write(outFile(locale, '/'), html);
+      pages++;
+    }
+
+    // ---- Categories ----
+    for (const c of data.categories) {
+      const initial = { data, locale, view: { type: 'category', id: c.id } };
+      const body = renderToStaticMarkup(React.createElement(App, { initial }));
+      const inCat = data.tools.filter((t) => t.category === c.id);
+      const html = doc({
+        locale,
+        title: `${pick(c.name, locale)} - ${siteName}`,
+        description: pick(c.description, locale),
+        jsonLd: [collectionPageJsonLd(c, data.site, inCat, locale)],
+        bodyHtml: body,
+        initial,
+        canonical: localizedUrl(locale, `/category/${c.id}`),
+        appPath: `/category/${c.id}`,
+        siteName
+      });
+      write(outFile(locale, `/category/${c.id}`), html);
+      pages++;
+    }
+
+    // ---- Tools ----
+    for (const t of data.tools) {
+      const initial = { data, locale, view: { type: 'tool', id: t.id } };
+      const body = renderToStaticMarkup(React.createElement(App, { initial }));
+      const category = data.categories.find((c) => c.id === t.category);
+      const html = doc({
+        locale,
+        title: `${pick(t.name, locale)} - ${siteName}`,
+        description: pick(t.description, locale),
+        jsonLd: [softwareAppJsonLd(t, data.site, category, locale)],
+        bodyHtml: body,
+        initial,
+        canonical: localizedUrl(locale, `/tool/${t.id}`),
+        appPath: `/tool/${t.id}`,
+        siteName
+      });
+      write(outFile(locale, `/tool/${t.id}`), html);
+      pages++;
+    }
   }
 
-  // ---- Categories ----
-  for (const c of data.categories) {
-    const initial = { data, view: { type: 'category', id: c.id } };
-    const body = renderToStaticMarkup(React.createElement(App, { initial }));
-    const inCat = data.tools.filter((t) => t.category === c.id);
-    const html = doc({
-      title: `${c.name} - ${data.site.name}`,
-      description: c.description,
-      jsonLd: [collectionPageJsonLd(c, data.site, inCat)],
-      bodyHtml: body,
-      initial,
-      canonical: siteUrl(`/category/${c.id}`)
-    });
-    write(`category/${c.id}/index.html`, html);
-  }
-
-  // ---- Tools ----
-  for (const t of data.tools) {
-    const initial = { data, view: { type: 'tool', id: t.id } };
-    const body = renderToStaticMarkup(React.createElement(App, { initial }));
-    const category = data.categories.find((c) => c.id === t.category);
-    const html = doc({
-      title: `${t.name} - ${data.site.name}`,
-      description: t.description,
-      jsonLd: [softwareAppJsonLd(t, data.site, category)],
-      bodyHtml: body,
-      initial,
-      canonical: siteUrl(`/tool/${t.id}`)
-    });
-    write(`tool/${t.id}/index.html`, html);
-  }
-
-  // ---- Sitemap ----
+  // ---- Sitemap (bilingual, with hreflang alternates) ----
   const sitemap = buildSitemap(data.site, data.categories, data.tools);
   write('sitemap.xml', sitemap);
 
+  const perLocale = 1 + data.categories.length + data.tools.length;
   console.log(
-    `Prerendered: 1 home + ${data.categories.length} categories + ${data.tools.length} tools + sitemap.xml`
+    `Prerendered ${pages} pages (${LOCALES.length} locales x ${perLocale}) + sitemap.xml`
   );
 }

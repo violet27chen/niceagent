@@ -1,8 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { SearchIcon, CloseIcon } from '../uiIcons';
+import { t } from '../i18n';
 
 // Controlled input with 300ms debounce (spec section 5.3).
-export function SearchBox({ onChange }) {
+export function SearchBox({ onChange, locale }) {
   const [val, setVal] = useState('');
   const timer = useRef(null);
 
@@ -27,12 +28,12 @@ export function SearchBox({ onChange }) {
         type="search"
         value={val}
         onChange={handle}
-        placeholder="搜索工具、描述或标签…"
-        aria-label="搜索 AI 工具"
+        placeholder={t(locale, 'searchPlaceholder')}
+        aria-label={t(locale, 'searchAria')}
         autoComplete="off"
       />
       {val && (
-        <button type="button" className="search__clear" onClick={clear} aria-label="清除搜索">
+        <button type="button" className="search__clear" onClick={clear} aria-label={t(locale, 'clearSearch')}>
           <CloseIcon width={16} height={16} />
         </button>
       )}

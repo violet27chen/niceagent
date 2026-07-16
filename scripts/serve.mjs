@@ -29,7 +29,7 @@ export function createServer(distDir, port) {
 
       // Resolve safely inside distDir (prevent path traversal).
       const rel = pathname.replace(/^[/\\]+/, '');
-      const filePath = normalize(join(distDir, rel));
+      let filePath = normalize(join(distDir, rel));
       if (!filePath.startsWith(distDir)) {
         res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('403 Forbidden');

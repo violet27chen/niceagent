@@ -1,66 +1,85 @@
 {
   "site": {
-    "name": "NiceAgent",
+    "name": { "zh": "好用的智能体", "en": "niceagent" },
     "domain": "niceagent.cloud",
     "domainAlt": "agent.qiyuan.icu",
-    "tagline": "全球 AI Agent 产品导航",
-    "description": "NiceAgent 收录全球正在活跃运营的 AI Agent 与智能工具，按编程、写作、图像、视频、办公、设计等场景分类，帮助你快速发现、对比并直达最合适的 AI 产品。",
-    "locale": "zh-CN"
+    "tagline": {
+      "zh": "全球 AI Agent 产品导航",
+      "en": "Global AI Agent Directory"
+    },
+    "description": {
+      "zh": "好用的智能体（niceagent）收录全球正在活跃运营的 AI Agent 与智能工具，按编程、写作、图像、视频、办公、设计等场景分类，帮助你快速发现、对比并直达最合适的 AI 产品。",
+      "en": "niceagent curates AI agents and intelligent tools that are actively running worldwide, organized by coding, writing, image, video, office and design, so you can quickly discover, compare and reach the right AI product."
+    }
   },
   "categories": [
     {
       "id": "coding",
-      "name": "编程助手",
+      "name": { "zh": "编程助手", "en": "Coding" },
       "icon": "Code",
-      "emoji": "💻",
-      "description": "面向开发者的 AI 编码助手、智能 IDE 与代码智能体，覆盖补全、重构、测试与自主编程。"
+      "description": {
+        "zh": "面向开发者的 AI 编码助手、智能 IDE 与代码智能体，覆盖补全、重构、测试与自主编程。",
+        "en": "AI coding assistants, smart IDEs and code agents for developers — completion, refactoring, testing and autonomous programming."
+      }
     },
     {
       "id": "writing",
-      "name": "内容创作",
+      "name": { "zh": "内容创作", "en": "Writing" },
       "icon": "Edit",
-      "emoji": "✍️",
-      "description": "对话式 AI、写作助手与答案引擎，覆盖长文撰写、营销文案、研究与知识问答。"
+      "description": {
+        "zh": "对话式 AI、写作助手与答案引擎，覆盖长文撰写、营销文案、研究与知识问答。",
+        "en": "Conversational AI, writing assistants and answer engines for long-form writing, marketing copy, research and Q&A."
+      }
     },
     {
       "id": "image",
-      "name": "图像生成",
+      "name": { "zh": "图像生成", "en": "Image" },
       "icon": "Image",
-      "emoji": "🎨",
-      "description": "从文本或图片生成视觉内容的 AI 模型与平台，覆盖插画、海报、矢量与品牌视觉。"
+      "description": {
+        "zh": "从文本或图片生成视觉内容的 AI 模型与平台，覆盖插画、海报、矢量与品牌视觉。",
+        "en": "AI models and platforms that generate visuals from text or images — illustration, posters, vectors and brand visuals."
+      }
     },
     {
       "id": "video",
-      "name": "视频制作",
+      "name": { "zh": "视频制作", "en": "Video" },
       "icon": "Video",
-      "emoji": "🎬",
-      "description": "文生视频、图生视频与镜头控制工具，覆盖短片、广告与社媒内容的 AI 辅助制作。"
+      "description": {
+        "zh": "文生视频、图生视频与镜头控制工具，覆盖短片、广告与社媒内容的 AI 辅助制作。",
+        "en": "Text-to-video, image-to-video and camera-control tools for AI-assisted shorts, ads and social content."
+      }
     },
     {
       "id": "office",
-      "name": "办公效率",
+      "name": { "zh": "办公效率", "en": "Office" },
       "icon": "Briefcase",
-      "emoji": "📊",
-      "description": "嵌入文档、会议与协作工具的 AI 智能体，覆盖纪要、转录、任务与跨应用检索。"
+      "description": {
+        "zh": "嵌入文档、会议与协作工具的 AI 智能体，覆盖纪要、转录、任务与跨应用检索。",
+        "en": "AI agents embedded in docs, meetings and collaboration tools — summaries, transcription, tasks and cross-app search."
+      }
     },
     {
       "id": "design",
-      "name": "设计工具",
+      "name": { "zh": "设计工具", "en": "Design" },
       "icon": "Design",
-      "emoji": "🖌️",
-      "description": "AI 辅助的 UI、品牌与平面设计工具，覆盖线框、配色、Logo 与原型生成。"
+      "description": {
+        "zh": "AI 辅助的 UI、品牌与平面设计工具，覆盖线框、配色、Logo 与原型生成。",
+        "en": "AI-assisted UI, brand and graphic design tools — wireframes, palettes, logos and prototype generation."
+      }
     }
   ],
   "tools": [
     {
       "id": "cursor",
       "name": "Cursor",
-      "description": "基于 VS Code 深度定制的 AI 代码编辑器，原生集成 Claude 与 GPT 系列模型。支持多文件上下文理解、Agent 模式自主重构代码库、内联对话与 Tab 智能补全，被开发者广泛用于快速原型开发。",
+      "description": {
+        "zh": "基于 VS Code 深度定制的 AI 代码编辑器，原生集成 Claude 与 GPT 系列模型。支持多文件上下文理解、Agent 模式自主重构代码库、内联对话与 Tab 智能补全，被开发者广泛用于快速原型开发。",
+        "en": "An AI code editor built on VS Code with native Claude and GPT integration. It offers multi-file context, an Agent mode that refactors whole codebases, inline chat and Tab completion, widely used for fast prototyping."
+      },
       "url": "https://cursor.com",
       "category": "coding",
       "icon": "Cursor",
-      "emoji": "💻",
-      "tags": ["AI IDE", "代码补全", "Agent"],
+      "tags": { "zh": ["AI IDE", "代码补全", "Agent"], "en": ["AI IDE", "Completion", "Agent"] },
       "pricing": "Freemium",
       "rating": 4.8,
       "reviews": 12800
@@ -68,12 +87,14 @@
     {
       "id": "github-copilot",
       "name": "GitHub Copilot",
-      "description": "GitHub 官方 AI 结对编程助手，深度嵌入 VS Code、JetBrains 等主流 IDE。提供整行与整函数补全、对话式 Copilot Chat、跨文件编辑与 PR 摘要，依托微软与 OpenAI 模型为团队提供统一编码加速。",
+      "description": {
+        "zh": "GitHub 官方 AI 结对编程助手，深度嵌入 VS Code、JetBrains 等主流 IDE。提供整行与整函数补全、对话式 Copilot Chat、跨文件编辑与 PR 摘要，依托微软与 OpenAI 模型为团队提供统一编码加速。",
+        "en": "GitHub's official AI pair programmer, embedded in VS Code, JetBrains and more. It delivers line and function completion, Copilot Chat, cross-file edits and PR summaries, backed by Microsoft and OpenAI models."
+      },
       "url": "https://github.com/features/copilot",
       "category": "coding",
       "icon": "Github",
-      "emoji": "🤖",
-      "tags": ["代码补全", "IDE", "Copilot"],
+      "tags": { "zh": ["代码补全", "IDE", "Copilot"], "en": ["Completion", "IDE", "Copilot"] },
       "pricing": "Paid",
       "rating": 4.6,
       "reviews": 36200
@@ -81,12 +102,14 @@
     {
       "id": "claude-code",
       "name": "Claude Code",
-      "description": "Anthropic 推出的终端 AI 编程智能体，直接在你的代码库中运行。可读取文件、执行命令、运行测试并自主提交更改，擅长大规模重构、Bug 定位与多步骤工程任务，将推理能力带入真实开发工作流。",
+      "description": {
+        "zh": "Anthropic 推出的终端 AI 编程智能体，直接在你的代码库中运行。可读取文件、执行命令、运行测试并自主提交更改，擅长大规模重构、Bug 定位与多步骤工程任务，将推理能力带入真实开发工作流。",
+        "en": "Anthropic's terminal-based coding agent that runs directly in your repo. It reads files, executes commands, runs tests and commits changes autonomously, excelling at large refactors, bug hunting and multi-step engineering."
+      },
       "url": "https://claude.ai/claude-code",
       "category": "coding",
       "icon": "Anthropic",
-      "emoji": "🧠",
-      "tags": ["终端智能体", "重构", "Claude"],
+      "tags": { "zh": ["终端智能体", "重构", "Claude"], "en": ["Terminal Agent", "Refactor", "Claude"] },
       "pricing": "Paid",
       "rating": 4.7,
       "reviews": 8900
@@ -94,12 +117,14 @@
     {
       "id": "windsurf",
       "name": "Windsurf",
-      "description": "前身 Codeium 的 AI 原生 IDE，主打 Cascade 代理引擎。支持复杂多文件编辑、命令理解与项目级上下文记忆，提供免费额度与流畅补全体验，是 Cursor 之外最受关注的 AI 编程环境之一。",
+      "description": {
+        "zh": "前身 Codeium 的 AI 原生 IDE，主打 Cascade 代理引擎。支持复杂多文件编辑、命令理解与项目级上下文记忆，提供免费额度与流畅补全体验，是 Cursor 之外最受关注的 AI 编程环境之一。",
+        "en": "An AI-native IDE (formerly Codeium) powered by the Cascade agent engine. It handles complex multi-file edits, command understanding and project-level memory, with a generous free tier and smooth completion."
+      },
       "url": "https://windsurf.com",
       "category": "coding",
-      "icon": "Codeium",
-      "emoji": "🌊",
-      "tags": ["AI IDE", "Cascade", "Agent"],
+      "icon": "",
+      "tags": { "zh": ["AI IDE", "Cascade", "Agent"], "en": ["AI IDE", "Cascade", "Agent"] },
       "pricing": "Freemium",
       "rating": 4.5,
       "reviews": 7400
@@ -107,12 +132,14 @@
     {
       "id": "replit-agent",
       "name": "Replit Agent",
-      "description": "云端 IDE Replit 内置的 AI 智能体，可用自然语言从零搭建全栈应用并自动部署。覆盖数据库、后端、前端与托管，适合快速验证想法与原型，让非专业开发者也能在浏览器中完成产品级构建。",
+      "description": {
+        "zh": "云端 IDE Replit 内置的 AI 智能体，可用自然语言从零搭建全栈应用并自动部署。覆盖数据库、后端、前端与托管，适合快速验证想法与原型，让非专业开发者也能在浏览器中完成产品级构建。",
+        "en": "The AI agent inside Replit's cloud IDE that builds full-stack apps from natural language and deploys them automatically. It spans database, backend, frontend and hosting for fast prototyping in the browser."
+      },
       "url": "https://replit.com",
       "category": "coding",
       "icon": "Replit",
-      "emoji": "🔁",
-      "tags": ["全栈", "云端 IDE", "部署"],
+      "tags": { "zh": ["全栈", "云端 IDE", "部署"], "en": ["Full-stack", "Cloud IDE", "Deploy"] },
       "pricing": "Freemium",
       "rating": 4.3,
       "reviews": 6100
@@ -120,12 +147,14 @@
     {
       "id": "cline",
       "name": "Cline",
-      "description": "开源的 VS Code AI 编程助手，完全本地可控、透明可读。通过计划-执行模式操作文件与终端，支持接入任意兼容 OpenAI 的模型与自定义 API，强调隐私与可审计性，是自建编码智能体的热门选择。",
+      "description": {
+        "zh": "开源的 VS Code AI 编程助手，完全本地可控、透明可读。通过计划-执行模式操作文件与终端，支持接入任意兼容 OpenAI 的模型与自定义 API，强调隐私与可审计性，是自建编码智能体的热门选择。",
+        "en": "An open-source VS Code coding assistant that is fully local and transparent. Using a plan-and-execute loop over files and the terminal, it connects to any OpenAI-compatible model, prioritizing privacy and auditability."
+      },
       "url": "https://cline.bot",
       "category": "coding",
       "icon": "Cline",
-      "emoji": "🛠️",
-      "tags": ["开源", "隐私", "自主编辑"],
+      "tags": { "zh": ["开源", "隐私", "自主编辑"], "en": ["Open-source", "Privacy", "Autonomous"] },
       "pricing": "Free",
       "rating": 4.6,
       "reviews": 4200
@@ -133,12 +162,14 @@
     {
       "id": "aider",
       "name": "Aider",
-      "description": "面向终端的 Git 原生 AI 结对程序员，专注将改动精确提交到版本库。支持多种主流模型、语音输入与地图模式可视化编辑，擅长在已有代码库中进行可控、可回溯的增量修改。",
+      "description": {
+        "zh": "面向终端的 Git 原生 AI 结对程序员，专注将改动精确提交到版本库。支持多种主流模型、语音输入与地图模式可视化编辑，擅长在已有代码库中进行可控、可回溯的增量修改。",
+        "en": "A terminal-first, Git-native AI pair programmer focused on committing precise changes to your repo. It supports many models, voice input and repo-map editing for controllable, traceable incremental changes."
+      },
       "url": "https://aider.chat",
       "category": "coding",
-      "icon": "Aider",
-      "emoji": "💬",
-      "tags": ["Git", "终端", "增量修改"],
+      "icon": "",
+      "tags": { "zh": ["Git", "终端", "增量修改"], "en": ["Git", "Terminal", "Incremental"] },
       "pricing": "Free",
       "rating": 4.5,
       "reviews": 3300
@@ -146,12 +177,14 @@
     {
       "id": "codex",
       "name": "OpenAI Codex",
-      "description": "OpenAI 推出的云端编码智能体，可在隔离环境中自主完成任务：修复 Issue、编写功能、运行测试并生成 PR。基于 codex-cli 在本地驱动，适合将重复性工程任务委托给模型异步处理。",
+      "description": {
+        "zh": "OpenAI 推出的云端编码智能体，可在隔离环境中自主完成任务：修复 Issue、编写功能、运行测试并生成 PR。基于 codex-cli 在本地驱动，适合将重复性工程任务委托给模型异步处理。",
+        "en": "OpenAI's cloud coding agent that works autonomously in a sandbox — fixing issues, writing features, running tests and opening PRs. Driven locally via codex-cli, it is ideal for delegating repetitive engineering async."
+      },
       "url": "https://openai.com/codex",
       "category": "coding",
       "icon": "OpenAI",
-      "emoji": "⚡",
-      "tags": ["云端智能体", "PR", "自动化"],
+      "tags": { "zh": ["云端智能体", "PR", "自动化"], "en": ["Cloud Agent", "PR", "Automation"] },
       "pricing": "Paid",
       "rating": 4.4,
       "reviews": 2900
@@ -159,12 +192,14 @@
     {
       "id": "zed",
       "name": "Zed",
-      "description": "高性能开源协作代码编辑器，内置 AI 助手支持多模型对话与编辑。以 Rust 构建、启动极快，提供团队实时协作与 Agent 面板，将低延迟编辑体验与现代 AI 能力结合。",
+      "description": {
+        "zh": "高性能开源协作代码编辑器，内置 AI 助手支持多模型对话与编辑。以 Rust 构建、启动极快，提供团队实时协作与 Agent 面板，将低延迟编辑体验与现代 AI 能力结合。",
+        "en": "A high-performance, open-source collaborative code editor with a built-in AI assistant for multi-model chat and edits. Written in Rust for instant startup, it pairs real-time collaboration with a modern agent panel."
+      },
       "url": "https://zed.dev",
       "category": "coding",
-      "icon": "Zed",
-      "emoji": "⚡",
-      "tags": ["协作", "Rust", "开源"],
+      "icon": "",
+      "tags": { "zh": ["协作", "Rust", "开源"], "en": ["Collaboration", "Rust", "Open-source"] },
       "pricing": "Freemium",
       "rating": 4.4,
       "reviews": 3100
@@ -172,12 +207,14 @@
     {
       "id": "tabnine",
       "name": "Tabnine",
-      "description": "注重隐私与合规的 AI 代码补全工具，支持全行与整块补全、本地与私有云部署。提供团队个性化模型与零数据外传选项，深受对代码安全敏感的企业与受监管行业青睐。",
+      "description": {
+        "zh": "注重隐私与合规的 AI 代码补全工具，支持全行与整块补全、本地与私有云部署。提供团队个性化模型与零数据外传选项，深受对代码安全敏感的企业与受监管行业青睐。",
+        "en": "A privacy- and compliance-focused AI completion tool supporting whole-line and block completion, with local or private-cloud deployment. Its personalized models and zero-retention options suit regulated enterprises."
+      },
       "url": "https://www.tabnine.com",
       "category": "coding",
-      "icon": "Tabnine",
-      "emoji": "✨",
-      "tags": ["补全", "私有部署", "合规"],
+      "icon": "",
+      "tags": { "zh": ["补全", "私有部署", "合规"], "en": ["Completion", "Self-hosted", "Compliance"] },
       "pricing": "Freemium",
       "rating": 4.2,
       "reviews": 5200
@@ -185,12 +222,14 @@
     {
       "id": "chatgpt",
       "name": "ChatGPT",
-      "description": "OpenAI 的旗舰对话式 AI，集成了 GPT-4o 与推理模型，支持联网、文件分析、图像生成与自定义 GPTs。从写作润色到复杂任务规划，已成为数亿用户日常创作与工作的通用入口。",
+      "description": {
+        "zh": "OpenAI 的旗舰对话式 AI，集成了 GPT-4o 与推理模型，支持联网、文件分析、图像生成与自定义 GPTs。从写作润色到复杂任务规划，已成为数亿用户日常创作与工作的通用入口。",
+        "en": "OpenAI's flagship conversational AI with GPT-4o and reasoning models, supporting web browsing, file analysis, image generation and custom GPTs. From editing to complex planning, it is a daily hub for hundreds of millions."
+      },
       "url": "https://chatgpt.com",
       "category": "writing",
       "icon": "OpenAI",
-      "emoji": "💬",
-      "tags": ["对话", "GPT", "通用助手"],
+      "tags": { "zh": ["对话", "GPT", "通用助手"], "en": ["Chat", "GPT", "Assistant"] },
       "pricing": "Freemium",
       "rating": 4.7,
       "reviews": 98200
@@ -198,12 +237,14 @@
     {
       "id": "claude",
       "name": "Claude",
-      "description": "Anthropic 出品的对话 AI，以长上下文、严谨推理与温和表达著称。擅长长文写作、文档分析与代码任务，Artifacts 功能可独立渲染代码与图表，是内容创作者与知识工作者的常用助手。",
+      "description": {
+        "zh": "Anthropic 出品的对话 AI，以长上下文、严谨推理与温和表达著称。擅长长文写作、文档分析与代码任务，Artifacts 功能可独立渲染代码与图表，是内容创作者与知识工作者的常用助手。",
+        "en": "Anthropic's conversational AI known for long context, rigorous reasoning and a measured tone. It excels at long-form writing, document analysis and code, with Artifacts rendering code and charts in a side panel."
+      },
       "url": "https://claude.ai",
       "category": "writing",
       "icon": "Anthropic",
-      "emoji": "🧠",
-      "tags": ["长上下文", "写作", "Artifacts"],
+      "tags": { "zh": ["长上下文", "写作", "Artifacts"], "en": ["Long context", "Writing", "Artifacts"] },
       "pricing": "Freemium",
       "rating": 4.7,
       "reviews": 71500
@@ -211,12 +252,14 @@
     {
       "id": "gemini",
       "name": "Gemini",
-      "description": "Google 的多模态 AI 助手，深度整合搜索、邮箱与办公套件。支持超长上下文、实时语音与图像理解，适合需要跨 Google 生态协作的创作与检索场景。",
+      "description": {
+        "zh": "Google 的多模态 AI 助手，深度整合搜索、邮箱与办公套件。支持超长上下文、实时语音与图像理解，适合需要跨 Google 生态协作的创作与检索场景。",
+        "en": "Google's multimodal AI assistant, deeply integrated with Search, Gmail and Workspace. It supports very long context, live voice and image understanding, ideal for creation and research across the Google ecosystem."
+      },
       "url": "https://gemini.google.com",
       "category": "writing",
-      "icon": "Google",
-      "emoji": "🔷",
-      "tags": ["多模态", "Google", "搜索"],
+      "icon": "Gemini",
+      "tags": { "zh": ["多模态", "Google", "搜索"], "en": ["Multimodal", "Google", "Search"] },
       "pricing": "Freemium",
       "rating": 4.5,
       "reviews": 54300
@@ -224,12 +267,14 @@
     {
       "id": "jasper",
       "name": "Jasper",
-      "description": "面向营销团队的 AI 写作平台，提供品牌语气管理、营销模板与多语言输出。覆盖广告文案、博客与社媒内容，内置合规与工作流，帮助企业规模化产出一致风格的商业内容。",
+      "description": {
+        "zh": "面向营销团队的 AI 写作平台，提供品牌语气管理、营销模板与多语言输出。覆盖广告文案、博客与社媒内容，内置合规与工作流，帮助企业规模化产出一致风格的商业内容。",
+        "en": "An AI writing platform for marketing teams with brand-voice management, templates and multilingual output. Covering ads, blogs and social content, its built-in workflows help enterprises scale on-brand content."
+      },
       "url": "https://www.jasper.ai",
       "category": "writing",
-      "icon": "Jasper",
-      "emoji": "📝",
-      "tags": ["营销", "品牌语气", "团队"],
+      "icon": "",
+      "tags": { "zh": ["营销", "品牌语气", "团队"], "en": ["Marketing", "Brand voice", "Teams"] },
       "pricing": "Paid",
       "rating": 4.3,
       "reviews": 9800
@@ -237,12 +282,14 @@
     {
       "id": "copy-ai",
       "name": "Copy.ai",
-      "description": "以营销文案起家的 AI 写作工具，近年扩展为 Go-to-Market 工作流平台。提供邮件、社媒与产品描述生成，并支持自动化销售流程，帮助增长团队用更少人力完成内容生产。",
+      "description": {
+        "zh": "以营销文案起家的 AI 写作工具，近年扩展为 Go-to-Market 工作流平台。提供邮件、社媒与产品描述生成，并支持自动化销售流程，帮助增长团队用更少人力完成内容生产。",
+        "en": "An AI writing tool that started with marketing copy and grew into a go-to-market workflow platform. It generates emails, social posts and product copy while automating sales processes for lean growth teams."
+      },
       "url": "https://www.copy.ai",
       "category": "writing",
-      "icon": "CopyAi",
-      "emoji": "🪄",
-      "tags": ["文案", "GTM", "自动化"],
+      "icon": "",
+      "tags": { "zh": ["文案", "GTM", "自动化"], "en": ["Copywriting", "GTM", "Automation"] },
       "pricing": "Freemium",
       "rating": 4.2,
       "reviews": 7600
@@ -250,12 +297,14 @@
     {
       "id": "perplexity",
       "name": "Perplexity",
-      "description": "对话式答案引擎，以实时联网检索与引用来源著称。Focus 模式可限定学术、视频或社交来源，适合研究型写作与事实核查，让用户在不离开对话的情况下获取可溯源答案。",
+      "description": {
+        "zh": "对话式答案引擎，以实时联网检索与引用来源著称。Focus 模式可限定学术、视频或社交来源，适合研究型写作与事实核查，让用户在不离开对话的情况下获取可溯源答案。",
+        "en": "A conversational answer engine known for live web search and cited sources. Focus modes can restrict results to academic, video or social sources, making it great for research writing and fact-checking."
+      },
       "url": "https://www.perplexity.ai",
       "category": "writing",
       "icon": "Perplexity",
-      "emoji": "🔎",
-      "tags": ["答案引擎", "检索", "引用"],
+      "tags": { "zh": ["答案引擎", "检索", "引用"], "en": ["Answer engine", "Search", "Citations"] },
       "pricing": "Freemium",
       "rating": 4.6,
       "reviews": 41800
@@ -263,12 +312,14 @@
     {
       "id": "poe",
       "name": "Poe",
-      "description": "Quora 推出的多模型聚合客户端，一站式接入 Claude、GPT、Gemini 与众多社区机器人。支持创建自定义 Bot、批量对话与本地应用，是体验不同模型能力的便捷入口。",
+      "description": {
+        "zh": "Quora 推出的多模型聚合客户端，一站式接入 Claude、GPT、Gemini 与众多社区机器人。支持创建自定义 Bot、批量对话与本地应用，是体验不同模型能力的便捷入口。",
+        "en": "Quora's multi-model aggregator that provides one-stop access to Claude, GPT, Gemini and many community bots. It supports custom bots, parallel chats and native apps, a convenient way to compare models."
+      },
       "url": "https://poe.com",
       "category": "writing",
       "icon": "Poe",
-      "emoji": "🐦",
-      "tags": ["聚合", "多模型", "Bot"],
+      "tags": { "zh": ["聚合", "多模型", "Bot"], "en": ["Aggregator", "Multi-model", "Bots"] },
       "pricing": "Freemium",
       "rating": 4.4,
       "reviews": 22300
@@ -276,12 +327,14 @@
     {
       "id": "kimi",
       "name": "Kimi",
-      "description": "月之暗面出品的国产长上下文 AI 助手，以超长文档解析与中文理解见长。支持大文件上传、联网搜索与深度思考，在长文写作、资料整理与学术辅助场景广受欢迎。",
+      "description": {
+        "zh": "月之暗面出品的国产长上下文 AI 助手，以超长文档解析与中文理解见长。支持大文件上传、联网搜索与深度思考，在长文写作、资料整理与学术辅助场景广受欢迎。",
+        "en": "A long-context AI assistant by Moonshot AI, strong at parsing very long documents and understanding Chinese. With large file uploads, web search and deep thinking, it shines at long-form writing and research."
+      },
       "url": "https://kimi.moonshot.cn",
       "category": "writing",
       "icon": "Moonshot",
-      "emoji": "🌙",
-      "tags": ["长文档", "中文", "搜索"],
+      "tags": { "zh": ["长文档", "中文", "搜索"], "en": ["Long docs", "Chinese", "Search"] },
       "pricing": "Freemium",
       "rating": 4.5,
       "reviews": 33600
@@ -289,25 +342,29 @@
     {
       "id": "deepseek",
       "name": "DeepSeek",
-      "description": "国产开源大模型公司，以高性价比推理模型出圈。DeepSeek-Chat 与 R1 在代码与数学上表现突出，提供开放 API 与本地部署，成为开发者与研究者低成本使用前沿模型的首选。",
+      "description": {
+        "zh": "国产开源大模型公司，以高性价比推理模型出圈。DeepSeek-Chat 与 R1 在代码与数学上表现突出，提供开放 API 与本地部署，成为开发者与研究者低成本使用前沿模型的首选。",
+        "en": "An open-source LLM company famous for cost-efficient reasoning models. DeepSeek-Chat and R1 excel at code and math, and with an open API and local deployment they are a top low-cost choice for developers."
+      },
       "url": "https://www.deepseek.com",
       "category": "writing",
       "icon": "DeepSeek",
-      "emoji": "🐋",
-      "tags": ["开源", "推理", "高性价比"],
+      "tags": { "zh": ["开源", "推理", "高性价比"], "en": ["Open-source", "Reasoning", "Cost-efficient"] },
       "pricing": "Freemium",
       "rating": 4.6,
       "reviews": 28900
     },
     {
       "id": "yuanbao",
-      "name": "腾讯元宝",
-      "description": "腾讯推出的 AI 助手，整合混元大模型与微信生态。支持文档问答、AI 搜索与多模态创作，在中文场景与办公协同上深度优化，是国产大模型应用的重要入口。",
+      "name": { "zh": "腾讯元宝", "en": "Tencent Yuanbao" },
+      "description": {
+        "zh": "腾讯推出的 AI 助手，整合混元大模型与微信生态。支持文档问答、AI 搜索与多模态创作，在中文场景与办公协同上深度优化，是国产大模型应用的重要入口。",
+        "en": "Tencent's AI assistant combining the Hunyuan model with the WeChat ecosystem. It supports document Q&A, AI search and multimodal creation, deeply tuned for Chinese use cases and office collaboration."
+      },
       "url": "https://yuanbao.tencent.com",
       "category": "writing",
       "icon": "Tencent",
-      "emoji": "🐧",
-      "tags": ["中文", "混元", "微信生态"],
+      "tags": { "zh": ["中文", "混元", "微信生态"], "en": ["Chinese", "Hunyuan", "WeChat"] },
       "pricing": "Freemium",
       "rating": 4.3,
       "reviews": 15400
@@ -315,12 +372,14 @@
     {
       "id": "midjourney",
       "name": "Midjourney",
-      "description": "以艺术质感著称的 AI 图像生成服务，v6 与风格参考带来极高可控性。通过网页端操作，擅长概念艺术、摄影级人像与风格化插画，是设计师与艺术家的主流创作工具。",
+      "description": {
+        "zh": "以艺术质感著称的 AI 图像生成服务，v6 与风格参考带来极高可控性。通过网页端操作，擅长概念艺术、摄影级人像与风格化插画，是设计师与艺术家的主流创作工具。",
+        "en": "An AI image service renowned for artistic quality, with v6 and style references offering high control. Accessible on the web, it excels at concept art, photoreal portraits and stylized illustration."
+      },
       "url": "https://www.midjourney.com",
       "category": "image",
       "icon": "Midjourney",
-      "emoji": "🎨",
-      "tags": ["艺术", "概念图", "风格化"],
+      "tags": { "zh": ["艺术", "概念图", "风格化"], "en": ["Art", "Concept", "Stylized"] },
       "pricing": "Paid",
       "rating": 4.7,
       "reviews": 47600
@@ -328,12 +387,14 @@
     {
       "id": "dall-e",
       "name": "DALL·E 3",
-      "description": "OpenAI 的图像生成模型，深度集成 ChatGPT，以精准理解自然语言提示与连贯文字渲染见长。适合插画、概念图与营销视觉，凭语义一致性降低出图门槛。",
+      "description": {
+        "zh": "OpenAI 的图像生成模型，深度集成 ChatGPT，以精准理解自然语言提示与连贯文字渲染见长。适合插画、概念图与营销视觉，凭语义一致性降低出图门槛。",
+        "en": "OpenAI's image model, deeply integrated with ChatGPT, known for precise prompt understanding and coherent text rendering. It suits illustration, concept art and marketing visuals with strong semantic consistency."
+      },
       "url": "https://openai.com/dall-e",
       "category": "image",
       "icon": "OpenAI",
-      "emoji": "🖼️",
-      "tags": ["文生图", "GPT", "文字渲染"],
+      "tags": { "zh": ["文生图", "GPT", "文字渲染"], "en": ["Text-to-image", "GPT", "Text rendering"] },
       "pricing": "Paid",
       "rating": 4.4,
       "reviews": 33100
@@ -341,12 +402,14 @@
     {
       "id": "stable-diffusion",
       "name": "Stable Diffusion",
-      "description": "开源图像生成模型的代表，SDXL 与后续版本支持本地部署与自由微调。庞大的生态涵盖 ControlNet、LoRA 与各类前端，是开发者与研究者构建自定义图像管线的基础。",
+      "description": {
+        "zh": "开源图像生成模型的代表，SDXL 与后续版本支持本地部署与自由微调。庞大的生态涵盖 ControlNet、LoRA 与各类前端，是开发者与研究者构建自定义图像管线的基础。",
+        "en": "The flagship open-source image model; SDXL and later versions support local deployment and free fine-tuning. Its huge ecosystem of ControlNet, LoRA and frontends underpins custom image pipelines."
+      },
       "url": "https://stability.ai",
       "category": "image",
-      "icon": "StabilityAI",
-      "emoji": "🌟",
-      "tags": ["开源", "本地部署", "微调"],
+      "icon": "Stability",
+      "tags": { "zh": ["开源", "本地部署", "微调"], "en": ["Open-source", "Self-hosted", "Fine-tune"] },
       "pricing": "Free",
       "rating": 4.5,
       "reviews": 39800
@@ -354,12 +417,14 @@
     {
       "id": "flux",
       "name": "FLUX",
-      "description": "Black Forest Labs（Stable Diffusion 原班团队）推出的图像模型，以高保真与精准提示遵循著称。提供多档分辨率与开源权重，在真人质感和排版文字上显著领先同类模型。",
+      "description": {
+        "zh": "Black Forest Labs（Stable Diffusion 原班团队）推出的图像模型，以高保真与精准提示遵循著称。提供多档分辨率与开源权重，在真人质感和排版文字上显著领先同类模型。",
+        "en": "An image model from Black Forest Labs (the original Stable Diffusion team), known for high fidelity and precise prompt adherence. With open weights and multiple tiers, it leads on realistic skin and typography."
+      },
       "url": "https://blackforestlabs.ai",
       "category": "image",
-      "icon": "BlackForestLabs",
-      "emoji": "🔥",
-      "tags": ["高保真", "开源", "提示遵循"],
+      "icon": "Flux",
+      "tags": { "zh": ["高保真", "开源", "提示遵循"], "en": ["High fidelity", "Open weights", "Prompt adherence"] },
       "pricing": "Freemium",
       "rating": 4.6,
       "reviews": 12700
@@ -367,12 +432,14 @@
     {
       "id": "firefly",
       "name": "Adobe Firefly",
-      "description": "Adobe 的商业化安全图像生成模型，训练数据可溯源、可商用无忧。深度嵌入 Photoshop 与 Express，提供生成式填充、扩图与调色，是专业设计工作流的标配。",
+      "description": {
+        "zh": "Adobe 的商业化安全图像生成模型，训练数据可溯源、可商用无忧。深度嵌入 Photoshop 与 Express，提供生成式填充、扩图与调色，是专业设计工作流的标配。",
+        "en": "Adobe's commercially safe image model trained on licensed data for worry-free commercial use. Embedded in Photoshop and Express, it offers generative fill, expand and recolor for professional design workflows."
+      },
       "url": "https://www.adobe.com/products/firefly.html",
       "category": "image",
       "icon": "Adobe",
-      "emoji": "🎆",
-      "tags": ["可商用", "Photoshop", "生成式填充"],
+      "tags": { "zh": ["可商用", "Photoshop", "生成式填充"], "en": ["Commercial-safe", "Photoshop", "Generative fill"] },
       "pricing": "Freemium",
       "rating": 4.3,
       "reviews": 18600
@@ -380,12 +447,14 @@
     {
       "id": "ideogram",
       "name": "Ideogram",
-      "description": "以图中文字能力脱颖而出的图像模型，能稳定生成 logo、海报与带标语的视觉。v2 提升写实与风格一致性，是社媒图文、品牌物料与标题设计的高效选择。",
+      "description": {
+        "zh": "以图中文字能力脱颖而出的图像模型，能稳定生成 logo、海报与带标语的视觉。v2 提升写实与风格一致性，是社媒图文、品牌物料与标题设计的高效选择。",
+        "en": "An image model that stands out for text-in-image, reliably generating logos, posters and visuals with slogans. v2 improves realism and style consistency, ideal for social graphics and brand assets."
+      },
       "url": "https://ideogram.ai",
       "category": "image",
       "icon": "Ideogram",
-      "emoji": "🅰️",
-      "tags": ["文字渲染", "Logo", "海报"],
+      "tags": { "zh": ["文字渲染", "Logo", "海报"], "en": ["Text rendering", "Logo", "Poster"] },
       "pricing": "Freemium",
       "rating": 4.4,
       "reviews": 9400
@@ -393,12 +462,14 @@
     {
       "id": "leonardo",
       "name": "Leonardo.Ai",
-      "description": "面向游戏与概念艺术的图像平台，提供模型训练、实时画布与素材生成。内置预设风格与 API，帮助独立开发者与小团队批量产出角色、场景与贴图资源。",
+      "description": {
+        "zh": "面向游戏与概念艺术的图像平台，提供模型训练、实时画布与素材生成。内置预设风格与 API，帮助独立开发者与小团队批量产出角色、场景与贴图资源。",
+        "en": "An image platform for games and concept art offering model training, a real-time canvas and asset generation. Preset styles and an API help indie developers batch-produce characters, scenes and textures."
+      },
       "url": "https://leonardo.ai",
       "category": "image",
-      "icon": "Leonardo",
-      "emoji": "🦁",
-      "tags": ["游戏美术", "素材", "API"],
+      "icon": "",
+      "tags": { "zh": ["游戏美术", "素材", "API"], "en": ["Game art", "Assets", "API"] },
       "pricing": "Freemium",
       "rating": 4.3,
       "reviews": 14300
@@ -406,12 +477,14 @@
     {
       "id": "recraft",
       "name": "Recraft",
-      "description": "专注矢量与品牌视觉的 AI 设计工具，可生成可编辑的 SVG 图标、插画与长篇海报。支持品牌风格集与一致配色，是产品团队快速产出统一视觉资产的利器。",
+      "description": {
+        "zh": "专注矢量与品牌视觉的 AI 设计工具，可生成可编辑的 SVG 图标、插画与长篇海报。支持品牌风格集与一致配色，是产品团队快速产出统一视觉资产的利器。",
+        "en": "An AI design tool focused on vectors and brand visuals, generating editable SVG icons, illustrations and long posters. Brand style sets and consistent palettes help product teams ship unified assets fast."
+      },
       "url": "https://www.recraft.ai",
       "category": "image",
       "icon": "Recraft",
-      "emoji": "🎯",
-      "tags": ["矢量", "SVG", "品牌"],
+      "tags": { "zh": ["矢量", "SVG", "品牌"], "en": ["Vector", "SVG", "Brand"] },
       "pricing": "Freemium",
       "rating": 4.5,
       "reviews": 8100
@@ -419,12 +492,14 @@
     {
       "id": "krea",
       "name": "Krea",
-      "description": "以实时生成与增强见长的图像工具，画布式编辑让调整即时可见。提供高清放大、擦除与风格迁移，适合需要快速迭代视觉概念的创作者与营销人员。",
+      "description": {
+        "zh": "以实时生成与增强见长的图像工具，画布式编辑让调整即时可见。提供高清放大、擦除与风格迁移，适合需要快速迭代视觉概念的创作者与营销人员。",
+        "en": "An image tool strong at real-time generation and enhancement, with canvas editing that makes tweaks instantly visible. Upscaling, erase and style transfer suit creators iterating quickly on visual concepts."
+      },
       "url": "https://www.krea.ai",
       "category": "image",
-      "icon": "Krea",
-      "emoji": "🌀",
-      "tags": ["实时", "增强", "画布"],
+      "icon": "",
+      "tags": { "zh": ["实时", "增强", "画布"], "en": ["Real-time", "Enhance", "Canvas"] },
       "pricing": "Freemium",
       "rating": 4.3,
       "reviews": 6700
@@ -432,12 +507,14 @@
     {
       "id": "runway-img",
       "name": "Runway",
-      "description": "以视频生成闻名的创意套件，同样提供强大的图像生成与编辑。Gen 系列模型、无限画布与 Magic Tools 覆盖从概念到成片的流程，是 AI 原生影视工作流的标杆。",
+      "description": {
+        "zh": "以视频生成闻名的创意套件，同样提供强大的图像生成与编辑。Gen 系列模型、无限画布与 Magic Tools 覆盖从概念到成片的流程，是 AI 原生影视工作流的标杆。",
+        "en": "A creative suite famous for video that also offers powerful image generation and editing. Its Gen models, infinite canvas and Magic Tools span concept to final cut, a benchmark for AI-native production."
+      },
       "url": "https://runwayml.com",
       "category": "image",
       "icon": "Runway",
-      "emoji": "🎬",
-      "tags": ["创意套件", "Magic Tools", "影视"],
+      "tags": { "zh": ["创意套件", "Magic Tools", "影视"], "en": ["Creative suite", "Magic Tools", "Film"] },
       "pricing": "Freemium",
       "rating": 4.5,
       "reviews": 16900
@@ -445,12 +522,14 @@
     {
       "id": "runway",
       "name": "Runway",
-      "description": "AI 影视创作平台标杆，Gen-3/Gen-4 模型支持文生视频、图生视频与运动笔刷。配套 Act-One 表演捕捉、无限画布与抠像工具，被广泛用于广告与短片的 AI 辅助制作。",
+      "description": {
+        "zh": "AI 影视创作平台标杆，Gen-3/Gen-4 模型支持文生视频、图生视频与运动笔刷。配套 Act-One 表演捕捉、无限画布与抠像工具，被广泛用于广告与短片的 AI 辅助制作。",
+        "en": "A benchmark AI film platform; Gen-3/Gen-4 support text-to-video, image-to-video and motion brush. With Act-One performance capture, infinite canvas and keying, it is widely used for ads and shorts."
+      },
       "url": "https://runwayml.com",
       "category": "video",
       "icon": "Runway",
-      "emoji": "🎬",
-      "tags": ["文生视频", "Act-One", "影视"],
+      "tags": { "zh": ["文生视频", "Act-One", "影视"], "en": ["Text-to-video", "Act-One", "Film"] },
       "pricing": "Freemium",
       "rating": 4.5,
       "reviews": 16900
@@ -458,25 +537,29 @@
     {
       "id": "pika",
       "name": "Pika",
-      "description": "易上手的 AI 视频生成工具，以活泼的风格化输出与 Pikaffects 特效出圈。支持文生、图生视频与局部修改，是创作者快速制作病毒式短视频的轻量选择。",
+      "description": {
+        "zh": "易上手的 AI 视频生成工具，以活泼的风格化输出与 Pikaffects 特效出圈。支持文生、图生视频与局部修改，是创作者快速制作病毒式短视频的轻量选择。",
+        "en": "An easy-to-use AI video tool famous for lively stylized output and Pikaffects. It supports text-to-video, image-to-video and local edits, a lightweight choice for creators making viral shorts."
+      },
       "url": "https://pika.art",
       "category": "video",
       "icon": "Pika",
-      "emoji": "🥧",
-      "tags": ["风格化", "特效", "短视频"],
+      "tags": { "zh": ["风格化", "特效", "短视频"], "en": ["Stylized", "Effects", "Shorts"] },
       "pricing": "Freemium",
       "rating": 4.2,
       "reviews": 11200
     },
     {
       "id": "kling",
-      "name": "可灵 Kling",
-      "description": "快手推出的高质量视频生成模型，以长时长、强运动一致性与逼真人像著称。支持文生、图生视频与镜头控制，在国际评测中常与 Sora 同台竞技。",
+      "name": { "zh": "可灵 Kling", "en": "Kling" },
+      "description": {
+        "zh": "快手推出的高质量视频生成模型，以长时长、强运动一致性与逼真人像著称。支持文生、图生视频与镜头控制，在国际评测中常与 Sora 同台竞技。",
+        "en": "Kuaishou's high-quality video model, known for long duration, strong motion consistency and lifelike portraits. It supports text-to-video, image-to-video and camera control, often benchmarked against Sora."
+      },
       "url": "https://klingai.com",
       "category": "video",
       "icon": "Kling",
-      "emoji": "🎥",
-      "tags": ["长时长", "人像", "镜头控制"],
+      "tags": { "zh": ["长时长", "人像", "镜头控制"], "en": ["Long duration", "Portrait", "Camera control"] },
       "pricing": "Freemium",
       "rating": 4.4,
       "reviews": 13800
@@ -484,12 +567,14 @@
     {
       "id": "sora",
       "name": "Sora",
-      "description": "OpenAI 的视频生成模型，以长镜头连贯叙事与物理一致性见长。通过 ChatGPT 内嵌与独立页面使用，擅长电影感场景与复杂运镜，代表当前文本生视频的顶尖水平。",
+      "description": {
+        "zh": "OpenAI 的视频生成模型，以长镜头连贯叙事与物理一致性见长。通过 ChatGPT 内嵌与独立页面使用，擅长电影感场景与复杂运镜，代表当前文本生视频的顶尖水平。",
+        "en": "OpenAI's video model, strong at coherent long-take narrative and physical consistency. Available via ChatGPT and a standalone page, it excels at cinematic scenes and complex camera moves."
+      },
       "url": "https://openai.com/sora",
       "category": "video",
       "icon": "OpenAI",
-      "emoji": "🌌",
-      "tags": ["电影感", "运镜", "叙事"],
+      "tags": { "zh": ["电影感", "运镜", "叙事"], "en": ["Cinematic", "Camera", "Narrative"] },
       "pricing": "Paid",
       "rating": 4.6,
       "reviews": 9100
@@ -497,12 +582,14 @@
     {
       "id": "luma",
       "name": "Luma Dream Machine",
-      "description": "Luma 出品的视频生成模型，以流畅运动与自然光影著称。支持图生视频、关键帧控制与相机运镜，配套 Ray 与 3D 生成，是独立创作者的多面手工具。",
+      "description": {
+        "zh": "Luma 出品的视频生成模型，以流畅运动与自然光影著称。支持图生视频、关键帧控制与相机运镜，配套 Ray 与 3D 生成，是独立创作者的多面手工具。",
+        "en": "Luma's video model known for smooth motion and natural lighting. It supports image-to-video, keyframe control and camera moves, and with Ray and 3D generation it is a versatile tool for indie creators."
+      },
       "url": "https://lumalabs.ai",
       "category": "video",
       "icon": "Luma",
-      "emoji": "💡",
-      "tags": ["运动流畅", "运镜", "3D"],
+      "tags": { "zh": ["运动流畅", "运镜", "3D"], "en": ["Smooth motion", "Camera", "3D"] },
       "pricing": "Freemium",
       "rating": 4.3,
       "reviews": 8600
@@ -510,12 +597,14 @@
     {
       "id": "veo",
       "name": "Veo",
-      "description": "Google DeepMind 的视频生成模型，强调高分辨率、长时长与精准提示理解。通过 YouTube Shorts 与 Vertex AI 分发，在写实质感与镜头语言上表现突出。",
+      "description": {
+        "zh": "Google DeepMind 的视频生成模型，强调高分辨率、长时长与精准提示理解。通过 YouTube Shorts 与 Vertex AI 分发，在写实质感与镜头语言上表现突出。",
+        "en": "Google DeepMind's video model emphasizing high resolution, long duration and precise prompt understanding. Distributed via YouTube Shorts and Vertex AI, it stands out for realism and cinematography."
+      },
       "url": "https://deepmind.google",
       "category": "video",
       "icon": "Google",
-      "emoji": "🎞️",
-      "tags": ["高分辨率", "Google", "写实质感"],
+      "tags": { "zh": ["高分辨率", "Google", "写实质感"], "en": ["High-res", "Google", "Realism"] },
       "pricing": "Paid",
       "rating": 4.4,
       "reviews": 6300
@@ -523,12 +612,14 @@
     {
       "id": "pixverse",
       "name": "Pixverse",
-      "description": "面向创作者的 AI 视频生成平台，提供丰富运动模板与风格预设。支持文生、图生视频与音频驱动，以低门槛和高出片率适合社媒短视频批量生产。",
+      "description": {
+        "zh": "面向创作者的 AI 视频生成平台，提供丰富运动模板与风格预设。支持文生、图生视频与音频驱动，以低门槛和高出片率适合社媒短视频批量生产。",
+        "en": "An AI video platform for creators with rich motion templates and style presets. Supporting text-to-video, image-to-video and audio-driven motion, its low barrier suits batch production of social shorts."
+      },
       "url": "https://pixverse.ai",
       "category": "video",
-      "icon": "Pixverse",
-      "emoji": "🎇",
-      "tags": ["模板", "音频驱动", "社媒"],
+      "icon": "",
+      "tags": { "zh": ["模板", "音频驱动", "社媒"], "en": ["Templates", "Audio-driven", "Social"] },
       "pricing": "Freemium",
       "rating": 4.1,
       "reviews": 7900
@@ -536,25 +627,29 @@
     {
       "id": "haiper",
       "name": "Haiper",
-      "description": "以万物皆可动为理念的视频生成工具，提供文生视频、图生视频与视频重绘。风格鲜活、节奏轻快，适合制作富有想象力的短片段与视觉实验。",
+      "description": {
+        "zh": "以万物皆可动为理念的视频生成工具，提供文生视频、图生视频与视频重绘。风格鲜活、节奏轻快，适合制作富有想象力的短片段与视觉实验。",
+        "en": "A video tool built on the idea that anything can move, offering text-to-video, image-to-video and video repaint. Its lively style and brisk pace suit imaginative short clips and visual experiments."
+      },
       "url": "https://haiper.ai",
       "category": "video",
       "icon": "Haiper",
-      "emoji": "✨",
-      "tags": ["视频重绘", "实验", "风格化"],
+      "tags": { "zh": ["视频重绘", "实验", "风格化"], "en": ["Repaint", "Experimental", "Stylized"] },
       "pricing": "Freemium",
       "rating": 4.0,
       "reviews": 5400
     },
     {
       "id": "hailuo",
-      "name": "海螺 MiniMax",
-      "description": "MiniMax 旗下的视频生成产品，以高性价比与稳定画质受到关注。支持文生、图生视频与中文提示优化，在国内创作者中拥有较高使用率。",
+      "name": { "zh": "海螺 MiniMax", "en": "Hailuo (MiniMax)" },
+      "description": {
+        "zh": "MiniMax 旗下的视频生成产品，以高性价比与稳定画质受到关注。支持文生、图生视频与中文提示优化，在国内创作者中拥有较高使用率。",
+        "en": "MiniMax's video product noted for cost-efficiency and stable quality. It supports text-to-video, image-to-video and Chinese-prompt optimization, with high adoption among creators in China."
+      },
       "url": "https://hailuoai.video",
       "category": "video",
-      "icon": "MiniMax",
-      "emoji": "🐝",
-      "tags": ["高性价比", "中文", "图生视频"],
+      "icon": "",
+      "tags": { "zh": ["高性价比", "中文", "图生视频"], "en": ["Cost-efficient", "Chinese", "Image-to-video"] },
       "pricing": "Freemium",
       "rating": 4.2,
       "reviews": 6800
@@ -562,12 +657,14 @@
     {
       "id": "microsoft-copilot",
       "name": "Microsoft 365 Copilot",
-      "description": "微软将 GPT 能力嵌入 Word、Excel、PPT 与 Outlook 的办公智能体。可起草文档、分析表格、总结会议并跨应用调用，企业版强调数据边界与合规，是大型组织提效的核心入口。",
+      "description": {
+        "zh": "微软将 GPT 能力嵌入 Word、Excel、PPT 与 Outlook 的办公智能体。可起草文档、分析表格、总结会议并跨应用调用，企业版强调数据边界与合规，是大型组织提效的核心入口。",
+        "en": "Microsoft's office agent embedding GPT into Word, Excel, PowerPoint and Outlook. It drafts documents, analyzes spreadsheets, summarizes meetings and works across apps, with enterprise data boundaries and compliance."
+      },
       "url": "https://www.microsoft.com/copilot",
       "category": "office",
       "icon": "Microsoft",
-      "emoji": "🪟",
-      "tags": ["Office", "企业", "合规"],
+      "tags": { "zh": ["Office", "企业", "合规"], "en": ["Office", "Enterprise", "Compliance"] },
       "pricing": "Paid",
       "rating": 4.3,
       "reviews": 27400
@@ -575,12 +672,14 @@
     {
       "id": "gemini-workspace",
       "name": "Gemini for Workspace",
-      "description": "Google 将 Gemini 注入 Docs、Sheets、Slides 与 Gmail，提供写作辅助、数据洞察与会议纪要。依托 Workspace 生态，适合已深度使用 Google 办公套件的团队。",
+      "description": {
+        "zh": "Google 将 Gemini 注入 Docs、Sheets、Slides 与 Gmail，提供写作辅助、数据洞察与会议纪要。依托 Workspace 生态，适合已深度使用 Google 办公套件的团队。",
+        "en": "Google infuses Gemini into Docs, Sheets, Slides and Gmail for writing help, data insights and meeting notes. Built on the Workspace ecosystem, it suits teams already invested in Google's office suite."
+      },
       "url": "https://workspace.google.com",
       "category": "office",
-      "icon": "Google",
-      "emoji": "🔷",
-      "tags": ["Workspace", "Google", "协作"],
+      "icon": "Gemini",
+      "tags": { "zh": ["Workspace", "Google", "协作"], "en": ["Workspace", "Google", "Collaboration"] },
       "pricing": "Paid",
       "rating": 4.2,
       "reviews": 19200
@@ -588,12 +687,14 @@
     {
       "id": "notion-ai",
       "name": "Notion AI",
-      "description": "Notion 内置的 AI 助手，可在文档与数据库中总结、续写与问答。支持跨工作区检索与联网问答，把笔记、项目与知识库统一为可对话的工作空间。",
+      "description": {
+        "zh": "Notion 内置的 AI 助手，可在文档与数据库中总结、续写与问答。支持跨工作区检索与联网问答，把笔记、项目与知识库统一为可对话的工作空间。",
+        "en": "Notion's built-in AI assistant that summarizes, continues writing and answers questions across docs and databases. With cross-workspace search and web Q&A, it turns notes and projects into a conversational workspace."
+      },
       "url": "https://www.notion.so/product/ai",
       "category": "office",
       "icon": "Notion",
-      "emoji": "📓",
-      "tags": ["笔记", "知识库", "检索"],
+      "tags": { "zh": ["笔记", "知识库", "检索"], "en": ["Notes", "Knowledge base", "Search"] },
       "pricing": "Freemium",
       "rating": 4.4,
       "reviews": 23600
@@ -601,12 +702,14 @@
     {
       "id": "slack-ai",
       "name": "Slack AI",
-      "description": "Slack 的对话摘要与搜索增强功能，自动梳理频道要点、生成会议纪要并支持自然语言检索历史消息。降低信息过载，让团队更快定位关键决策。",
+      "description": {
+        "zh": "Slack 的对话摘要与搜索增强功能，自动梳理频道要点、生成会议纪要并支持自然语言检索历史消息。降低信息过载，让团队更快定位关键决策。",
+        "en": "Slack's conversation summaries and search enhancement that distill channel highlights, generate recaps and support natural-language search of history — cutting information overload so teams find key decisions faster."
+      },
       "url": "https://slack.com/features/ai",
       "category": "office",
-      "icon": "Slack",
-      "emoji": "💬",
-      "tags": ["摘要", "搜索", "协作"],
+      "icon": "",
+      "tags": { "zh": ["摘要", "搜索", "协作"], "en": ["Summary", "Search", "Collaboration"] },
       "pricing": "Paid",
       "rating": 4.1,
       "reviews": 9800
@@ -614,12 +717,14 @@
     {
       "id": "zoom-ai",
       "name": "Zoom AI Companion",
-      "description": "Zoom 会议内置的 AI 助手，实时生成会议纪要、章节与行动项。支持对话问答与白板总结，无需额外订阅即可提升远程协作的事后跟进效率。",
+      "description": {
+        "zh": "Zoom 会议内置的 AI 助手，实时生成会议纪要、章节与行动项。支持对话问答与白板总结，无需额外订阅即可提升远程协作的事后跟进效率。",
+        "en": "Zoom's in-meeting AI assistant that generates recaps, chapters and action items in real time. With chat Q&A and whiteboard summaries, it improves remote follow-up without an extra subscription."
+      },
       "url": "https://zoom.us/ai",
       "category": "office",
-      "icon": "Zoom",
-      "emoji": "🎥",
-      "tags": ["会议", "纪要", "行动项"],
+      "icon": "",
+      "tags": { "zh": ["会议", "纪要", "行动项"], "en": ["Meetings", "Recap", "Action items"] },
       "pricing": "Free",
       "rating": 4.2,
       "reviews": 11200
@@ -627,12 +732,14 @@
     {
       "id": "otter",
       "name": "Otter.ai",
-      "description": "实时转录与会议笔记工具，自动区分说话人并提取要点。可连接 Zoom、Meet 与 Teams，生成可搜索的文字记录，是采访、课堂与会议的记录利器。",
+      "description": {
+        "zh": "实时转录与会议笔记工具，自动区分说话人并提取要点。可连接 Zoom、Meet 与 Teams，生成可搜索的文字记录，是采访、课堂与会议的记录利器。",
+        "en": "A real-time transcription and meeting-notes tool that separates speakers and extracts highlights. Connecting to Zoom, Meet and Teams, it produces searchable transcripts for interviews, classes and meetings."
+      },
       "url": "https://otter.ai",
       "category": "office",
-      "icon": "Otter",
-      "emoji": "🦦",
-      "tags": ["转录", "说话人", "搜索"],
+      "icon": "",
+      "tags": { "zh": ["转录", "说话人", "搜索"], "en": ["Transcription", "Speakers", "Search"] },
       "pricing": "Freemium",
       "rating": 4.3,
       "reviews": 14500
@@ -640,12 +747,14 @@
     {
       "id": "fireflies",
       "name": "Fireflies.ai",
-      "description": "面向销售与团队的会议记录智能体，自动加入日历会议并转录。提供 CRM 同步、对话分析与协作批注，帮助复盘客户沟通、沉淀销售洞察。",
+      "description": {
+        "zh": "面向销售与团队的会议记录智能体，自动加入日历会议并转录。提供 CRM 同步、对话分析与协作批注，帮助复盘客户沟通、沉淀销售洞察。",
+        "en": "A meeting-notes agent for sales and teams that auto-joins calendar calls and transcribes them. With CRM sync, conversation analytics and shared notes, it helps review client calls and capture sales insights."
+      },
       "url": "https://fireflies.ai",
       "category": "office",
-      "icon": "Fireflies",
-      "emoji": "🪰",
-      "tags": ["CRM", "对话分析", "销售"],
+      "icon": "",
+      "tags": { "zh": ["CRM", "对话分析", "销售"], "en": ["CRM", "Analytics", "Sales"] },
       "pricing": "Freemium",
       "rating": 4.2,
       "reviews": 8700
@@ -653,12 +762,14 @@
     {
       "id": "taskade",
       "name": "Taskade",
-      "description": "融合任务管理与 AI Agent 的协作平台，可生成项目计划、自动分解任务并派发智能体执行。支持多终端与实时协作，是小团队以 AI 驱动工作流的轻量方案。",
+      "description": {
+        "zh": "融合任务管理与 AI Agent 的协作平台，可生成项目计划、自动分解任务并派发智能体执行。支持多终端与实时协作，是小团队以 AI 驱动工作流的轻量方案。",
+        "en": "A collaboration platform blending task management with AI agents that generate project plans, break down tasks and dispatch agents to execute. Cross-device and real-time, it is a lightweight AI workflow for small teams."
+      },
       "url": "https://www.taskade.com",
       "category": "office",
-      "icon": "Taskade",
-      "emoji": "✅",
-      "tags": ["任务", "Agent", "协作"],
+      "icon": "",
+      "tags": { "zh": ["任务", "Agent", "协作"], "en": ["Tasks", "Agent", "Collaboration"] },
       "pricing": "Freemium",
       "rating": 4.1,
       "reviews": 6200
@@ -666,12 +777,14 @@
     {
       "id": "clickup-brain",
       "name": "ClickUp Brain",
-      "description": "项目管理工具 ClickUp 的 AI 层，跨任务、文档与对话统一检索与总结。自动起草更新、回答工作区问题，把分散的项目上下文聚合为单一可信源。",
+      "description": {
+        "zh": "项目管理工具 ClickUp 的 AI 层，跨任务、文档与对话统一检索与总结。自动起草更新、回答工作区问题，把分散的项目上下文聚合为单一可信源。",
+        "en": "The AI layer of ClickUp that unifies search and summaries across tasks, docs and chats. It drafts updates and answers workspace questions, aggregating scattered project context into a single source of truth."
+      },
       "url": "https://clickup.com",
       "category": "office",
-      "icon": "ClickUp",
-      "emoji": "🧠",
-      "tags": ["项目管理", "检索", "总结"],
+      "icon": "",
+      "tags": { "zh": ["项目管理", "检索", "总结"], "en": ["Project mgmt", "Search", "Summary"] },
       "pricing": "Paid",
       "rating": 4.0,
       "reviews": 9100
@@ -679,12 +792,14 @@
     {
       "id": "mem",
       "name": "Mem",
-      "description": "以 AI 优先理念构建的笔记工具，自动关联与整理笔记、提取待办。无需手动分类即可实现语义检索，适合以 Capture-Recall 方式积累个人知识库。",
+      "description": {
+        "zh": "以 AI 优先理念构建的笔记工具，自动关联与整理笔记、提取待办。无需手动分类即可实现语义检索，适合以 Capture-Recall 方式积累个人知识库。",
+        "en": "An AI-first notes tool that auto-links and organizes notes and extracts to-dos. It enables semantic search without manual tagging, ideal for building a personal knowledge base by capture and recall."
+      },
       "url": "https://mem.ai",
       "category": "office",
-      "icon": "Mem",
-      "emoji": "🧩",
-      "tags": ["笔记", "语义检索", "知识库"],
+      "icon": "",
+      "tags": { "zh": ["笔记", "语义检索", "知识库"], "en": ["Notes", "Semantic search", "Knowledge base"] },
       "pricing": "Freemium",
       "rating": 3.9,
       "reviews": 4100
@@ -692,12 +807,14 @@
     {
       "id": "figma-ai",
       "name": "Figma AI",
-      "description": "主流协作设计工具 Figma 内置的 AI 能力，支持文生设计、图层重排、原型生成与内容填充。在团队设计系统中保持一致性，让从草图到高保真的流程显著加速。",
+      "description": {
+        "zh": "主流协作设计工具 Figma 内置的 AI 能力，支持文生设计、图层重排、原型生成与内容填充。在团队设计系统中保持一致性，让从草图到高保真的流程显著加速。",
+        "en": "AI built into Figma, the leading collaborative design tool, supporting text-to-design, layer reordering, prototype generation and content fill. It keeps design systems consistent and speeds sketch-to-hi-fi."
+      },
       "url": "https://www.figma.com",
       "category": "design",
-      "icon": "Figma",
-      "emoji": "🔶",
-      "tags": ["UI", "协作", "原型"],
+      "icon": "",
+      "tags": { "zh": ["UI", "协作", "原型"], "en": ["UI", "Collaboration", "Prototype"] },
       "pricing": "Freemium",
       "rating": 4.4,
       "reviews": 21800
@@ -705,12 +822,14 @@
     {
       "id": "galileo",
       "name": "Galileo AI",
-      "description": "以文本生成 UI 设计稿的工具，可一次性产出多版界面方案。支持编辑、导出与组件拆分，帮助产品与设计师快速验证布局，缩短从想法到原型的距离。",
+      "description": {
+        "zh": "以文本生成 UI 设计稿的工具，可一次性产出多版界面方案。支持编辑、导出与组件拆分，帮助产品与设计师快速验证布局，缩短从想法到原型的距离。",
+        "en": "A tool that generates UI mockups from text, producing multiple interface options at once. With editing, export and component breakdown, it helps teams validate layouts and shorten idea-to-prototype."
+      },
       "url": "https://www.usegalileo.ai",
       "category": "design",
-      "icon": "Galileo",
-      "emoji": "🪐",
-      "tags": ["文生UI", "原型", "组件"],
+      "icon": "",
+      "tags": { "zh": ["文生UI", "原型", "组件"], "en": ["Text-to-UI", "Prototype", "Components"] },
       "pricing": "Freemium",
       "rating": 4.2,
       "reviews": 7300
@@ -718,12 +837,14 @@
     {
       "id": "uizard",
       "name": "Uizard",
-      "description": "将草图、截图转译为可编辑 UI 的设计工具，主打低门槛原型。内置主题生成与文案建议，让非设计背景的产品经理也能快速产出可用界面。",
+      "description": {
+        "zh": "将草图、截图转译为可编辑 UI 的设计工具，主打低门槛原型。内置主题生成与文案建议，让非设计背景的产品经理也能快速产出可用界面。",
+        "en": "A design tool that turns sketches and screenshots into editable UI, focused on low-barrier prototyping. Built-in theme generation and copy suggestions let non-designers produce usable interfaces fast."
+      },
       "url": "https://uizard.io",
       "category": "design",
-      "icon": "Uizard",
-      "emoji": "🧱",
-      "tags": ["草图转UI", "低门槛", "原型"],
+      "icon": "",
+      "tags": { "zh": ["草图转UI", "低门槛", "原型"], "en": ["Sketch-to-UI", "Low-barrier", "Prototype"] },
       "pricing": "Freemium",
       "rating": 4.0,
       "reviews": 5600
@@ -731,12 +852,14 @@
     {
       "id": "magician",
       "name": "Magician",
-      "description": "Figma 插件形式的 AI 设计助手，提供图标生成、文案扩写与魔法变体。在熟悉的画布内完成 AI 增强，是设计师日常点缀界面的轻量工具。",
+      "description": {
+        "zh": "Figma 插件形式的 AI 设计助手，提供图标生成、文案扩写与魔法变体。在熟悉的画布内完成 AI 增强，是设计师日常点缀界面的轻量工具。",
+        "en": "An AI design assistant as a Figma plugin, offering icon generation, copy expansion and magic variants. It brings AI enhancement inside the familiar canvas, a lightweight tool for polishing interfaces daily."
+      },
       "url": "https://magician.design",
       "category": "design",
-      "icon": "Magician",
-      "emoji": "🎩",
-      "tags": ["Figma插件", "图标", "文案"],
+      "icon": "",
+      "tags": { "zh": ["Figma插件", "图标", "文案"], "en": ["Figma plugin", "Icons", "Copy"] },
       "pricing": "Freemium",
       "rating": 4.1,
       "reviews": 4900
@@ -744,12 +867,14 @@
     {
       "id": "relume",
       "name": "Relume",
-      "description": "面向网站设计的 AI 工作流，从一句话生成站点地图、文案与线框。可一键同步至 Figma 与 Webflow，帮助 agency 与团队快速搭建信息架构。",
+      "description": {
+        "zh": "面向网站设计的 AI 工作流，从一句话生成站点地图、文案与线框。可一键同步至 Figma 与 Webflow，帮助 agency 与团队快速搭建信息架构。",
+        "en": "An AI workflow for web design that generates sitemaps, copy and wireframes from a single sentence. One-click sync to Figma and Webflow helps agencies and teams build information architecture fast."
+      },
       "url": "https://www.relume.io",
       "category": "design",
-      "icon": "Relume",
-      "emoji": "🗺️",
-      "tags": ["线框", "站点地图", "Webflow"],
+      "icon": "",
+      "tags": { "zh": ["线框", "站点地图", "Webflow"], "en": ["Wireframe", "Sitemap", "Webflow"] },
       "pricing": "Freemium",
       "rating": 4.2,
       "reviews": 4300
@@ -757,12 +882,14 @@
     {
       "id": "khroma",
       "name": "Khroma",
-      "description": "基于偏好学习的 AI 配色工具，通过选择喜欢的颜色训练专属调色板。提供可访问性检查与组合预览，是排版与品牌视觉确定配色的高效起点。",
+      "description": {
+        "zh": "基于偏好学习的 AI 配色工具，通过选择喜欢的颜色训练专属调色板。提供可访问性检查与组合预览，是排版与品牌视觉确定配色的高效起点。",
+        "en": "An AI color tool that learns your preferences by having you pick favorite colors to train a personal palette. With accessibility checks and combination previews, it is a fast start for typography and brand color."
+      },
       "url": "https://www.khroma.co",
       "category": "design",
-      "icon": "Khroma",
-      "emoji": "🌈",
-      "tags": ["配色", "可访问性", "品牌"],
+      "icon": "",
+      "tags": { "zh": ["配色", "可访问性", "品牌"], "en": ["Color", "Accessibility", "Brand"] },
       "pricing": "Free",
       "rating": 4.0,
       "reviews": 3800
@@ -770,12 +897,14 @@
     {
       "id": "microsoft-designer",
       "name": "Microsoft Designer",
-      "description": "微软出品的 AI 平面设计工具，以 DALL·E 驱动海报、社媒图与徽标生成。内置模板与一键排版，让无设计基础的用户也能产出体面的视觉物料。",
+      "description": {
+        "zh": "微软出品的 AI 平面设计工具，以 DALL·E 驱动海报、社媒图与徽标生成。内置模板与一键排版，让无设计基础的用户也能产出体面的视觉物料。",
+        "en": "Microsoft's AI graphic design tool powered by DALL·E for posters, social graphics and logos. Built-in templates and one-click layouts let users with no design background produce polished visual assets."
+      },
       "url": "https://designer.microsoft.com",
       "category": "design",
       "icon": "Microsoft",
-      "emoji": "🎨",
-      "tags": ["平面", "海报", "DALL·E"],
+      "tags": { "zh": ["平面", "海报", "DALL·E"], "en": ["Graphic", "Poster", "DALL·E"] },
       "pricing": "Freemium",
       "rating": 4.1,
       "reviews": 10200
@@ -783,12 +912,14 @@
     {
       "id": "canva-magic",
       "name": "Canva Magic Studio",
-      "description": "Canva 的 AI 套件，整合 Magic Write、Magic Design 与图片编辑。支持文生演示、一键扩图与品牌套件，是海量中小企业与个人创作者的设计入口。",
+      "description": {
+        "zh": "Canva 的 AI 套件，整合 Magic Write、Magic Design 与图片编辑。支持文生演示、一键扩图与品牌套件，是海量中小企业与个人创作者的设计入口。",
+        "en": "Canva's AI suite integrating Magic Write, Magic Design and photo editing. It supports text-to-presentation, one-click expand and brand kits, a design entry point for countless SMBs and individual creators."
+      },
       "url": "https://www.canva.com",
       "category": "design",
-      "icon": "Canva",
-      "emoji": "🌟",
-      "tags": ["模板", "Magic", "品牌"],
+      "icon": "",
+      "tags": { "zh": ["模板", "Magic", "品牌"], "en": ["Templates", "Magic", "Brand"] },
       "pricing": "Freemium",
       "rating": 4.3,
       "reviews": 31400
@@ -796,12 +927,14 @@
     {
       "id": "designs-ai",
       "name": "Designs.ai",
-      "description": "一站式 AI 设计平台，覆盖 logo、视频、海报与品牌套件生成。提供品牌识别建议与素材库，适合需要快速搭建基础视觉体系的小团队与个人。",
+      "description": {
+        "zh": "一站式 AI 设计平台，覆盖 logo、视频、海报与品牌套件生成。提供品牌识别建议与素材库，适合需要快速搭建基础视觉体系的小团队与个人。",
+        "en": "An all-in-one AI design platform covering logo, video, poster and brand-kit generation. With brand-identity suggestions and an asset library, it suits small teams and individuals building a basic visual system fast."
+      },
       "url": "https://designs.ai",
       "category": "design",
-      "icon": "DesignsAi",
-      "emoji": "🅳",
-      "tags": ["Logo", "品牌", "视频"],
+      "icon": "",
+      "tags": { "zh": ["Logo", "品牌", "视频"], "en": ["Logo", "Brand", "Video"] },
       "pricing": "Freemium",
       "rating": 3.9,
       "reviews": 3200
@@ -809,12 +942,14 @@
     {
       "id": "looka",
       "name": "Looka",
-      "description": "以 AI 生成品牌识别著称的 Logo 设计工具，几步即可产出 Logo、配色与完整品牌套件。配套名片、社媒模板，帮助初创公司低成本建立视觉形象。",
+      "description": {
+        "zh": "以 AI 生成品牌识别著称的 Logo 设计工具，几步即可产出 Logo、配色与完整品牌套件。配套名片、社媒模板，帮助初创公司低成本建立视觉形象。",
+        "en": "A logo design tool known for AI-generated brand identity, producing logos, palettes and full brand kits in a few steps. Business-card and social templates help startups build a visual identity affordably."
+      },
       "url": "https://looka.com",
       "category": "design",
-      "icon": "Looka",
-      "emoji": "🔍",
-      "tags": ["Logo", "品牌套件", "初创"],
+      "icon": "",
+      "tags": { "zh": ["Logo", "品牌套件", "初创"], "en": ["Logo", "Brand kit", "Startup"] },
       "pricing": "Paid",
       "rating": 4.0,
       "reviews": 6100

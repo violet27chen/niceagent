@@ -72,3 +72,80 @@ export function StarIcon(props) {
     </svg>
   );
 }
+
+// ---- Category glyphs (line primitives, no emoji) ---------------------------
+export function CompassIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <polygon points="16 8 13 13 8 16 11 11 16 8" />
+    </svg>
+  );
+}
+
+export function CodeIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <polyline points="16 18 22 12 16 6" />
+      <polyline points="8 6 2 12 8 18" />
+    </svg>
+  );
+}
+
+export function EditIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />
+    </svg>
+  );
+}
+
+export function ImageIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="8.5" cy="8.5" r="1.6" />
+      <path d="M21 15l-5-5L5 21" />
+    </svg>
+  );
+}
+
+export function VideoIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="2" y="5" width="14" height="14" rx="2" />
+      <path d="M22 8l-6 4 6 4V8z" />
+    </svg>
+  );
+}
+
+export function DesignIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="13.5" cy="6.5" r="2.5" />
+      <circle cx="6.5" cy="12" r="2.5" />
+      <path d="M13.5 9v3.5A6 6 0 0 1 12 20" />
+      <path d="M9 12h4.5" />
+    </svg>
+  );
+}
+
+export function BriefcaseIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="2" y="7" width="20" height="14" rx="2" />
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+    </svg>
+  );
+}
+
+// Maps a category's `icon` name (from data/links.json) to a glyph component.
+export const CATEGORY_ICONS = {
+  Code: CodeIcon,
+  Edit: EditIcon,
+  Image: ImageIcon,
+  Video: VideoIcon,
+  Design: DesignIcon,
+  Briefcase: BriefcaseIcon
+};
