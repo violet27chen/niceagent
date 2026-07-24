@@ -25,6 +25,40 @@ export function altLinks(appPath = '/') {
   return links;
 }
 
+export function organizationJsonLd(site, locale = DEFAULT_LOCALE) {
+  const name = pick(site.name, locale);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name,
+    url: localizedUrl(locale, '/'),
+    description: pick(site.description, locale),
+    sameAs: [
+      'https://github.com/violet27chen/niceagent'
+    ],
+    foundingDate: '2025',
+    areaServed: {
+      '@type': 'GeoCircle',
+      geoMidpoint: {
+        '@type': 'GeoCoordinates',
+        latitude: 0,
+        longitude: 0
+      },
+      geoRadius: '10000000'
+    },
+    knowsAbout: [
+      'AI Agents',
+      'Artificial Intelligence',
+      'Machine Learning',
+      'ChatGPT',
+      'Claude',
+      'DeepSeek',
+      'AI Tools',
+      'Productivity Software'
+    ]
+  };
+}
+
 export function websiteJsonLd(site, locale = DEFAULT_LOCALE) {
   const name = pick(site.name, locale);
   const url = localizedUrl(locale, '/');
@@ -43,12 +77,24 @@ export function websiteJsonLd(site, locale = DEFAULT_LOCALE) {
     about: {
       '@type': 'Thing',
       name: 'AI Agents',
-      description: 'Artificial Intelligence Agents and Tools'
+      description: 'Artificial Intelligence Agents and Tools Directory'
     },
     audience: {
       '@type': 'Audience',
-      audienceType: 'AI Tool Users, Developers, Content Creators'
-    }
+      audienceType: 'Developers, Content Creators, AI Researchers, Productivity Seekers'
+    },
+    keywords: [
+      'AI agents',
+      'AI tools',
+      'ChatGPT alternatives',
+      'Claude alternatives',
+      'AI coding assistants',
+      'AI writing tools',
+      'AI image generation',
+      'DeepSeek',
+      'Kimi',
+      'AI productivity'
+    ]
   };
 }
 
@@ -70,6 +116,22 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       {
         q: 'niceagent 会收录国产大模型工具吗？',
         a: '会。除国际产品外，niceagent 也收录了 DeepSeek、Kimi、腾讯元宝、可灵、海螺等国产 AI 工具，覆盖中英文用户的不同需求。'
+      },
+      {
+        q: '有哪些免费的 AI 编程助手？',
+        a: 'niceagent 收录了多个免费或 Freemium 模式的 AI 编程助手，如 GitHub Copilot（免费试用）、Cursor、Codeium 等，它们支持代码补全、重构、调试等功能。'
+      },
+      {
+        q: '如何选择适合的 AI 写作工具？',
+        a: '根据使用场景选择：长文写作推荐 Claude、ChatGPT；营销文案推荐 Jasper、Copy.ai；学术写作推荐 Notion AI、Grammarly。niceagent 提供详细的工具对比和用户评分。'
+      },
+      {
+        q: 'AI 图像生成工具有哪些？',
+        a: '主流工具包括 Midjourney、DALL-E 3、Stable Diffusion、Ideogram 等。niceagent 按功能分类收录，并提供免费试用信息和用户评价。'
+      },
+      {
+        q: '什么是 AI Agent？',
+        a: 'AI Agent（智能体）是能够自主感知环境、推理决策并执行任务的 AI 系统。相比传统 AI 工具，AI Agent 具备更强的自主性和多步骤任务处理能力。'
       }
     ],
     en: [
@@ -88,6 +150,22 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       {
         q: 'Does niceagent include Chinese AI models?',
         a: 'Yes. Alongside international products, niceagent lists Chinese AI tools such as DeepSeek, Kimi, Tencent Yuanbao, Kling and Hailuo, covering the needs of both Chinese and English users.'
+      },
+      {
+        q: 'What are some free AI coding assistants?',
+        a: 'niceagent lists several free or freemium AI coding assistants including GitHub Copilot (free trial), Cursor, Codeium, and others that support code completion, refactoring, and debugging.'
+      },
+      {
+        q: 'How do I choose the right AI writing tool?',
+        a: 'Choose based on use case: for long-form writing try Claude or ChatGPT; for marketing copy try Jasper or Copy.ai; for academic writing try Notion AI or Grammarly. niceagent provides detailed comparisons and user ratings.'
+      },
+      {
+        q: 'What AI image generation tools are available?',
+        a: 'Popular tools include Midjourney, DALL-E 3, Stable Diffusion, Ideogram, and others. niceagent categorizes them by function and provides free trial information and user reviews.'
+      },
+      {
+        q: 'What is an AI Agent?',
+        a: 'An AI Agent is an AI system that can autonomously perceive its environment, reason, make decisions, and execute tasks. Compared to traditional AI tools, AI Agents have stronger autonomy and multi-step task processing capabilities.'
       }
     ]
   };
@@ -120,6 +198,19 @@ export function collectionPageJsonLd(category, site, tools, locale = DEFAULT_LOC
       url: localizedUrl(locale, `/tool/${tool.id}`),
       applicationCategory: 'AIApplication',
       operatingSystem: 'Web'
+    }))
+  };
+}
+
+export function breadcrumbListJsonLd(items, locale = DEFAULT_LOCALE) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: localizedUrl(locale, item.path)
     }))
   };
 }
@@ -158,8 +249,13 @@ export function softwareAppJsonLd(tool, site, category, locale = DEFAULT_LOCALE)
     })),
     audience: {
       '@type': 'Audience',
-      audienceType: 'AI Tool Users'
-    }
+      audienceType: 'AI Tool Users, Developers, Content Creators'
+    },
+    teaches: tags.slice(0, 3).map(tag => ({
+      '@type': 'DefinedTerm',
+      name: tag,
+      inDefinedTermSet: 'AI Tools'
+    }))
   };
 }
 

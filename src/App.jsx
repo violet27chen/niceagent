@@ -17,10 +17,6 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(useGSAP, ScrollTrigger);
 }
 
-const ACCENT = '#6C5CE7';
-const SHADOW_REST = '0 1px 3px rgba(16,16,31,0.06)';
-const SHADOW_HOVER = '0 14px 34px rgba(16,16,31,0.15)';
-const BORDER_REST = '#E5E5EA';
 
 // Placeholder -> replace with the project's source repository.
 const GITHUB_URL = 'https://github.com/violet27chen/niceagent';
@@ -123,18 +119,14 @@ function DirectoryApp({ initial, query, locale }) {
 
       const enter = (card) => () =>
         gsap.to(card, {
-          y: -6,
-          boxShadow: SHADOW_HOVER,
-          borderColor: ACCENT,
-          duration: 0.35,
-          ease: 'back.out(2)'
+          y: -2,
+          duration: 0.3,
+          ease: 'power2.out'
         });
       const leave = (card) => () =>
         gsap.to(card, {
           y: 0,
-          boxShadow: SHADOW_REST,
-          borderColor: BORDER_REST,
-          duration: 0.35,
+          duration: 0.3,
           ease: 'power2.out'
         });
       const handlers = cards.map((card) => {
@@ -272,7 +264,7 @@ function ToolDetailApp({ initial, locale }) {
         <section className="detail">
           {hasIcon && (
             <div className="detail__icon">
-              <BrandIcon name={tool.icon} size={72} />
+              <BrandIcon name={tool.icon} size={72} imageUrl={tool.imageUrl} />
             </div>
           )}
           <div className="detail__head">

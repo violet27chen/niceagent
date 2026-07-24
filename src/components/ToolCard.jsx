@@ -20,7 +20,7 @@ export function ToolCard({ tool, locale }) {
       <div className="card__top">
         {hasIcon && (
           <div className="card__icon">
-            <BrandIcon name={tool.icon} size={44} />
+            <BrandIcon name={tool.icon} size={44} imageUrl={tool.imageUrl} />
           </div>
         )}
         <div className="card__head">

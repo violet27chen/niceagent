@@ -8,8 +8,10 @@ import {
   siteUrl,
   localizedUrl,
   altLinks,
+  organizationJsonLd,
   websiteJsonLd,
   faqJsonLd,
+  breadcrumbListJsonLd,
   collectionPageJsonLd,
   softwareAppJsonLd,
   buildSitemap
@@ -77,7 +79,7 @@ ${alternates}
 <link rel="apple-touch-icon" href="/icon.png" sizes="512x512" />
 <link rel="apple-touch-icon" href="/icon.png" sizes="512x512" />
 <link rel="manifest" href="/manifest.json" />
-<meta name="theme-color" content="#6c5ce7" />
+<meta name="theme-color" content="#2563eb" />
 <meta name="ai-agent" content="niceagent - AI Agent Directory" />
 <meta name="ai-topic" content="AI Agents, AI Tools, Artificial Intelligence" />
 <meta name="ai-category" content="${appPath === '/' ? 'AI Directory' : (appPath.startsWith('/category/') ? 'AI Category' : 'AI Tool')}" />
@@ -129,7 +131,7 @@ export async function run(outDir) {
         locale,
         title: `${siteName} - ${pick(data.site.tagline, locale)}`,
         description: pick(data.site.description, locale),
-        jsonLd: [websiteJsonLd(data.site, locale), faqJsonLd(locale)],
+        jsonLd: [organizationJsonLd(data.site, locale), websiteJsonLd(data.site, locale), faqJsonLd(locale)],
         bodyHtml: body,
         initial,
         canonical: localizedUrl(locale, '/'),
@@ -149,7 +151,13 @@ export async function run(outDir) {
         locale,
         title: `${pick(c.name, locale)} - ${siteName}`,
         description: pick(c.description, locale),
-        jsonLd: [collectionPageJsonLd(c, data.site, inCat, locale)],
+        jsonLd: [
+          breadcrumbListJsonLd([
+            { name: siteName, path: '/' },
+            { name: pick(c.name, locale), path: `/category/${c.id}` }
+          ], locale),
+          collectionPageJsonLd(c, data.site, inCat, locale)
+        ],
         bodyHtml: body,
         initial,
         canonical: localizedUrl(locale, `/category/${c.id}`),
@@ -169,7 +177,14 @@ export async function run(outDir) {
         locale,
         title: `${pick(t.name, locale)} - ${siteName}`,
         description: pick(t.description, locale),
-        jsonLd: [softwareAppJsonLd(t, data.site, category, locale)],
+        jsonLd: [
+          breadcrumbListJsonLd([
+            { name: siteName, path: '/' },
+            { name: category ? pick(category.name, locale) : 'AI Tools', path: category ? `/category/${category.id}` : '/' },
+            { name: pick(t.name, locale), path: `/tool/${t.id}` }
+          ], locale),
+          softwareAppJsonLd(t, data.site, category, locale)
+        ],
         bodyHtml: body,
         initial,
         canonical: localizedUrl(locale, `/tool/${t.id}`),
