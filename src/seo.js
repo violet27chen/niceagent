@@ -39,6 +39,15 @@ export function websiteJsonLd(site, locale = DEFAULT_LOCALE) {
       '@type': 'SearchAction',
       target: `${url}?q={search_term_string}`,
       'query-input': 'required name=search_term_string'
+    },
+    about: {
+      '@type': 'Thing',
+      name: 'AI Agents',
+      description: 'Artificial Intelligence Agents and Tools'
+    },
+    audience: {
+      '@type': 'Audience',
+      audienceType: 'AI Tool Users, Developers, Content Creators'
     }
   };
 }
@@ -117,6 +126,7 @@ export function collectionPageJsonLd(category, site, tools, locale = DEFAULT_LOC
 
 export function softwareAppJsonLd(tool, site, category, locale = DEFAULT_LOCALE) {
   const map = { Free: 'Free', Freemium: 'Freemium', Paid: 'Paid', Trial: 'FreeTrial' };
+  const tags = pick(tool.tags, locale) || [];
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -127,6 +137,8 @@ export function softwareAppJsonLd(tool, site, category, locale = DEFAULT_LOCALE)
     inLanguage: locale === 'en' ? 'en' : 'zh-Hans',
     applicationCategory: 'AIApplication',
     operatingSystem: 'Web',
+    applicationSubCategory: category ? pick(category.name, locale) : 'AI Tool',
+    keywords: tags.join(', '),
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -139,7 +151,15 @@ export function softwareAppJsonLd(tool, site, category, locale = DEFAULT_LOCALE)
       ratingCount: tool.reviews,
       bestRating: 5
     },
-    about: category ? pick(category.name, locale) : undefined
+    about: category ? pick(category.name, locale) : undefined,
+    featureList: tags.slice(0, 5).map(tag => ({
+      '@type': 'PropertyValue',
+      name: tag
+    })),
+    audience: {
+      '@type': 'Audience',
+      audienceType: 'AI Tool Users'
+    }
   };
 }
 

@@ -14,12 +14,41 @@ User-agent: anthropic-ai
 Allow: /
 Crawl-delay: 1
 
+User-agent: anthropic-ai/0.1
+Allow: /
+Crawl-delay: 1
+
 User-agent: PerplexityBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: PerplexityBot/1.0
 Allow: /
 Crawl-delay: 1
 
 User-agent: Google-Extended
 Allow: /
 Crawl-delay: 1
+
+User-agent: ChatGPT-User
+Allow: /
+Crawl-delay: 1
+
+User-agent: Claude-Web
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: FacebookBot
+Allow: /
+Crawl-delay: 1
+
+# Disallow common bot paths
+Disallow: /tmp/
+Disallow: /node_modules/
+Disallow: /.git/
 
 Sitemap: https://niceagent.cloud/sitemap.xml

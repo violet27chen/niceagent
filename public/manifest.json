@@ -1,0 +1,20 @@
+{
+  "name": "好用的智能体 - 全球 AI Agent 产品导航",
+  "short_name": "NiceAgent",
+  "description": "收录并分类展示当下仍在活跃运营的 AI Agent / AI 工具产品",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f6f8",
+  "theme_color": "#6c5ce7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "tools", "ai"],
+  "lang": "zh-Hans"
+}

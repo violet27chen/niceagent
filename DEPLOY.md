@@ -36,7 +36,7 @@ dist/
 ├─ assets/app.js              # 客户端 hydration + GSAP 动画
 ├─ assets/app.css             # 设计系统样式
 ├─ data/links.json            # 工具数据集（前端默认数据源）
-├─ robots.txt  _headers  _redirects  favicon.svg
+├─ robots.txt  _headers  _redirects  icon.svg  icon.png  manifest.json
 └─ sitemap.xml                # 66 条 URL，全部使用主域名
 ```
 

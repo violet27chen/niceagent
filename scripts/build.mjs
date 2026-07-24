@@ -1,5 +1,5 @@
 import esbuild from 'esbuild';
-import { rmSync, mkdirSync, existsSync, readFileSync, writeFileSync } from 'fs';
+import { rmSync, mkdirSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 
@@ -43,15 +43,18 @@ async function run() {
   rmSync(prerenderOut, { force: true });
 
   console.log('[3/3] Copying public assets + data…');
-  const publicFiles = ['robots.txt', '_headers', '_redirects', 'favicon.svg'];
-  if (existsSync(join(root, 'public'))) {
-    for (const f of publicFiles) {
-      const src = join(root, 'public', f);
-      if (existsSync(src)) {
-        writeFileSync(join(distDir, f), readFileSync(src));
-      }
+  const pubDir = join(root, 'public');
+  function copyRecursive(src, dest) {
+    const stat = statSync(src);
+    if (stat.isDirectory()) {
+      mkdirSync(dest, { recursive: true });
+      for (const f of readdirSync(src)) copyRecursive(join(src, f), join(dest, f));
+    } else {
+      writeFileSync(dest, readFileSync(src));
     }
   }
+  try { copyRecursive(pubDir, distDir); console.log('  public copied'); }
+  catch(e) { console.error('  copy ERROR:', e.message); }
   mkdirSync(join(distDir, 'data'), { recursive: true });
   writeFileSync(join(distDir, 'data', 'links.json'), readFileSync(join(root, 'data/links.json')));
 

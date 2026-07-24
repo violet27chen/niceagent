@@ -62,7 +62,7 @@ niceagent/
 │  ├─ build.mjs               # esbuild 打包 + 预渲染
 │  ├─ prerender.jsx           # SSG 渲染逻辑
 │  ├─ serve.mjs / dev.mjs / preview.mjs
-├─ public/                    # robots.txt / _headers / _redirects / favicon.svg
+├─ public/                    # robots.txt / _headers / _redirects / icon.svg / icon.png / manifest.json
 ├─ functions/api/             # 未来 Pages Functions 示例（无密钥）
 ├─ DEPLOY.md                  # 部署与双域名配置详解
 └─ package.json

@@ -63,8 +63,26 @@ ${alternates}
 <meta property="og:site_name" content="${siteName}" />
 <meta property="og:locale" content="${ogLocale}" />
 <meta property="og:locale:alternate" content="${ogAlt}" />
+<meta property="og:image" content="https://niceagent.cloud/icon.png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:image:alt" content="${siteName} - AI Agent Directory" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="/icon.png" type="image/png" />
+<meta name="twitter:title" content="${title}" />
+<meta name="twitter:description" content="${description}" />
+<meta name="twitter:image" content="https://niceagent.cloud/icon.png" />
+<meta name="twitter:image:alt" content="${siteName} - AI Agent Directory" />
+<meta name="twitter:site" content="@niceagent" />
+<link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
+<link rel="apple-touch-icon" href="/icon.png" sizes="512x512" />
+<link rel="apple-touch-icon" href="/icon.png" sizes="512x512" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#6c5ce7" />
+<meta name="ai-agent" content="niceagent - AI Agent Directory" />
+<meta name="ai-topic" content="AI Agents, AI Tools, Artificial Intelligence" />
+<meta name="ai-category" content="${appPath === '/' ? 'AI Directory' : (appPath.startsWith('/category/') ? 'AI Category' : 'AI Tool')}" />
+<meta name="ai-language" content="${locale === 'en' ? 'English' : 'Chinese'}" />
+<meta name="ai-crawl-delay" content="1" />
 <link rel="stylesheet" href="/assets/app.css" />
 <script>${redirectScript(locale)}</script>
 ${jsonLdStr}
