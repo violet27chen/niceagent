@@ -597,6 +597,7 @@
       "url": "https://ideogram.ai",
       "category": "image",
       "icon": "Ideogram",
+      "imageUrl": "/icons/ideogram.svg",
       "tags": {
         "zh": [
           "文字渲染",
