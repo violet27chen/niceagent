@@ -79,7 +79,7 @@ ${alternates}
 <link rel="apple-touch-icon" href="/icon.png" sizes="512x512" />
 <link rel="apple-touch-icon" href="/icon.png" sizes="512x512" />
 <link rel="manifest" href="/manifest.json" />
-<meta name="theme-color" content="#2563eb" />
+<meta name="theme-color" content="#fbfbfc" />
 <meta name="ai-agent" content="niceagent - AI Agent Directory" />
 <meta name="ai-topic" content="AI Agents, AI Tools, Artificial Intelligence" />
 <meta name="ai-category" content="${appPath === '/' ? 'AI Directory' : (appPath.startsWith('/category/') ? 'AI Category' : 'AI Tool')}" />

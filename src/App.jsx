@@ -49,12 +49,11 @@ function updateMeta(locale, activeCat, categories, site, count) {
   if (meta) meta.setAttribute('content', desc);
 }
 
-function DirectoryApp({ initial, query, locale }) {
+function DirectoryApp({ initial, query, locale, menuOpen, setMenuOpen }) {
   const { site, categories, tools } = initial.data;
   const [activeCat, setActiveCat] = useState(
     initial.view.type === 'category' ? initial.view.id : 'all'
   );
-  const [menuOpen, setMenuOpen] = useState(false);
   const containerRef = useRef(null);
   const gridRef = useRef(null);
 
@@ -164,15 +163,8 @@ function DirectoryApp({ initial, query, locale }) {
       {menuOpen && <div className="sidebar__scrim" onClick={() => setMenuOpen(false)} />}
 
       <main className="main">
+        <div className="content">
         <header className="hero">
-          <button
-            type="button"
-            className="hero__menu"
-            onClick={() => setMenuOpen(true)}
-            aria-label={t(locale, 'openMenu')}
-          >
-            <MenuIcon width={20} height={20} />
-          </button>
           <div className="hero__text">
             <h1 className="hero__title">
               {activeCategory ? pick(activeCategory.name, locale) : t(locale, 'heroTitle')}
@@ -197,6 +189,7 @@ function DirectoryApp({ initial, query, locale }) {
         {filtered.length === 0 && (
           <p className="empty">{t(locale, 'emptyResult')}</p>
         )}
+        </div>
       </main>
     </div>
   );
@@ -237,9 +230,11 @@ function ToolDetailApp({ initial, locale }) {
     return (
       <div className="shell" ref={containerRef}>
         <main className="main">
+          <div className="content">
           <div className="detail detail--missing">
             <h1>{t(locale, 'notFound')}</h1>
             <a className="backlink" href={localizedPath(locale, '/')}>← {t(locale, 'backHome')}</a>
+          </div>
           </div>
         </main>
       </div>
@@ -254,6 +249,7 @@ function ToolDetailApp({ initial, locale }) {
   return (
     <div className="shell" ref={containerRef}>
       <main className="main">
+        <div className="content">
         <a
           className="backlink"
           href={category ? localizedPath(locale, `/category/${category.id}`) : localizedPath(locale, '/')}
@@ -302,6 +298,7 @@ function ToolDetailApp({ initial, locale }) {
             </div>
           </>
         )}
+        </div>
       </main>
     </div>
   );
@@ -347,11 +344,22 @@ export default function App({ initial }) {
   const locale = (initial && initial.locale) || DEFAULT_LOCALE;
   const isTool = initial.view && initial.view.type === 'tool';
   const [query, setQuery] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
   const siteName = pick(initial.data.site.name, locale);
 
   return (
     <div className="app">
       <header className="navbar">
+        {!isTool && (
+          <button
+            type="button"
+            className="navbar__menu"
+            onClick={() => setMenuOpen(true)}
+            aria-label={t(locale, 'openMenu')}
+          >
+            <MenuIcon width={20} height={20} />
+          </button>
+        )}
         <a className="brand" href={localizedPath(locale, '/')} aria-label={fmt(t(locale, 'homeAria'), { name: siteName })}>
           <img src="/icon.png" alt="" className="brand__icon" aria-hidden="true" />
           <span className="brand__name">{siteName}</span>
@@ -379,7 +387,7 @@ export default function App({ initial }) {
       {isTool ? (
         <ToolDetailApp initial={initial} locale={locale} />
       ) : (
-        <DirectoryApp initial={initial} query={query} locale={locale} />
+        <DirectoryApp initial={initial} query={query} locale={locale} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       )}
 
       <footer className="footer">
