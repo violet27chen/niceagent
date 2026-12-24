@@ -99,9 +99,10 @@ dist/
 
 Cloudflare 的 **AI Crawl Control / Managed robots.txt** 会在 `public/robots.txt` 之前注入托管规则；截至 2026-12-24 实测线上返回 `Baiduspider: Disallow: /`、`GPTBot: Disallow: /`、`ClaudeBot: Disallow: /`、`CCBot: Disallow: /`、`Google-Extended: Disallow: /` 等，会导致百度与 AI 搜索无法抓取。**仓库内的 `Allow: /` 无法覆盖这些规则**，必须在控制台处理：
 
-1. 打开 Cloudflare Dashboard → 选中 `niceagent.cloud` zone → **Security → AI Crawl Control**（部分账户在 **Security → Bots → Managed robots.txt**）。
-2. 关闭托管 `Disallow` 规则，或把 `Baiduspider`、`GPTBot`、`ClaudeBot`、`CCBot`、`anthropic-ai`、`Google-Extended`、`PerplexityBot`、`GoogleOther` 全部设为 **Allow**。
-3. 验证：`curl -s https://niceagent.cloud/robots.txt | grep -A1 -E '^(User-agent: (Baiduspider|GPTBot|ClaudeBot)|Content-Signal)'` 不应再出现 `Disallow: /`。
+1. 打开 Cloudflare Dashboard → 选中 `niceagent.cloud` zone → **AI Crawl Control → Security**（2026-09 后新版界面为 **AI 流量管理 / Bot Preference Sync**，提供「搜索 / AI 训练 / AI 智能体」三个独立开关；旧版为 **Managed robots.txt**）。
+2. 将 **搜索（Search）类爬虫设为允许**；若希望被 AI 搜索引用，也关闭「禁止 AI 训练」对多功能爬虫的连带封禁（该开关会自动建立 WAF 规则，仅改静态 `robots.txt` 不够）。或在 Security 表格中把 `Baiduspider`、`GPTBot`、`ClaudeBot`、`CCBot`、`anthropic-ai`、`Google-Extended`、`PerplexityBot`、`GoogleOther` 逐项设为 **Allow**。
+3. 验证一（robots.txt）：`curl -s https://niceagent.cloud/robots.txt | grep -A1 -E '^(User-agent: (Baiduspider|GPTBot|ClaudeBot)|Content-Signal)'` 不应再出现 `Disallow: /`。
+4. 验证二（WAF 未拦截）：`curl -sI -A "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)" https://niceagent.cloud/` 应为 `200`（而非 `403`）。
 
 ### 2. 站点所有权验证（一次性，拿到 token 后填配置）
 
