@@ -16,16 +16,23 @@ const esbuildCommon = {
 
 async function run() {
   rmSync(distDir, { recursive: true, force: true });
-  console.log('[1/3] Bundling client (app.js + app.css)…');
-  await esbuild.build({
+  console.log('[1/3] Bundling client (hashed app.* resources)…');
+  const buildResult = await esbuild.build({
     ...esbuildCommon,
     entryPoints: [join(root, 'src/main.jsx')],
     outdir: join(distDir, 'assets'),
-    entryNames: 'app',
+    entryNames: 'app-[hash]',
+    metafile: true,
     minify: true,
     format: 'esm',
     target: 'es2020'
   });
+  const outputs = Object.keys(buildResult.metafile.outputs).map((p) => p.split('/').pop());
+  const assets = {
+    js: outputs.find((p) => p.endsWith('.js')),
+    css: outputs.find((p) => p.endsWith('.css'))
+  };
+  if (!assets.js || !assets.css) throw new Error('Client bundle did not produce js and css assets');
 
   console.log('[2/3] Prerendering static pages…');
   const prerenderOut = join(root, 'tmp/prerender.bundle.cjs');
@@ -39,7 +46,7 @@ async function run() {
     minify: false
   });
   const mod = await import('file://' + prerenderOut);
-  await mod.run(distDir);
+  await mod.run(distDir, assets);
   rmSync(prerenderOut, { force: true });
   rmSync(join(root, 'tmp'), { recursive: true, force: true });
 

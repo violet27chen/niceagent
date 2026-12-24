@@ -1,4 +1,4 @@
-import { readFileSync, existsSync, readdirSync } from 'fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { createHash } from 'crypto';
@@ -81,6 +81,36 @@ for (const rel of ['tools.js', 'categories.js', 'tools/[id].js']) {
 }
 check(existsSync(join(root, '.agents/skills')), 'missing canonical .agents/skills');
 check(!existsSync(join(root, '.claude/skills')), 'duplicate .claude/skills still present');
+
+// Guard against regressions that broke production: removed data fields must never
+// be read again, and immutable client assets must use content-hashed filenames.
+const buildSrc = readFileSync(join(root, 'scripts/build.mjs'), 'utf8');
+const headers = readFileSync(join(root, 'public/_headers'), 'utf8');
+check(buildSrc.includes("entryNames: 'app-[hash]'"), 'client bundle must use content-hashed filenames');
+check(/Cache-Control:\s*public, max-age=0, must-revalidate/.test(headers),
+  'HTML/default routes must not be cached long-term');
+check(/\/assets\/\*[\s\S]*?Cache-Control:\s*public, max-age=31536000, immutable/.test(headers),
+  'hashed /assets/* must be immutable-cached');
+const srcFiles = ['src', 'scripts/prerender.jsx'];
+function walkFiles(p) {
+  return statSync(p).isDirectory() ? readdirSync(p).flatMap((f) => walkFiles(join(p, f))) : [p];
+}
+for (const rel of srcFiles.flatMap((p) => walkFiles(join(root, p)))) {
+  const content = readFileSync(rel, 'utf8');
+  check(!/\.(rating|reviews)\b/.test(content), `removed rating/reviews field read in ${rel}`);
+}
+
+// If a build exists, ensure every HTML page references real hashed assets only.
+const distDir = join(root, 'dist');
+if (process.argv.includes('--dist')) {
+  const indexHtml = readFileSync(join(distDir, 'index.html'), 'utf8');
+  const refs = [...indexHtml.matchAll(/\/assets\/(app[^\s"']+?\.(?:js|css))/g)].map((m) => m[1]);
+  check(refs.length === 2, 'index.html must reference hashed js and css');
+  check(refs.every((r) => /^app-[A-Za-z0-9]+\.(js|css)$/.test(r) && existsSync(join(distDir, 'assets', r))),
+    'index.html references unhashed or missing client assets');
+  check(!existsSync(join(distDir, 'assets/app.js')), 'stale unhashed assets/app.js in dist');
+  check(!/"rating"|"reviews"/.test(indexHtml), 'removed rating/reviews fields leaked into prerendered HTML');
+}
 
 if (errors.length) {
   console.error('Check failed:\n - ' + errors.join('\n - '));

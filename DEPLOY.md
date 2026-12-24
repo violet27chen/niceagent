@@ -35,7 +35,7 @@ dist/
 ├─ en/index.html              # 英文首页
 ├─ category/<id>/index.html   # 6 个中文分类页（英文在 en/category/）
 ├─ tool/<id>/index.html       # 70 个中文工具详情页（英文在 en/tool/）
-├─ assets/app.js, app.css     # 客户端 hydration + GSAP + 设计系统
+├─ assets/app-<hash>.js/css   # 内容哈希客户端包（hydration + GSAP + 设计系统）
 ├─ icons/*.svg                # 自托管官方品牌 SVG（哈希锁定）
 ├─ data/links.json            # 工具数据集
 ├─ robots.txt  _headers  _redirects  icon.png  manifest.json
@@ -89,7 +89,7 @@ dist/
 - [ ] `https://niceagent.cloud/sitemap.xml` 含 **154** 条 `<loc>`，全部使用主域名（2 语言 × [首页 + 6 分类 + 70 工具]）。
 - [ ] 首页 HTML `<head>` 含 `Organization` / `WebSite` / `FAQPage` JSON-LD，且 `SearchAction` 指向的 `?q=` 可被前端正确读取。
 - [ ] 工具详情页含 `SoftwareApplication` + `BreadcrumbList` JSON-LD；`Offer` 仅对 `Free` 工具写 `price: "0"`，其余只写定价描述；**不输出虚构的 `AggregateRating`**。
-- [ ] `_headers` 已下发安全响应头与 `/assets/*` 长缓存。
+- [ ] `_headers` 已下发安全响应头、HTML 的 `max-age=0, must-revalidate` 与哈希 `/assets/*` 长缓存。
 - [ ] 在 Google Search Console / Bing Webmaster 提交 `https://niceagent.cloud/sitemap.xml`。
 
 ---

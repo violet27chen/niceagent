@@ -39,7 +39,7 @@ function redirectScript(locale) {
     `}catch(e){}})();`;
 }
 
-function doc({ locale, title, description, jsonLd, bodyHtml, initial, canonical, appPath, siteName }) {
+function doc({ locale, title, description, jsonLd, bodyHtml, initial, canonical, appPath, siteName, assets }) {
   const jsonLdStr = jsonLd
     .map((b) => `<script type="application/ld+json">${JSON.stringify(b)}</script>`)
     .join('\n');
@@ -84,14 +84,14 @@ ${alternates}
 <meta name="ai-category" content="${appPath === '/' ? 'AI Directory' : (appPath.startsWith('/category/') ? 'AI Category' : 'AI Tool')}" />
 <meta name="ai-language" content="${locale === 'en' ? 'English' : 'Chinese'}" />
 <meta name="ai-crawl-delay" content="1" />
-<link rel="stylesheet" href="/assets/app.css" />
+<link rel="stylesheet" href="/assets/${assets.css}" />
 <script>${redirectScript(locale)}</script>
 ${jsonLdStr}
 </head>
 <body>
 <div id="root">${bodyHtml}</div>
 <script>window.__NICEAGENT__=${initialJson};</script>
-<script type="module" src="/assets/app.js"></script>
+<script type="module" src="/assets/${assets.js}"></script>
 </body>
 </html>`;
 }
@@ -115,7 +115,7 @@ function outFile(locale, appPath) {
 
 let distDir = process.cwd() + '/dist';
 
-export async function run(outDir) {
+export async function run(outDir, assets = { js: 'app.js', css: 'app.css' }) {
   distDir = outDir;
   let pages = 0;
 
@@ -135,7 +135,8 @@ export async function run(outDir) {
         initial,
         canonical: localizedUrl(locale, '/'),
         appPath: '/',
-        siteName
+        siteName,
+        assets
       });
       write(outFile(locale, '/'), html);
       pages++;
@@ -161,7 +162,8 @@ export async function run(outDir) {
         initial,
         canonical: localizedUrl(locale, `/category/${c.id}`),
         appPath: `/category/${c.id}`,
-        siteName
+        siteName,
+        assets
       });
       write(outFile(locale, `/category/${c.id}`), html);
       pages++;
@@ -188,7 +190,8 @@ export async function run(outDir) {
         initial,
         canonical: localizedUrl(locale, `/tool/${t.id}`),
         appPath: `/tool/${t.id}`,
-        siteName
+        siteName,
+        assets
       });
       write(outFile(locale, `/tool/${t.id}`), html);
       pages++;

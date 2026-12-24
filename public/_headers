@@ -4,6 +4,11 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Robots-Tag: index, follow
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), usb=()
+  Cache-Control: public, max-age=0, must-revalidate
 
+# Hashed bundle names change on every build, so immutable caching is safe here.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=86400
