@@ -77,7 +77,6 @@ ${alternates}
 <meta name="twitter:site" content="@niceagent" />
 <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
 <link rel="apple-touch-icon" href="/icon.png" sizes="512x512" />
-<link rel="apple-touch-icon" href="/icon.png" sizes="512x512" />
 <link rel="manifest" href="/manifest.json" />
 <meta name="theme-color" content="#fbfbfc" />
 <meta name="ai-agent" content="niceagent - AI Agent Directory" />

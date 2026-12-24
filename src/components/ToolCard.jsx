@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrandIcon } from './BrandIcon';
-import { ArrowRightIcon, StarIcon, ExternalLinkIcon } from '../uiIcons';
-import { pick, t, pricingLabel, fmtReviews, localizedPath } from '../i18n';
+import { ArrowRightIcon, ExternalLinkIcon } from '../uiIcons';
+import { pick, t, pricingLabel, localizedPath } from '../i18n';
 
 export function ToolCard({ tool, locale }) {
   const name = pick(tool.name, locale);
@@ -31,11 +31,6 @@ export function ToolCard({ tool, locale }) {
           >
             {name}
           </a>
-          <div className="card__rating" title={`${tool.rating} / 5 · ${tool.reviews}`}>
-            <StarIcon width={13} height={13} />
-            <span className="card__rating-val">{tool.rating.toFixed(1)}</span>
-            <span className="card__reviews">({fmtReviews(locale, tool.reviews)})</span>
-          </div>
         </div>
       </div>
 

@@ -41,6 +41,7 @@ async function run() {
   const mod = await import('file://' + prerenderOut);
   await mod.run(distDir);
   rmSync(prerenderOut, { force: true });
+  rmSync(join(root, 'tmp'), { recursive: true, force: true });
 
   console.log('[3/3] Copying public assets + data…');
   const pubDir = join(root, 'public');
@@ -53,8 +54,8 @@ async function run() {
       writeFileSync(dest, readFileSync(src));
     }
   }
-  try { copyRecursive(pubDir, distDir); console.log('  public copied'); }
-  catch(e) { console.error('  copy ERROR:', e.message); }
+  copyRecursive(pubDir, distDir);
+  console.log('  public copied');
   mkdirSync(join(distDir, 'data'), { recursive: true });
   writeFileSync(join(distDir, 'data', 'links.json'), readFileSync(join(root, 'data/links.json')));
 

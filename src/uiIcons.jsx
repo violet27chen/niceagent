@@ -1,8 +1,5 @@
-// Minimal inline-SVG UI primitives.
-// @lobehub/icons ships brand logos only (no generic UI glyphs), so per the
-// spec's "emoji / primitive fallback when an icon is missing" rule we compose
-// small, consistent primitives from basic shapes rather than mixing in a
-// second icon library or using emoji for controls.
+// Minimal inline-SVG UI primitives, composed from basic shapes so controls
+// stay consistent with the self-hosted brand logos in public/icons/.
 import React from 'react';
 
 const base = {
@@ -61,14 +58,6 @@ export function ExternalLinkIcon(props) {
       <path d="M14 4h6v6" />
       <path d="M20 4L9 15" />
       <path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6" />
-    </svg>
-  );
-}
-
-export function StarIcon(props) {
-  return (
-    <svg {...base} fill="currentColor" stroke="none" {...props}>
-      <path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.9 6.2 20.9l1.1-6.47L2.6 9.85l6.5-.95z" />
     </svg>
   );
 }

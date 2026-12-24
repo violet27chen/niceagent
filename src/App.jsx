@@ -7,7 +7,6 @@ import { ToolCard } from './components/ToolCard';
 import { SearchBox } from './components/SearchBox';
 import { BrandIcon } from './components/BrandIcon';
 import { MenuIcon, ArrowRightIcon } from './uiIcons';
-import { BRAND_ICONS } from './iconRegistry';
 import { DOMAIN } from './seo';
 import {
   DEFAULT_LOCALE, pick, t, pricingLabel, fmt, localizedPath, stripLocale
@@ -81,9 +80,18 @@ function DirectoryApp({ initial, query, locale, menuOpen, setMenuOpen }) {
     const url = activeCat === 'all'
       ? localizedPath(locale, '/')
       : localizedPath(locale, `/category/${activeCat}`);
-    window.history.pushState({ cat: activeCat }, '', url);
+    window.history.pushState({ cat: activeCat }, '', url + window.location.search);
     updateMeta(locale, activeCat, categories, site, filtered.length);
   }, [activeCat]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (query) params.set('q', query);
+    else params.delete('q');
+    const qs = params.toString();
+    const url = window.location.pathname + (qs ? '?' + qs : '');
+    window.history.replaceState(window.history.state, '', url);
+  }, [query]);
 
   const handleSelect = (id) => {
     setActiveCat(id);
@@ -266,12 +274,6 @@ function ToolDetailApp({ initial, locale }) {
           <div className="detail__head">
             <h1 className="detail__name">{name}</h1>
             <div className="detail__rating">
-              <span className="card__rating">
-                <span className="card__rating-val">{tool.rating.toFixed(1)}</span>
-                <span className="card__reviews">
-                  {t(locale, 'ratingMid')}{tool.reviews.toLocaleString(locale === 'en' ? 'en-US' : 'zh-CN')}{t(locale, 'reviewsSuffix')}
-                </span>
-              </span>
               <span className={`badge badge--${tool.pricing.toLowerCase()}`}>
                 {pricingLabel(locale, tool.pricing)}
               </span>
@@ -317,8 +319,9 @@ function LangSwitch({ locale, view }) {
   const go = (target) => (e) => {
     if (typeof window === 'undefined') return;
     e.preventDefault();
+    try { window.localStorage.setItem('na_lang', target); } catch (_) {}
     const appPath = stripLocale(window.location.pathname);
-    window.location.href = localizedPath(target, appPath);
+    window.location.href = localizedPath(target, appPath) + window.location.search;
   };
 
   return (
@@ -346,6 +349,11 @@ export default function App({ initial }) {
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const siteName = pick(initial.data.site.name, locale);
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('q') || '';
+    if (q) setQuery(q);
+  }, []);
 
   return (
     <div className="app">
@@ -379,7 +387,7 @@ export default function App({ initial }) {
             rel="noopener noreferrer"
             aria-label="GitHub"
           >
-            {BRAND_ICONS.Github ? <BRAND_ICONS.Github size={20} /> : null}
+            <BrandIcon name="Github" size={20} />
           </a>
         </nav>
       </header>

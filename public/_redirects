@@ -1,5 +1,5 @@
 # Cloudflare Workers Static Assets _redirects only allow SAME-ORIGIN (relative) URLs.
 # The cross-domain 301 (agent.qiyuan.icu -> niceagent.cloud, path preserved) is
 # implemented as a Cloudflare dashboard Redirect Rule on the agent.qiyuan.icu zone
-# (see DEPLOY.md § 双域名策略). SPA fallback is handled by wrangler.jsonc
-# (assets.not_found_handling = "single-page-application").
+# (see DEPLOY.md § 双域名策略). Unknown paths return a real 404 via wrangler.jsonc
+# (assets.not_found_handling = "404").

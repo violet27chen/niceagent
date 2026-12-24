@@ -1,11 +1,15 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { SearchIcon, CloseIcon } from '../uiIcons';
 import { t } from '../i18n';
 
-// Controlled input with 300ms debounce (spec section 5.3).
-export function SearchBox({ onChange, locale }) {
-  const [val, setVal] = useState('');
+// Controlled input with 300ms debounce on the callback value.
+export function SearchBox({ value = '', onChange, locale }) {
+  const [val, setVal] = useState(value);
   const timer = useRef(null);
+
+  useEffect(() => {
+    setVal(value);
+  }, [value]);
 
   const handle = (e) => {
     const v = e.target.value;

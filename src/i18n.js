@@ -26,8 +26,6 @@ export const STRINGS = {
     notFound: '未找到该工具',
     backHome: '返回首页',
     related: '同类推荐',
-    ratingMid: ' / 5 · ',
-    reviewsSuffix: ' 条评价',
     footerTagline: '全球 AI Agent 产品导航',
     footerDomainTpl: '主域名 {domain}（权威来源）',
     sidebarAria: '分类侧栏',
@@ -52,8 +50,6 @@ export const STRINGS = {
     notFound: 'Tool not found',
     backHome: 'Back to home',
     related: 'Related tools',
-    ratingMid: ' / 5 · ',
-    reviewsSuffix: ' reviews',
     footerTagline: 'Global AI agent directory',
     footerDomainTpl: 'Primary domain {domain} (authoritative source)',
     sidebarAria: 'Category sidebar',
@@ -129,13 +125,3 @@ export function detectLocale() {
   return DEFAULT_LOCALE;
 }
 
-// Locale-aware review-count formatting.
-//   zh: 12000 -> "1.2万"      en: 12000 -> "12k"
-export function fmtReviews(locale, n) {
-  if (locale === 'en') {
-    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
-    return String(n);
-  }
-  if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '万';
-  return String(n);
-}

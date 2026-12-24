@@ -1,35 +1,19 @@
 import React from 'react';
-import { BRAND_ICONS } from '../iconRegistry';
 
-// Renders a brand logo from @lobehub/icons when the curated registry has it.
-// If the tool has no logo (icon === "" or an unknown name) it renders NOTHING —
-// no emoji, no monogram, no placeholder (per the project's icon policy).
+// Self-hosted brand logos from public/icons/<name>.svg (pinned to
+// @lobehub/icons-static-svg 1.107.0; Ideogram uses its official symbol).
+// No external CDN requests at runtime; an optional imageUrl overrides the path.
 export function BrandIcon({ name, size = 40, className, style, imageUrl }) {
-  // Use image URL if provided (for colored logos)
-  if (imageUrl) {
-    return (
-      <img 
-        src={imageUrl} 
-        alt={name}
-        width={size}
-        height={size}
-        className={className}
-        style={{ ...style, objectFit: 'contain' }}
-      />
-    );
-  }
-  
-  // Use CDN image for colored logo
-  const cdnUrl = `https://unpkg.com/@lobehub/icons-static-svg@latest/icons/${name.toLowerCase()}.svg`;
-  
+  const src = imageUrl || `/icons/${String(name).toLowerCase()}.svg`;
   return (
-    <img 
-      src={cdnUrl} 
+    <img
+      src={src}
       alt={name}
       width={size}
       height={size}
       className={className}
       style={{ ...style, objectFit: 'contain' }}
+      loading="lazy"
     />
   );
 }

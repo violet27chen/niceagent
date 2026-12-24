@@ -36,7 +36,7 @@ export function organizationJsonLd(site, locale = DEFAULT_LOCALE) {
     sameAs: [
       'https://github.com/violet27chen/niceagent'
     ],
-    foundingDate: '2025',
+    foundingDate: '2026',
     areaServed: {
       '@type': 'GeoCircle',
       geoMidpoint: {
@@ -107,7 +107,7 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       },
       {
         q: 'niceagent 上的工具都是真实的吗？',
-        a: '是的。站内收录的工具均为 2026 年仍在运营的真实产品，每条都附有原创中文简介、官网链接、定价模式与用户评分，方便你横向对比。'
+        a: '是的。站内收录的工具均为 2026 年仍在运营的真实产品，每条都附有原创中文简介、官网链接与定价模式，方便你横向对比。'
       },
       {
         q: '如何按场景查找 AI 工具？',
@@ -123,11 +123,11 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       },
       {
         q: '如何选择适合的 AI 写作工具？',
-        a: '根据使用场景选择：长文写作推荐 Claude、ChatGPT；营销文案推荐 Jasper、Copy.ai；学术写作推荐 Notion AI、Grammarly。niceagent 提供详细的工具对比和用户评分。'
+        a: '根据使用场景选择：长文写作推荐 Claude、ChatGPT；营销文案推荐 Jasper、Copy.ai；学术写作推荐 Notion AI、Grammarly。niceagent 提供按场景分类的工具简介与定价信息。'
       },
       {
         q: 'AI 图像生成工具有哪些？',
-        a: '主流工具包括 Midjourney、DALL-E 3、Stable Diffusion、Ideogram 等。niceagent 按功能分类收录，并提供免费试用信息和用户评价。'
+        a: '主流工具包括 Midjourney、DALL-E 3、Stable Diffusion、Ideogram 等。niceagent 按功能分类收录，并提供官网入口与定价模式。'
       },
       {
         q: '什么是 AI Agent？',
@@ -141,7 +141,7 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       },
       {
         q: 'Are the tools on niceagent real?',
-        a: 'Yes. Every tool listed is a real product still operating in 2026, with an original description, official link, pricing model and user rating so you can compare them side by side.'
+        a: 'Yes. Every tool listed is a real product still operating in 2026, with an original description, official link and pricing model so you can compare them side by side.'
       },
       {
         q: 'How do I find AI tools by use case?',
@@ -157,11 +157,11 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       },
       {
         q: 'How do I choose the right AI writing tool?',
-        a: 'Choose based on use case: for long-form writing try Claude or ChatGPT; for marketing copy try Jasper or Copy.ai; for academic writing try Notion AI or Grammarly. niceagent provides detailed comparisons and user ratings.'
+        a: 'Choose based on use case: for long-form writing try Claude or ChatGPT; for marketing copy try Jasper or Copy.ai; for academic writing try Notion AI or Grammarly. niceagent provides scene-based descriptions and pricing models.'
       },
       {
         q: 'What AI image generation tools are available?',
-        a: 'Popular tools include Midjourney, DALL-E 3, Stable Diffusion, Ideogram, and others. niceagent categorizes them by function and provides free trial information and user reviews.'
+        a: 'Popular tools include Midjourney, DALL-E 3, Stable Diffusion, Ideogram, and others. niceagent categorizes them by function and provides official links and pricing models.'
       },
       {
         q: 'What is an AI Agent?',
@@ -232,15 +232,9 @@ export function softwareAppJsonLd(tool, site, category, locale = DEFAULT_LOCALE)
     keywords: tags.join(', '),
     offers: {
       '@type': 'Offer',
-      price: '0',
+      ...(tool.pricing === 'Free' ? { price: '0' } : {}),
       priceCurrency: 'USD',
       description: map[tool.pricing] || tool.pricing
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: tool.rating,
-      ratingCount: tool.reviews,
-      bestRating: 5
     },
     about: category ? pick(category.name, locale) : undefined,
     featureList: tags.slice(0, 5).map(tag => ({

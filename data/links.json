@@ -112,9 +112,7 @@
           "Agent"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.8,
-      "reviews": 12800
+      "pricing": "Freemium"
     },
     {
       "id": "github-copilot",
@@ -138,9 +136,7 @@
           "Copilot"
         ]
       },
-      "pricing": "Paid",
-      "rating": 4.6,
-      "reviews": 36200
+      "pricing": "Paid"
     },
     {
       "id": "claude-code",
@@ -151,7 +147,7 @@
       },
       "url": "https://claude.ai/claude-code",
       "category": "coding",
-      "icon": "Anthropic",
+      "icon": "claudecode-color",
       "tags": {
         "zh": [
           "终端智能体",
@@ -164,9 +160,7 @@
           "Claude"
         ]
       },
-      "pricing": "Paid",
-      "rating": 4.7,
-      "reviews": 8900
+      "pricing": "Paid"
     },
     {
       "id": "replit-agent",
@@ -177,7 +171,7 @@
       },
       "url": "https://replit.com",
       "category": "coding",
-      "icon": "Replit",
+      "icon": "replit-color",
       "tags": {
         "zh": [
           "全栈",
@@ -190,9 +184,7 @@
           "Deploy"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.3,
-      "reviews": 6100
+      "pricing": "Freemium"
     },
     {
       "id": "cline",
@@ -216,9 +208,7 @@
           "Autonomous"
         ]
       },
-      "pricing": "Free",
-      "rating": 4.6,
-      "reviews": 4200
+      "pricing": "Free"
     },
     {
       "id": "codex",
@@ -242,9 +232,7 @@
           "Automation"
         ]
       },
-      "pricing": "Paid",
-      "rating": 4.4,
-      "reviews": 2900
+      "pricing": "Paid"
     },
     {
       "id": "chatgpt",
@@ -268,9 +256,7 @@
           "Assistant"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.7,
-      "reviews": 98200
+      "pricing": "Freemium"
     },
     {
       "id": "claude",
@@ -281,7 +267,7 @@
       },
       "url": "https://claude.ai",
       "category": "writing",
-      "icon": "Anthropic",
+      "icon": "claude-color",
       "tags": {
         "zh": [
           "长上下文",
@@ -294,9 +280,7 @@
           "Artifacts"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.7,
-      "reviews": 71500
+      "pricing": "Freemium"
     },
     {
       "id": "gemini",
@@ -307,7 +291,7 @@
       },
       "url": "https://gemini.google.com",
       "category": "writing",
-      "icon": "Gemini",
+      "icon": "gemini-color",
       "tags": {
         "zh": [
           "多模态",
@@ -320,9 +304,7 @@
           "Search"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.5,
-      "reviews": 54300
+      "pricing": "Freemium"
     },
     {
       "id": "perplexity",
@@ -333,7 +315,7 @@
       },
       "url": "https://www.perplexity.ai",
       "category": "writing",
-      "icon": "Perplexity",
+      "icon": "perplexity-color",
       "tags": {
         "zh": [
           "答案引擎",
@@ -346,9 +328,7 @@
           "Citations"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.6,
-      "reviews": 41800
+      "pricing": "Freemium"
     },
     {
       "id": "poe",
@@ -359,7 +339,7 @@
       },
       "url": "https://poe.com",
       "category": "writing",
-      "icon": "Poe",
+      "icon": "poe-color",
       "tags": {
         "zh": [
           "聚合",
@@ -372,9 +352,7 @@
           "Bots"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.4,
-      "reviews": 22300
+      "pricing": "Freemium"
     },
     {
       "id": "kimi",
@@ -385,7 +363,7 @@
       },
       "url": "https://kimi.moonshot.cn",
       "category": "writing",
-      "icon": "Moonshot",
+      "icon": "moonshot",
       "tags": {
         "zh": [
           "长文档",
@@ -398,9 +376,7 @@
           "Search"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.5,
-      "reviews": 33600
+      "pricing": "Freemium"
     },
     {
       "id": "deepseek",
@@ -411,7 +387,7 @@
       },
       "url": "https://www.deepseek.com",
       "category": "writing",
-      "icon": "DeepSeek",
+      "icon": "deepseek-color",
       "tags": {
         "zh": [
           "开源",
@@ -424,9 +400,7 @@
           "Cost-efficient"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.6,
-      "reviews": 28900
+      "pricing": "Freemium"
     },
     {
       "id": "yuanbao",
@@ -440,7 +414,7 @@
       },
       "url": "https://yuanbao.tencent.com",
       "category": "writing",
-      "icon": "Yuanbao",
+      "icon": "yuanbao-color",
       "tags": {
         "zh": [
           "中文",
@@ -453,9 +427,7 @@
           "WeChat"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.3,
-      "reviews": 15400
+      "pricing": "Freemium"
     },
     {
       "id": "midjourney",
@@ -466,7 +438,7 @@
       },
       "url": "https://www.midjourney.com",
       "category": "image",
-      "icon": "Midjourney",
+      "icon": "midjourney",
       "tags": {
         "zh": [
           "艺术",
@@ -479,9 +451,7 @@
           "Stylized"
         ]
       },
-      "pricing": "Paid",
-      "rating": 4.7,
-      "reviews": 47600
+      "pricing": "Paid"
     },
     {
       "id": "dall-e",
@@ -505,9 +475,7 @@
           "Text rendering"
         ]
       },
-      "pricing": "Paid",
-      "rating": 4.4,
-      "reviews": 33100
+      "pricing": "Paid"
     },
     {
       "id": "stable-diffusion",
@@ -518,7 +486,7 @@
       },
       "url": "https://stability.ai",
       "category": "image",
-      "icon": "Stability",
+      "icon": "stability-brand-color",
       "tags": {
         "zh": [
           "开源",
@@ -531,9 +499,7 @@
           "Fine-tune"
         ]
       },
-      "pricing": "Free",
-      "rating": 4.5,
-      "reviews": 39800
+      "pricing": "Free"
     },
     {
       "id": "flux",
@@ -557,9 +523,7 @@
           "Prompt adherence"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.6,
-      "reviews": 12700
+      "pricing": "Freemium"
     },
     {
       "id": "firefly",
@@ -570,7 +534,7 @@
       },
       "url": "https://www.adobe.com/products/firefly.html",
       "category": "image",
-      "icon": "Adobe",
+      "icon": "adobe-color",
       "tags": {
         "zh": [
           "可商用",
@@ -583,9 +547,7 @@
           "Generative fill"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.3,
-      "reviews": 18600
+      "pricing": "Freemium"
     },
     {
       "id": "ideogram",
@@ -597,7 +559,6 @@
       "url": "https://ideogram.ai",
       "category": "image",
       "icon": "Ideogram",
-      "imageUrl": "/icons/ideogram.svg",
       "tags": {
         "zh": [
           "文字渲染",
@@ -610,9 +571,7 @@
           "Poster"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.4,
-      "reviews": 9400
+      "pricing": "Freemium"
     },
     {
       "id": "recraft",
@@ -636,35 +595,7 @@
           "Brand"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.5,
-      "reviews": 8100
-    },
-    {
-      "id": "runway-img",
-      "name": "Runway",
-      "description": {
-        "zh": "以视频生成闻名的创意套件，同样提供强大的图像生成与编辑。Gen 系列模型、无限画布与 Magic Tools 覆盖从概念到成片的流程，是 AI 原生影视工作流的标杆。",
-        "en": "A creative suite famous for video that also offers powerful image generation and editing. Its Gen models, infinite canvas and Magic Tools span concept to final cut, a benchmark for AI-native production."
-      },
-      "url": "https://runwayml.com",
-      "category": "image",
-      "icon": "Runway",
-      "tags": {
-        "zh": [
-          "创意套件",
-          "Magic Tools",
-          "影视"
-        ],
-        "en": [
-          "Creative suite",
-          "Magic Tools",
-          "Film"
-        ]
-      },
-      "pricing": "Freemium",
-      "rating": 4.5,
-      "reviews": 16900
+      "pricing": "Freemium"
     },
     {
       "id": "runway",
@@ -675,7 +606,7 @@
       },
       "url": "https://runwayml.com",
       "category": "video",
-      "icon": "Runway",
+      "icon": "runway",
       "tags": {
         "zh": [
           "文生视频",
@@ -688,9 +619,7 @@
           "Film"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.5,
-      "reviews": 16900
+      "pricing": "Freemium"
     },
     {
       "id": "pika",
@@ -714,9 +643,7 @@
           "Shorts"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.2,
-      "reviews": 11200
+      "pricing": "Freemium"
     },
     {
       "id": "kling",
@@ -730,7 +657,7 @@
       },
       "url": "https://klingai.com",
       "category": "video",
-      "icon": "Kling",
+      "icon": "kling-color",
       "tags": {
         "zh": [
           "长时长",
@@ -743,9 +670,7 @@
           "Camera control"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.4,
-      "reviews": 13800
+      "pricing": "Freemium"
     },
     {
       "id": "sora",
@@ -769,9 +694,7 @@
           "Narrative"
         ]
       },
-      "pricing": "Paid",
-      "rating": 4.6,
-      "reviews": 9100
+      "pricing": "Paid"
     },
     {
       "id": "luma",
@@ -782,7 +705,7 @@
       },
       "url": "https://lumalabs.ai",
       "category": "video",
-      "icon": "Luma",
+      "icon": "luma-color",
       "tags": {
         "zh": [
           "运动流畅",
@@ -795,9 +718,7 @@
           "3D"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.3,
-      "reviews": 8600
+      "pricing": "Freemium"
     },
     {
       "id": "veo",
@@ -808,7 +729,7 @@
       },
       "url": "https://deepmind.google",
       "category": "video",
-      "icon": "Google",
+      "icon": "google-color",
       "tags": {
         "zh": [
           "高分辨率",
@@ -821,9 +742,7 @@
           "Realism"
         ]
       },
-      "pricing": "Paid",
-      "rating": 4.4,
-      "reviews": 6300
+      "pricing": "Paid"
     },
     {
       "id": "haiper",
@@ -847,9 +766,7 @@
           "Stylized"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4,
-      "reviews": 5400
+      "pricing": "Freemium"
     },
     {
       "id": "microsoft-copilot",
@@ -860,7 +777,7 @@
       },
       "url": "https://www.microsoft.com/copilot",
       "category": "office",
-      "icon": "Microsoft",
+      "icon": "microsoft-color",
       "tags": {
         "zh": [
           "Office",
@@ -873,9 +790,7 @@
           "Compliance"
         ]
       },
-      "pricing": "Paid",
-      "rating": 4.3,
-      "reviews": 27400
+      "pricing": "Paid"
     },
     {
       "id": "gemini-workspace",
@@ -886,7 +801,7 @@
       },
       "url": "https://workspace.google.com",
       "category": "office",
-      "icon": "Gemini",
+      "icon": "gemini-color",
       "tags": {
         "zh": [
           "Workspace",
@@ -899,9 +814,7 @@
           "Collaboration"
         ]
       },
-      "pricing": "Paid",
-      "rating": 4.2,
-      "reviews": 19200
+      "pricing": "Paid"
     },
     {
       "id": "notion-ai",
@@ -925,9 +838,7 @@
           "Search"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.4,
-      "reviews": 23600
+      "pricing": "Freemium"
     },
     {
       "id": "microsoft-designer",
@@ -938,7 +849,7 @@
       },
       "url": "https://designer.microsoft.com",
       "category": "design",
-      "icon": "Microsoft",
+      "icon": "microsoft-color",
       "tags": {
         "zh": [
           "平面",
@@ -951,9 +862,919 @@
           "DALL·E"
         ]
       },
-      "pricing": "Freemium",
-      "rating": 4.1,
-      "reviews": 10200
+      "pricing": "Freemium"
+    },
+    {
+      "id": "devin",
+      "name": "Devin",
+      "description": {
+        "zh": "Cognition 推出的 AI 软件工程师，能在云端沙箱中自主拆解需求、编写与调试代码、运行测试并提交 Pull Request，适合处理完整的工程任务。",
+        "en": "An AI software engineer by Cognition that plans tasks, writes and debugs code, runs tests and opens pull requests in a cloud sandbox."
+      },
+      "url": "https://devin.ai",
+      "category": "coding",
+      "icon": "devin-color",
+      "tags": {
+        "zh": [
+          "AI 工程师",
+          "自主开发",
+          "PR"
+        ],
+        "en": [
+          "AI Engineer",
+          "Autonomous",
+          "PR"
+        ]
+      },
+      "pricing": "Paid"
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "description": {
+        "zh": "AWS 推出的规格驱动 AI 开发环境，提供 IDE 与 CLI，通过可执行规格说明、Steering 规则与 Agent Hooks 把原型推进到生产代码。",
+        "en": "AWS's spec-driven AI development environment with an IDE and CLI, executable specs, steering rules and agent hooks for production code."
+      },
+      "url": "https://kiro.dev",
+      "category": "coding",
+      "icon": "kiro-color",
+      "tags": {
+        "zh": [
+          "规格驱动",
+          "AI IDE",
+          "Agent"
+        ],
+        "en": [
+          "Spec-driven",
+          "AI IDE",
+          "Agent"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "trae",
+      "name": "TRAE",
+      "description": {
+        "zh": "字节跳动旗下全链路 AI 开发平台，SOLO 模式可自主推进编码与调试，并支持多项目、多 Agent 并行协作与自定义智能体生态。",
+        "en": "ByteDance's AI development platform with SOLO autonomous coding, multi-project parallel agents and a customizable agent ecosystem."
+      },
+      "url": "https://trae.ai",
+      "category": "coding",
+      "icon": "trae-color",
+      "tags": {
+        "zh": [
+          "AI IDE",
+          "多 Agent",
+          "SOLO"
+        ],
+        "en": [
+          "AI IDE",
+          "Multi-Agent",
+          "SOLO"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder",
+      "description": {
+        "zh": "阿里推出的编程智能体工作台，覆盖桌面端、AI 原生 IDE、JetBrains 插件与 CLI，具备深度代码库感知和规范生成能力。",
+        "en": "Alibaba's agentic coding workspace spanning desktop, native IDE, JetBrains plugin and CLI with deep codebase awareness and spec generation."
+      },
+      "url": "https://qoder.com",
+      "category": "coding",
+      "icon": "qoder-color",
+      "tags": {
+        "zh": [
+          "编程智能体",
+          "IDE",
+          "CLI"
+        ],
+        "en": [
+          "Coding Agent",
+          "IDE",
+          "CLI"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "codebuddy",
+      "name": "CodeBuddy",
+      "description": {
+        "zh": "腾讯云 AI 编程助手，集成代码补全、智能对话、工程级任务执行与多模型切换，适配主流 IDE 与开发者工作流。",
+        "en": "Tencent Cloud's AI coding assistant offering completion, chat, repository-level task execution and multi-model support across major IDEs."
+      },
+      "url": "https://www.codebuddy.cn",
+      "category": "coding",
+      "icon": "codebuddy-color",
+      "tags": {
+        "zh": [
+          "代码补全",
+          "腾讯",
+          "IDE"
+        ],
+        "en": [
+          "Completion",
+          "Tencent",
+          "IDE"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "openhands",
+      "name": "OpenHands",
+      "description": {
+        "zh": "开源 AI 软件开发智能体平台，可在隔离环境中执行命令、编辑文件、浏览网页并运行测试，支持自托管与自定义工作流。",
+        "en": "An open-source AI software agent platform that runs commands, edits files and tests in a sandbox, with self-hosting and custom workflows."
+      },
+      "url": "https://www.openhands.dev",
+      "category": "coding",
+      "icon": "openhands-color",
+      "tags": {
+        "zh": [
+          "开源",
+          "AI Agent",
+          "自托管"
+        ],
+        "en": [
+          "Open Source",
+          "AI Agent",
+          "Self-hosted"
+        ]
+      },
+      "pricing": "Free"
+    },
+    {
+      "id": "zencoder",
+      "name": "Zencoder",
+      "description": {
+        "zh": "面向团队的 AI 编程智能体平台，支持多仓库索引、Zen Agents 自定义代理、单元测试生成与 VS Code / JetBrains 集成。",
+        "en": "A team-oriented AI coding agent platform with multi-repo indexing, custom Zen Agents, test generation and IDE integrations."
+      },
+      "url": "https://zencoder.ai",
+      "category": "coding",
+      "icon": "zencoder-color",
+      "tags": {
+        "zh": [
+          "多仓库",
+          "团队",
+          "Zen Agents"
+        ],
+        "en": [
+          "Multi-repo",
+          "Team",
+          "Zen Agents"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "codegeex",
+      "name": "CodeGeeX",
+      "description": {
+        "zh": "智谱 AI 推出的代码助手，支持多编程语言补全、代码生成、解释与对话式重构，并适配主流开发环境。",
+        "en": "Zhipu AI's coding assistant with multi-language completion, code generation, explanation and conversational refactoring."
+      },
+      "url": "https://codegeex.cn",
+      "category": "coding",
+      "icon": "codegeex-color",
+      "tags": {
+        "zh": [
+          "代码补全",
+          "智谱",
+          "开源模型"
+        ],
+        "en": [
+          "Completion",
+          "Zhipu",
+          "Open Model"
+        ]
+      },
+      "pricing": "Free"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI",
+      "description": {
+        "zh": "法国 Mistral AI 官方平台，通过 Le Chat 提供多模型对话、文档分析与代码辅助，并开放多款可自托管的权重模型。",
+        "en": "Mistral AI's official platform with Le Chat for chat, document analysis and coding, plus open-weight models available for self-hosting."
+      },
+      "url": "https://mistral.ai",
+      "category": "writing",
+      "icon": "mistral-color",
+      "tags": {
+        "zh": [
+          "Le Chat",
+          "开放权重",
+          "欧洲"
+        ],
+        "en": [
+          "Le Chat",
+          "Open Weights",
+          "Europe"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen",
+      "description": {
+        "zh": "阿里云通义千问官方对话入口，支持长文本写作、文档与图片理解、代码辅助及多轮问答，并提供多尺寸开放模型。",
+        "en": "Alibaba's official Qwen chat entry for long-form writing, document and image understanding, coding and multi-turn Q&A."
+      },
+      "url": "https://chat.qwen.ai",
+      "category": "writing",
+      "icon": "qwen-color",
+      "tags": {
+        "zh": [
+          "通义千问",
+          "多模态",
+          "阿里云"
+        ],
+        "en": [
+          "Qwen",
+          "Multimodal",
+          "Alibaba"
+        ]
+      },
+      "pricing": "Free"
+    },
+    {
+      "id": "qingyan",
+      "name": "智谱清言",
+      "description": {
+        "zh": "智谱 AI 旗下对话助手，基于 GLM 系列模型提供写作、问答、文件解读与智能体功能，覆盖工作与学习场景。",
+        "en": "Zhipu AI's conversational assistant powered by GLM models, offering writing, Q&A, file reading and agents for work and study."
+      },
+      "url": "https://chatglm.cn",
+      "category": "writing",
+      "icon": "qingyan-color",
+      "tags": {
+        "zh": [
+          "GLM",
+          "对话",
+          "写作"
+        ],
+        "en": [
+          "GLM",
+          "Chat",
+          "Writing"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "spark",
+      "name": "讯飞星火",
+      "description": {
+        "zh": "科大讯飞推出的大模型助手，以语音交互见长，支持口语陪练、文案创作、文档解读与多模态输入。",
+        "en": "iFlytek's LLM assistant with strong voice interaction, supporting speaking practice, copywriting, document reading and multimodal input."
+      },
+      "url": "https://xinghuo.xfyun.cn",
+      "category": "writing",
+      "icon": "spark-color",
+      "tags": {
+        "zh": [
+          "语音交互",
+          "讯飞",
+          "写作"
+        ],
+        "en": [
+          "Voice",
+          "iFlytek",
+          "Writing"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "monica",
+      "name": "Monica",
+      "description": {
+        "zh": "浏览器扩展与桌面端 AI 助手，聚合多款主流模型，用于网页总结、邮件与文案写作、翻译及侧边栏对话。",
+        "en": "A browser extension and desktop AI assistant aggregating multiple models for page summarization, writing, translation and sidebar chat."
+      },
+      "url": "https://monica.im",
+      "category": "writing",
+      "icon": "monica-color",
+      "tags": {
+        "zh": [
+          "浏览器助手",
+          "多模型",
+          "总结"
+        ],
+        "en": [
+          "Browser Assistant",
+          "Multi-model",
+          "Summary"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "baichuan",
+      "name": "百川智能",
+      "description": {
+        "zh": "百川智能官方平台与开放接口，提供大模型对话、文本生成与面向医疗等垂直场景的 AI 应用能力。",
+        "en": "Baichuan Intelligent's official platform and API for LLM chat, text generation and domain-specific AI applications."
+      },
+      "url": "https://www.baichuan-ai.com",
+      "category": "writing",
+      "icon": "baichuan-color",
+      "tags": {
+        "zh": [
+          "大模型",
+          "开放平台",
+          "中文"
+        ],
+        "en": [
+          "LLM",
+          "API",
+          "Chinese"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "stepfun",
+      "name": "阶跃星辰",
+      "description": {
+        "zh": "阶跃星辰多模态大模型官方入口，提供对话创作、图像与视频理解能力，并面向开发者开放模型 API。",
+        "en": "StepFun's official multimodal LLM portal for chat, creation, image and video understanding, with developer APIs."
+      },
+      "url": "https://www.stepfun.com",
+      "category": "writing",
+      "icon": "stepfun-color",
+      "tags": {
+        "zh": [
+          "多模态",
+          "大模型",
+          "API"
+        ],
+        "en": [
+          "Multimodal",
+          "LLM",
+          "API"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "exa",
+      "name": "Exa",
+      "description": {
+        "zh": "面向 AI 应用与 Agent 的神经搜索 API，以语义理解替代关键词匹配，提供实时网页检索、内容抽取与研究辅助。",
+        "en": "A neural search API for AI apps and agents, using semantic retrieval instead of keywords for live web search and content extraction."
+      },
+      "url": "https://exa.ai",
+      "category": "writing",
+      "icon": "exa-color",
+      "tags": {
+        "zh": [
+          "AI 搜索",
+          "语义检索",
+          "API"
+        ],
+        "en": [
+          "AI Search",
+          "Semantic",
+          "API"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "briaai",
+      "name": "Bria",
+      "description": {
+        "zh": "面向品牌与营销团队的视觉 AI 平台，Fibo 系列模型基于授权数据训练，支持品牌风格一致的商品图生成与编辑。",
+        "en": "A visual AI platform for brand and marketing teams; its Fibo models are trained on licensed data for on-brand image generation and editing."
+      },
+      "url": "https://bria.ai",
+      "category": "design",
+      "icon": "briaai-color",
+      "tags": {
+        "zh": [
+          "品牌视觉",
+          "商用授权",
+          "图像编辑"
+        ],
+        "en": [
+          "Brand Visuals",
+          "Licensed Data",
+          "Editing"
+        ]
+      },
+      "pricing": "Paid"
+    },
+    {
+      "id": "kolors",
+      "name": "可图 Kolors",
+      "description": {
+        "zh": "快手推出的 AI 图像生成模型与创作工具，支持文生图、图生图与风格化设计，适合电商与内容配图。",
+        "en": "Kuaishou's AI image generation model and creative tool for text-to-image, image-to-image and stylized visuals for e-commerce and content."
+      },
+      "url": "https://kolors.kuaishou.com",
+      "category": "image",
+      "icon": "kolors-color",
+      "tags": {
+        "zh": [
+          "文生图",
+          "快手",
+          "电商配图"
+        ],
+        "en": [
+          "Text-to-Image",
+          "Kuaishou",
+          "E-commerce"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "hunyuan",
+      "name": "腾讯混元",
+      "description": {
+        "zh": "腾讯混元大模型官方入口，提供文生图、多模态理解、AI 搜索与 3D 内容生成等创作能力。",
+        "en": "Tencent's official Hunyuan portal offering text-to-image, multimodal understanding, AI search and 3D content generation."
+      },
+      "url": "https://hunyuan.tencent.com",
+      "category": "image",
+      "icon": "hunyuan-color",
+      "tags": {
+        "zh": [
+          "腾讯",
+          "文生图",
+          "3D"
+        ],
+        "en": [
+          "Tencent",
+          "Text-to-Image",
+          "3D"
+        ]
+      },
+      "pricing": "Free"
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "description": {
+        "zh": "开源节点式 AI 图像与视频生成工作流工具，可自由编排模型、LoRA 与控制条件，支持本地运行与批量生产。",
+        "en": "An open-source node-based workflow engine for AI image and video generation, with local execution and fine-grained model control."
+      },
+      "url": "https://www.comfy.org",
+      "category": "image",
+      "icon": "comfyui-color",
+      "tags": {
+        "zh": [
+          "节点工作流",
+          "开源",
+          "本地部署"
+        ],
+        "en": [
+          "Node Workflow",
+          "Open Source",
+          "Local"
+        ]
+      },
+      "pricing": "Free"
+    },
+    {
+      "id": "vidu",
+      "name": "Vidu",
+      "description": {
+        "zh": "生数科技与清华大学联合推出的 AI 视频生成平台，支持文生视频、图生视频、首尾帧与多主体参考一致性控制。",
+        "en": "An AI video platform from Shengshu Technology and Tsinghua University supporting text/image-to-video, first-last frame and subject consistency."
+      },
+      "url": "https://vidu.com",
+      "category": "video",
+      "icon": "vidu-color",
+      "tags": {
+        "zh": [
+          "参考生视频",
+          "主体一致性",
+          "国产"
+        ],
+        "en": [
+          "Reference-to-Video",
+          "Consistency",
+          "Chinese"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "pixverse",
+      "name": "PixVerse",
+      "description": {
+        "zh": "AI 视频创作平台，提供文生视频、图生视频、镜头运动控制与创意模板，适合短视频与营销内容制作。",
+        "en": "An AI video creation platform with text/image-to-video, camera motion control and templates for short-form and marketing videos."
+      },
+      "url": "https://pixverse.ai",
+      "category": "video",
+      "icon": "pixverse-color",
+      "tags": {
+        "zh": [
+          "文生视频",
+          "模板",
+          "短视频"
+        ],
+        "en": [
+          "Text-to-Video",
+          "Templates",
+          "Short Video"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "cogvideo",
+      "name": "智谱清影",
+      "description": {
+        "zh": "智谱 AI 推出的视频生成产品，基于 CogVideo 系列模型，支持文生视频、图生视频与快捷模板创作。",
+        "en": "Zhipu AI's video generator built on CogVideo models, supporting text-to-video, image-to-video and quick creative templates."
+      },
+      "url": "https://chatglm.cn/video",
+      "category": "video",
+      "icon": "cogvideo-color",
+      "tags": {
+        "zh": [
+          "CogVideo",
+          "智谱",
+          "图生视频"
+        ],
+        "en": [
+          "CogVideo",
+          "Zhipu",
+          "Image-to-Video"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "jimeng",
+      "name": "即梦 AI",
+      "description": {
+        "zh": "字节跳动旗下 AI 影像创作平台，覆盖文生图、图生视频、智能画布与数字人，面向设计与短视频创作者。",
+        "en": "ByteDance's AI visual creation platform covering text-to-image, image-to-video, smart canvas and digital humans for creators."
+      },
+      "url": "https://jimeng.jianying.com",
+      "category": "video",
+      "icon": "jimeng-color",
+      "tags": {
+        "zh": [
+          "即梦",
+          "图生视频",
+          "数字人"
+        ],
+        "en": [
+          "Jimeng",
+          "Image-to-Video",
+          "Avatar"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "hailuo",
+      "name": "海螺 AI",
+      "description": {
+        "zh": "MiniMax 旗下 AI 视频与对话产品，视频生成支持文生、图生与角色表演，以运镜和人物动态表现见长。",
+        "en": "MiniMax's AI video and chat product featuring text/image-to-video and character performance with cinematic camera motion."
+      },
+      "url": "https://hailuoai.video",
+      "category": "video",
+      "icon": "hailuo-color",
+      "tags": {
+        "zh": [
+          "MiniMax",
+          "角色表演",
+          "图生视频"
+        ],
+        "en": [
+          "MiniMax",
+          "Performance",
+          "Image-to-Video"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "make",
+      "name": "Make",
+      "description": {
+        "zh": "可视化自动化平台，通过拖拽场景连接应用、数据库与 AI 服务，用于构建无需大量代码的业务流程。",
+        "en": "A visual automation platform that connects apps, databases and AI services in drag-and-drop scenarios without heavy coding."
+      },
+      "url": "https://www.make.com",
+      "category": "office",
+      "icon": "make-color",
+      "tags": {
+        "zh": [
+          "自动化",
+          "工作流",
+          "低代码"
+        ],
+        "en": [
+          "Automation",
+          "Workflow",
+          "Low-code"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "description": {
+        "zh": "成熟的应用自动化与 AI 编排平台，支持连接数千款 SaaS，用触发器与动作串联跨应用任务和 AI 步骤。",
+        "en": "An established automation and AI orchestration platform connecting thousands of SaaS apps via triggers, actions and AI steps."
+      },
+      "url": "https://zapier.com",
+      "category": "office",
+      "icon": "zapier-color",
+      "tags": {
+        "zh": [
+          "自动化",
+          "集成",
+          "SaaS"
+        ],
+        "en": [
+          "Automation",
+          "Integration",
+          "SaaS"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "description": {
+        "zh": "开源工作流自动化平台，支持自托管、内置 AI Agent 节点与自定义代码，适合对数据隐私有要求的团队。",
+        "en": "An open-source workflow automation platform with self-hosting, built-in AI agent nodes and custom code for privacy-conscious teams."
+      },
+      "url": "https://n8n.io",
+      "category": "office",
+      "icon": "n8n-color",
+      "tags": {
+        "zh": [
+          "开源",
+          "自托管",
+          "AI Agent"
+        ],
+        "en": [
+          "Open Source",
+          "Self-hosted",
+          "AI Agent"
+        ]
+      },
+      "pricing": "Free"
+    },
+    {
+      "id": "deepl",
+      "name": "DeepL",
+      "description": {
+        "zh": "基于神经网络的翻译与写作辅助工具，提供高准确度多语种互译、文档翻译、术语表与润色建议。",
+        "en": "A neural translation and writing assistant offering accurate multilingual translation, document translation, glossaries and polishing."
+      },
+      "url": "https://www.deepl.com",
+      "category": "office",
+      "icon": "deepl-color",
+      "tags": {
+        "zh": [
+          "翻译",
+          "文档",
+          "润色"
+        ],
+        "en": [
+          "Translation",
+          "Documents",
+          "Polishing"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "doc2x",
+      "name": "Doc2X",
+      "description": {
+        "zh": "文档智能处理工具，支持 PDF 转 Word / Markdown、复杂公式与表格识别、扫描件增强以及双语对照翻译与知识库问答。",
+        "en": "A document intelligence tool for PDF-to-Word/Markdown conversion, formula and table recognition, scan enhancement and bilingual translation."
+      },
+      "url": "https://noedgeai.com",
+      "category": "office",
+      "icon": "doc2x-color",
+      "tags": {
+        "zh": [
+          "PDF 转换",
+          "公式识别",
+          "论文"
+        ],
+        "en": [
+          "PDF Conversion",
+          "OCR",
+          "Papers"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "dify",
+      "name": "Dify",
+      "description": {
+        "zh": "开源 LLM 应用开发平台，内置 RAG 知识库、可视化工作流、Agent 编排与 API 发布，可自托管或云端使用。",
+        "en": "An open-source LLM app platform with RAG knowledge bases, visual workflows, agent orchestration and API publishing."
+      },
+      "url": "https://dify.ai",
+      "category": "office",
+      "icon": "dify-color",
+      "tags": {
+        "zh": [
+          "RAG",
+          "工作流",
+          "开源"
+        ],
+        "en": [
+          "RAG",
+          "Workflow",
+          "Open Source"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "fastgpt",
+      "name": "FastGPT",
+      "description": {
+        "zh": "基于大模型的 AI Agent 应用平台，集成知识库问答、可视化工作流、工具调用与技能扩展，支持快速搭建专属助手。",
+        "en": "An LLM-based AI agent platform integrating knowledge-base Q&A, visual workflows, tool calling and skill extensions."
+      },
+      "url": "https://fastgpt.cn",
+      "category": "office",
+      "icon": "fastgpt-color",
+      "tags": {
+        "zh": [
+          "知识库",
+          "Agent",
+          "工作流"
+        ],
+        "en": [
+          "Knowledge Base",
+          "Agent",
+          "Workflow"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "lobehub",
+      "name": "LobeHub",
+      "description": {
+        "zh": "多模型 AI 助手与 Agent 平台，提供 Agent 市场、知识库、跨设备记忆同步及 Web / 桌面 / 移动多端应用。",
+        "en": "A multi-model AI assistant and agent platform with an agent marketplace, knowledge bases, synced memory and web/desktop/mobile apps."
+      },
+      "url": "https://lobehub.com",
+      "category": "office",
+      "icon": "lobehub-color",
+      "tags": {
+        "zh": [
+          "Agent 市场",
+          "多端同步",
+          "知识库"
+        ],
+        "en": [
+          "Agent Market",
+          "Multi-device",
+          "Knowledge"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "cherrystudio",
+      "name": "Cherry Studio",
+      "description": {
+        "zh": "开源桌面 AI 工作台，聚合云端与本地模型，支持预设助手、知识库、MCP 服务与定时任务，客户端免费使用。",
+        "en": "An open-source desktop AI workspace uniting cloud and local models with assistants, knowledge bases, MCP servers and scheduled tasks."
+      },
+      "url": "https://cherry-ai.com",
+      "category": "office",
+      "icon": "cherrystudio-color",
+      "tags": {
+        "zh": [
+          "桌面端",
+          "开源",
+          "MCP"
+        ],
+        "en": [
+          "Desktop",
+          "Open Source",
+          "MCP"
+        ]
+      },
+      "pricing": "Free"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "description": {
+        "zh": "协作式界面设计平台，内置 AI 能力可辅助生成设计变体、智能填充、图层整理与从提示词快速搭建界面草案。",
+        "en": "A collaborative interface design platform with built-in AI for design variants, smart fill, layer cleanup and prompt-based drafts."
+      },
+      "url": "https://www.figma.com",
+      "category": "design",
+      "icon": "figma-color",
+      "tags": {
+        "zh": [
+          "UI 设计",
+          "协作",
+          "设计系统"
+        ],
+        "en": [
+          "UI Design",
+          "Collaboration",
+          "Design System"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "meshy",
+      "name": "Meshy",
+      "description": {
+        "zh": "AI 3D 模型生成平台，支持文本与图片生成 3D 资产、自动贴图与骨骼绑定，适用于游戏、影视与 3D 打印。",
+        "en": "An AI 3D model generator supporting text/image-to-3D, texturing and rigging for games, VFX and 3D printing."
+      },
+      "url": "https://www.meshy.ai",
+      "category": "design",
+      "icon": "meshy-color",
+      "tags": {
+        "zh": [
+          "3D 生成",
+          "贴图",
+          "游戏资产"
+        ],
+        "en": [
+          "3D Generation",
+          "Texturing",
+          "Game Assets"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "tripo",
+      "name": "Tripo",
+      "description": {
+        "zh": "AI 3D 建模工具，可将文字或图片转为高保真模型并输出干净的引擎级四边面网格，支持 GLB / FBX / STL 导出。",
+        "en": "An AI 3D modeling tool turning text or images into detailed models with clean quad meshes and GLB/FBX/STL export."
+      },
+      "url": "https://www.tripo3d.ai",
+      "category": "design",
+      "icon": "tripo-color",
+      "tags": {
+        "zh": [
+          "3D 建模",
+          "四边面",
+          "3D 打印"
+        ],
+        "en": [
+          "3D Modeling",
+          "Quad Mesh",
+          "3D Printing"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "description": {
+        "zh": "通过自然语言描述生成可运行 Web 应用与界面的 AI 建站工具，支持实时预览、迭代修改与一键部署。",
+        "en": "An AI app builder that turns natural-language prompts into working web apps and UIs with live preview and one-click deployment."
+      },
+      "url": "https://lovable.dev",
+      "category": "design",
+      "icon": "lovable-color",
+      "tags": {
+        "zh": [
+          "AI 建站",
+          "界面生成",
+          "全栈"
+        ],
+        "en": [
+          "AI Builder",
+          "UI Generation",
+          "Full-stack"
+        ]
+      },
+      "pricing": "Freemium"
     }
   ]
 }

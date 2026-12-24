@@ -1,6 +1,7 @@
-// GET /api/tools  -> list tools (supports ?category=&q=&page=&pageSize=)
+// GET /api/tools -> list tools (supports ?category=&q=&page=&pageSize=)
 // Reads the bundled dataset from the deployed /data/links.json.
 // Secrets are NEVER exposed here; only public catalog data is served.
+import { pick } from '../../src/i18n.js';
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -11,6 +12,14 @@ function json(data, status = 200) {
       'cache-control': 'public, max-age=300'
     }
   });
+}
+
+function searchText(tool) {
+  return [
+    pick(tool.name, 'zh'), pick(tool.name, 'en'),
+    pick(tool.description, 'zh'), pick(tool.description, 'en'),
+    ...(pick(tool.tags, 'zh') || []), ...(pick(tool.tags, 'en') || [])
+  ].join(' ').toLowerCase();
 }
 
 export async function onRequest({ url }) {
@@ -28,9 +37,7 @@ export async function onRequest({ url }) {
     if (category) tools = tools.filter((t) => t.category === category);
     if (q) {
       const s = q.toLowerCase();
-      tools = tools.filter((t) =>
-        (t.name + ' ' + t.description + ' ' + t.tags.join(' ')).toLowerCase().includes(s)
-      );
+      tools = tools.filter((t) => searchText(t).includes(s));
     }
 
     const total = tools.length;
