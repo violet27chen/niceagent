@@ -23,7 +23,7 @@
 npm ci           # 按 package-lock.json 安装依赖
 npm test         # 数据/图标/配置一致性校验
 npm run dev      # 构建一次 + 监听 src/data 自动重建，端口 5173
-npm run build    # 生产构建：esbuild 打包 + 预渲染 154 个静态页 + 拷贝 public/data
+npm run build    # 生产构建：esbuild 打包 + 预渲染 182 个静态页 + 拷贝 public/data
 npm run preview  # 预览 dist/ 产物，端口 4173
 ```
 
@@ -31,16 +31,16 @@ npm run preview  # 预览 dist/ 产物，端口 4173
 
 ```
 dist/
-├─ index.html                 # 中文首页（70 张卡片已 SSG，含 JSON-LD）
+├─ index.html                 # 中文首页（83 张卡片 + 精选/赞助位已 SSG，含 JSON-LD）
 ├─ en/index.html              # 英文首页
-├─ category/<id>/index.html   # 6 个中文分类页（英文在 en/category/）
-├─ tool/<id>/index.html       # 70 个中文工具详情页（英文在 en/tool/）
+├─ category/<id>/index.html   # 7 个中文分类页（英文在 en/category/）
+├─ tool/<id>/index.html       # 83 个中文工具详情页（英文在 en/tool/）
 ├─ assets/app-<hash>.js/css   # 内容哈希客户端包（hydration + GSAP + 设计系统）
 ├─ icons/*.svg                # 自托管官方品牌 SVG（哈希锁定）
 ├─ data/links.json            # 工具数据集
 ├─ robots.txt  _headers  _redirects  icon.png  manifest.json  404.html
-├─ llms.txt                   # AI 搜索引擎 / LLM 纯文本目录索引（70 款工具）
-└─ sitemap.xml                # 154 条 URL（2 语言 × 77 路径），含 lastmod 与 hreflang
+├─ llms.txt                   # AI 搜索引擎 / LLM 纯文本目录索引（83 款工具）
+└─ sitemap.xml                # 182 条 URL（2 语言 × 91 路径），含 lastmod 与 hreflang
 ```
 
 > `dist/` 与 `node_modules/` 已在 `.gitignore` 中忽略，无需提交。
@@ -89,8 +89,8 @@ dist/
 
 站内已就绪，并由 `npm test` / `npm run build` 自动校验：
 
-- 154 个 SSG 页面（中英双语），`<title>` / `<meta description>` 全部唯一，主域名 canonical + `zh-Hans` / `en` / `x-default` hreflang。
-- `sitemap.xml`：154 条 URL，含 `<lastmod>` 与完整 hreflang 交替链接。
+- 182 个 SSG 页面（中英双语），`<title>` / `<meta description>` 全部唯一，主域名 canonical + `zh-Hans` / `en` / `x-default` hreflang。
+- `sitemap.xml`：182 条 URL，含 `<lastmod>` 与完整 hreflang 交替链接。
 - `Organization` / `WebSite(SearchAction)` / `FAQPage` / `CollectionPage` / `SoftwareApplication` / `BreadcrumbList` JSON-LD，无虚构 `AggregateRating`；详情页含同分类工具内链。
 - `robots.txt` 放行全部搜索引擎与 AI 搜索爬虫并声明 Sitemap；真实 404 页面（`noindex`）；`llms.txt` 纯文本目录索引。
 - `_headers` 下发 HTML `max-age=0, must-revalidate` 与哈希 `/assets/*` 长缓存。
@@ -136,8 +136,8 @@ Cloudflare 的 **AI Crawl Control / Managed robots.txt** 会在 `public/robots.t
 ```bash
 curl -sI https://niceagent.cloud/ | grep -iE 'HTTP/|cache-control|x-robots-tag'
 curl -s https://niceagent.cloud/robots.txt | tail -3
-curl -s https://niceagent.cloud/sitemap.xml | grep -c '<loc>'       # 154
-curl -s https://niceagent.cloud/sitemap.xml | grep -c '<lastmod>'   # 154
+curl -s https://niceagent.cloud/sitemap.xml | grep -c '<loc>'       # 182
+curl -s https://niceagent.cloud/sitemap.xml | grep -c '<lastmod>'   # 182
 curl -s https://niceagent.cloud/llms.txt | grep -c 'niceagent.cloud/tool/'
 curl -sI https://niceagent.cloud/nonexistent-test-xyz | grep -i HTTP/  # 404
 curl -sI https://agent.qiyuan.icu/category/image | grep -iE 'HTTP/|location:'  # 期望 301
@@ -163,4 +163,4 @@ curl -sI https://agent.qiyuan.icu/category/image | grep -iE 'HTTP/|location:'  #
 | `npm run preview` | 本地预览 `dist/`（4173） |
 | `npm run deploy` | 手动部署（`wrangler deploy`） |
 | `curl -I https://agent.qiyuan.icu/<path>` | 验证 301 重定向 |
-| `curl -s https://niceagent.cloud/sitemap.xml \| grep -c '<loc>'` | 校验 sitemap URL 数（应为 154） |
+| `curl -s https://niceagent.cloud/sitemap.xml \| grep -c '<loc>'` | 校验 sitemap URL 数（应为 182） |

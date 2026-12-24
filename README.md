@@ -12,12 +12,13 @@
 
 ## 特性
 
-- **70 款真实产品 / 6 大分类**：编程助手、内容创作、图像生成、视频制作、办公效率、设计工具。
-- **服务端渲染（SSG）**：70 张卡片与详情页在构建期烘焙进 HTML，首屏即内容，利于抓取与分享；中英双语共 154 页 + `sitemap.xml`。
+- **83 款真实产品 / 7 大分类**：编程助手、内容创作、图像生成、视频制作、办公效率、设计工具、API 中转与聚合。
+- **服务端渲染（SSG）**：83 张卡片与详情页在构建期烘焙进 HTML，首屏即内容，利于抓取与分享；中英双语共 182 页 + `sitemap.xml`。
 - **GSAP 动效**：卡片入场、悬停微动与分类切换均有动画，尊重 `prefers-reduced-motion`。
 - **搜索引擎 / AI-SEO 友好**：每页注入 `Organization` / `WebSite` / `FAQPage` / `CollectionPage` / `BreadcrumbList` / `SoftwareApplication` JSON-LD（含真实定价描述，不含虚构评分），`sitemap.xml` 含 `lastmod` 与 hreflang，另配 `robots.txt`、`404.html`、`llms.txt`、`_headers`、`_redirects`，并支持在 `data/links.json` 的 `site.verification` 配置 Google / Bing / 百度站点验证标签（详见 `DEPLOY.md` § 五）。
 - **双域名 301 策略**：主域 `niceagent.cloud` 归集全部 SEO 权重，辅助域 `agent.qiyuan.icu` 保留路径跳转。
-- **零密钥、零外部图标 CDN**：全部品牌 SVG 取自官方图标包 `@lobehub/icons-static-svg` 1.107.0（Ideogram 为仓库内官方标志），自托管于 `public/icons/`，并由 `icons-lock.json` 记录 SHA-256 哈希；`npm test` 会校验每个图标与官方原件完全一致，禁止自绘或替换。
+- **零密钥、零外部图标 CDN**：全部品牌 SVG 取自官方图标包 `@lobehub/icons-static-svg` 1.107.0（Ideogram 与 `codexProapi` / `27capi` 使用各自项目官方标志），自托管于 `public/icons/`，并由 `icons-lock.json` 记录 SHA-256 哈希与来源；`npm test` 会校验每个图标与官方原件完全一致，禁止自绘或替换。
+- **可配置的精选 / 赞助位**：`site.sponsors` 在首页与详情页以独立区块 SSG 直出，强制 `rel="sponsored nofollow noopener noreferrer"` 与可见披露标签，不污染 JSON-LD 与工具官网链接。
 
 ---
 
@@ -41,7 +42,7 @@ Node.js 22（见 `.node-version`）。
 npm ci           # 按 lockfile 安装依赖
 npm test         # 校验数据集、图标与配置一致性
 npm run dev      # 本地开发：构建一次 + 监听 src/data 自动重建，端口 5173
-npm run build    # 生产构建，输出到 dist/（154 个 HTML + sitemap）
+npm run build    # 生产构建，输出到 dist/（182 个 HTML + sitemap + llms.txt）
 npm run preview  # 预览 dist/ 产物，端口 4173（接近 Cloudflare 行为）
 ```
 
@@ -55,7 +56,7 @@ niceagent/
 ├─ src/
 │  ├─ App.jsx                 # 主应用：分类 / 搜索(?q=) / GSAP / 详情页 / 语言切换
 │  ├─ main.jsx                # 客户端入口（hydration）
-│  ├─ components/             # ToolCard / CategoryNav / SearchBox / BrandIcon
+│  ├─ components/             # ToolCard / CategoryNav / SearchBox / BrandIcon / SponsorStrip
 │  ├─ i18n.js                 # 中英字典与本地化工具函数
 │  ├─ seo.js                  # JSON-LD 与 sitemap 生成
 │  └─ styles.css              # 设计系统
@@ -101,6 +102,28 @@ niceagent/
 3. 运行 `npm test && npm run build`，全站页面与 `sitemap.xml` 自动重新生成。
 
 > `pricing` 可选 `Free | Freemium | Paid | Trial`。不收录未经核实的评分或评价数，以免违反搜索引擎结构化数据政策。
+
+---
+
+## 精选 / 赞助位
+
+在 `data/links.json` 的 `site.sponsors` 数组中增减条目即可控制首页与详情页的推广位（设为 `[]` 即关闭）：
+
+```json
+{
+  "id": "codexproapi",
+  "name": "Codex Pro API",
+  "description": { "zh": "中文简介", "en": "English description" },
+  "url": "https://github.com/violet27chen/codexProapi",
+  "icon": "codexproapi",
+  "label": { "zh": "作者项目", "en": "By the author" },
+  "rel": "sponsored nofollow noopener noreferrer"
+}
+```
+
+- 图标同样必须是 `icons-lock.json` 中的官方原件；若来自自有项目仓库，请在 `source` 字段注明仓库与文件路径。
+- `label` 会作为可见披露徽章展示，商业合作可写「赞助 / Sponsored」；`rel` 必须同时含 `sponsored` 与 `nofollow`（`npm test` 强制校验）。
+- 赞助链接不写入 `SoftwareApplication` JSON-LD，也不替换工具条目的官网 `url`。
 
 ---
 

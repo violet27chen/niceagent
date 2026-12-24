@@ -103,7 +103,7 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
     zh: [
       {
         q: 'niceagent（好用的智能体）是什么？',
-        a: 'niceagent 是一个全球 AI Agent 产品导航站，按编程、写作、图像、视频、办公、设计等场景分类收录正在活跃运营的 AI 工具，帮助你快速发现并直达合适的产品。'
+        a: 'niceagent 是一个全球 AI Agent 产品导航站，按编程、写作、图像、视频、办公、设计与 API 中转聚合等场景分类收录正在活跃运营的 AI 工具，帮助你快速发现并直达合适的产品。'
       },
       {
         q: 'niceagent 上的工具都是真实的吗？',
@@ -111,7 +111,7 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       },
       {
         q: '如何按场景查找 AI 工具？',
-        a: '使用左侧分类导航切换编程助手、内容创作、图像生成、视频制作、办公效率与设计工具等分类，或在顶部搜索框输入名称、描述或标签实时筛选。'
+        a: '使用左侧分类导航切换编程助手、内容创作、图像生成、视频制作、办公效率、设计工具与 API 中转聚合等分类，或在顶部搜索框输入名称、描述或标签实时筛选。'
       },
       {
         q: 'niceagent 会收录国产大模型工具吗？',
@@ -130,6 +130,10 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
         a: '主流工具包括 Midjourney、DALL-E 3、Stable Diffusion、Ideogram 等。niceagent 按功能分类收录，并提供官网入口与定价模式。'
       },
       {
+        q: '有哪些好用的 AI API 中转与聚合平台？',
+        a: '常见选择包括 OpenRouter、AIHubMix、硅基流动 SiliconFlow、ModelScope 魔搭与 New API，它们通过 OpenAI 兼容接口统一接入多家模型；本站也收录了作者开源的 Codex Pro API 与 27c API，便于自建部署。'
+      },
+      {
         q: '什么是 AI Agent？',
         a: 'AI Agent（智能体）是能够自主感知环境、推理决策并执行任务的 AI 系统。相比传统 AI 工具，AI Agent 具备更强的自主性和多步骤任务处理能力。'
       }
@@ -137,7 +141,7 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
     en: [
       {
         q: 'What is niceagent?',
-        a: 'niceagent is a global AI agent directory. It lists live, real-world AI tools organized by use case — coding, writing, image, video, productivity and design — so you can discover and jump straight to the right product.'
+        a: 'niceagent is a global AI agent directory. It lists live, real-world AI tools organized by use case — coding, writing, image, video, productivity, design and API gateways — so you can discover and jump straight to the right product.'
       },
       {
         q: 'Are the tools on niceagent real?',
@@ -145,7 +149,7 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       },
       {
         q: 'How do I find AI tools by use case?',
-        a: 'Use the category sidebar to switch between coding assistants, content creation, image generation, video, productivity and design tools, or type a name, description or tag in the search box to filter in real time.'
+        a: 'Use the category sidebar to switch between coding assistants, content creation, image generation, video, productivity, design tools and API gateways, or type a name, description or tag in the search box to filter in real time.'
       },
       {
         q: 'Does niceagent include Chinese AI models?',
@@ -162,6 +166,10 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       {
         q: 'What AI image generation tools are available?',
         a: 'Popular tools include Midjourney, DALL-E 3, Stable Diffusion, Ideogram, and others. niceagent categorizes them by function and provides official links and pricing models.'
+      },
+      {
+        q: 'Which AI API gateways and model aggregators are worth using?',
+        a: 'Popular options include OpenRouter, AIHubMix, SiliconFlow, ModelScope and New API, which expose multiple providers through an OpenAI-compatible endpoint. The directory also lists the author\'s open-source Codex Pro API and 27c API for self-hosting.'
       },
       {
         q: 'What is an AI Agent?',

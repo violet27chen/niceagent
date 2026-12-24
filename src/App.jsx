@@ -6,6 +6,7 @@ import { CategoryNav } from './components/CategoryNav';
 import { ToolCard } from './components/ToolCard';
 import { SearchBox } from './components/SearchBox';
 import { BrandIcon } from './components/BrandIcon';
+import { SponsorStrip } from './components/SponsorStrip';
 import { MenuIcon, ArrowRightIcon } from './uiIcons';
 import { DOMAIN } from './seo';
 import {
@@ -188,6 +189,10 @@ function DirectoryApp({ initial, query, locale, menuOpen, setMenuOpen }) {
           </div>
         </header>
 
+        {activeCat === 'all' && !query.trim() && (
+          <SponsorStrip sponsors={site.sponsors} locale={locale} />
+        )}
+
         <div className="grid" ref={gridRef}>
           {filtered.map((tool) => (
             <ToolCard key={tool.id} tool={tool} locale={locale} />
@@ -204,7 +209,7 @@ function DirectoryApp({ initial, query, locale, menuOpen, setMenuOpen }) {
 }
 
 function ToolDetailApp({ initial, locale }) {
-  const { categories, tools } = initial.data;
+  const { site, categories, tools } = initial.data;
   const tool = tools.find((tl) => tl.id === initial.view.id) || null;
   const containerRef = useRef(null);
   const gridRef = useRef(null);
@@ -300,6 +305,8 @@ function ToolDetailApp({ initial, locale }) {
             </div>
           </>
         )}
+
+        <SponsorStrip sponsors={site.sponsors} locale={locale} compact />
         </div>
       </main>
     </div>

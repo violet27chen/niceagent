@@ -54,6 +54,35 @@ for (const t of data.tools) {
   }
 }
 
+// Sponsored / featured placements: every icon must be an official locked SVG
+// and every outbound link must carry explicit sponsored + nofollow disclosure.
+const sponsors = data.site.sponsors || [];
+const sponsorIds = new Set();
+for (const s of sponsors) {
+  for (const k of ['id', 'name', 'description', 'url', 'icon', 'label', 'rel']) {
+    check(s[k] != null, `sponsor ${s.id}: missing ${k}`);
+  }
+  check(!sponsorIds.has(s.id), `duplicate sponsor id: ${s.id}`);
+  sponsorIds.add(s.id);
+  check(String(s.url).startsWith('https://'), `sponsor ${s.id}: url must be https`);
+  const rel = String(s.rel || '').toLowerCase().split(/\s+/);
+  check(rel.includes('sponsored') && rel.includes('nofollow'),
+    `sponsor ${s.id}: rel must include sponsored and nofollow`);
+  for (const field of ['name', 'description', 'label']) {
+    const v = s[field];
+    check(typeof v === 'string' || (v && typeof v.zh === 'string' && typeof v.en === 'string'),
+      `sponsor ${s.id}: ${field} must be string or { zh, en }`);
+  }
+  const file = `${s.icon.toLowerCase()}.svg`;
+  const locked = iconLock.files[file];
+  check(Boolean(locked), `sponsor ${s.id}: icon ${file} is not in icons-lock.json`);
+  if (locked) {
+    const full = join(root, 'public/icons', file);
+    check(existsSync(full) && sha256(readFileSync(full)) === locked.sha256,
+      `sponsor ${s.id}: icon ${file} hash mismatch with official source`);
+  }
+}
+
 check(Boolean(iconLock.files['github.svg']), 'missing github.svg in icons-lock.json');
 for (const file of readdirSync(join(root, 'public/icons'))) {
   if (!file.endsWith('.svg')) continue;
@@ -64,7 +93,7 @@ for (const file of readdirSync(join(root, 'public/icons'))) {
     `unlocked or modified icon: ${file}`);
 }
 
-const src = ['src/App.jsx', 'src/components/BrandIcon.jsx', 'src/components/ToolCard.jsx']
+const src = ['src/App.jsx', 'src/components/BrandIcon.jsx', 'src/components/ToolCard.jsx', 'src/components/SponsorStrip.jsx']
   .map((p) => readFileSync(join(root, p), 'utf8')).join('\n');
 check(!/unpkg\.com|jsdelivr\.net|cdnjs\.cloudflare\.com/.test(src), 'external icon CDN found in source');
 check(!/AggregateRating/.test(readFileSync(join(root, 'src/seo.js'), 'utf8')), 'AggregateRating found in SEO');
@@ -125,6 +154,10 @@ if (process.argv.includes('--dist')) {
     'index.html references unhashed or missing client assets');
   check(!existsSync(join(distDir, 'assets/app.js')), 'stale unhashed assets/app.js in dist');
   check(!/"rating"|"reviews"/.test(indexHtml), 'removed rating/reviews fields leaked into prerendered HTML');
+  for (const s of sponsors) {
+    check(indexHtml.includes(`href="${s.url}" target="_blank" rel="${s.rel}"`),
+      `index.html missing disclosed sponsor link for ${s.id}`);
+  }
 
   const expectedPages = 2 * (1 + data.categories.length + data.tools.length);
   const sitemap = readFileSync(join(distDir, 'sitemap.xml'), 'utf8');
@@ -156,4 +189,4 @@ if (errors.length) {
   process.exit(1);
 }
 const pages = 2 * (1 + data.categories.length + data.tools.length);
-console.log(`Check passed: ${data.tools.length} tools, ${Object.keys(iconLock.files).length} official icons, ${data.categories.length} categories, ${pages} SSG pages, ${pages} sitemap URLs.`);
+console.log(`Check passed: ${data.tools.length} tools, ${Object.keys(iconLock.files).length} official icons, ${data.categories.length} categories, ${sponsors.length} sponsors, ${pages} SSG pages, ${pages} sitemap URLs.`);

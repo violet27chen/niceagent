@@ -2,8 +2,20 @@
   "sourcePackage": "@lobehub/icons-static-svg",
   "version": "1.107.0",
   "files": {
+    "27capi.svg": {
+      "sha256": "455d2ec608ab873d867812cebd48d27990dc8af4695104144723844a7db6b049",
+      "source": "violet27chen/27capi@main:public/favicon.svg"
+    },
     "adobe-color.svg": {
       "sha256": "d82327c1338a20375971b53a2baa96486b7de3480c98894e7fbaaac44bc9528e",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
+    "aihubmix-color.svg": {
+      "sha256": "e0ba11dd4b14fce9df434604cb081749b8f3347392d263d7d6f291b81f113f7f",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
+    "aimlapi.svg": {
+      "sha256": "8999a0ce43c74ba42d7bd1ab7ba403be3af9a61f9318951200e34b0a654ae7f8",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
     "baichuan-color.svg": {
@@ -38,8 +50,16 @@
       "sha256": "ccd7e2a2c5ee3c15512353d63fd10dfa3cf82b88531220bd16ccb7eacedf2249",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
+    "codexproapi.svg": {
+      "sha256": "e289e3d7fec065f3252ec508a54dd4b043abcf22710852e7dba7eb0971ebdce9",
+      "source": "violet27chen/codexProapi@main:public/favicon.svg"
+    },
     "cogvideo-color.svg": {
       "sha256": "7350b358f815414a3700bd46bb51161b160f36ff6b8e09be9cd5ff6b0a526168",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
+    "cometapi-color.svg": {
+      "sha256": "069903c78f5f468da16bfb82ed1de0f74030904183f764b71deb0c7e94213c23",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
     "comfyui-color.svg": {
@@ -130,6 +150,10 @@
       "sha256": "4eae03ff55034b7d47b741c98691d95f950aa529a1511a13b2eee4f9e0c5799c",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
+    "llmapi-color.svg": {
+      "sha256": "56dacb19a1416b2e90488a190e9af9c73f33e7cdd7227072170affd89e31ca3c",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
     "lobehub-color.svg": {
       "sha256": "c1f8c90779d60a1d6da2d9153d33dfa2f53754c70e2b9d9ad3ed1a30437f6249",
       "source": "@lobehub/icons-static-svg@1.107.0"
@@ -144,6 +168,10 @@
     },
     "make-color.svg": {
       "sha256": "d259980db0fe9cf65fc592779942f7bb411f33f636c8ca5ffd0801dc04837dbf",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
+    "mcpso-color.svg": {
+      "sha256": "1633b2298955969982f898729caea55c22452205b44ba304a718abb0e18a781d",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
     "meshy-color.svg": {
@@ -162,6 +190,10 @@
       "sha256": "722f74b289d95486b43662fe24fa883b333701296f618406cd0ed502299170b6",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
+    "modelscope-color.svg": {
+      "sha256": "21841ddba0c560ad44c4def00a66f2a9b31703438ba390ea0b8e01cfbf39b5e4",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
     "monica-color.svg": {
       "sha256": "9e36f56b2691e107773e3c86f8e6a0152886210cf216817e04dcad6964ae97a7",
       "source": "@lobehub/icons-static-svg@1.107.0"
@@ -174,6 +206,10 @@
       "sha256": "057fc9acfc04cecffd8ca7fe3cf7cb3a48c0ba972a56a5c23f4389b3d612b689",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
+    "newapi-color.svg": {
+      "sha256": "b54496a735b49c4e5d7d1b5f00be9f33e0e4ef3f04a7c4c167dc9209dcae334b",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
     "notion.svg": {
       "sha256": "8ada8628489d6e2900ebf21d3643fe5d4566d0e59aba95a3df15b710caa00743",
       "source": "@lobehub/icons-static-svg@1.107.0"
@@ -184,6 +220,10 @@
     },
     "openhands-color.svg": {
       "sha256": "bd25a937147d458634203f802bb3d92a361696b3e62d9e77dd23a3682c048b02",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
+    "openrouter-color.svg": {
+      "sha256": "17bede1b89166f824ee06753dc526a3f5e18b769706deaab09d04a3a98de1a78",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
     "perplexity-color.svg": {
@@ -226,6 +266,10 @@
       "sha256": "dba3459264af7b4fffb5c4bfc909748e1ec1f122ffcaf0a8fbb626781888eaf2",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
+    "siliconcloud-color.svg": {
+      "sha256": "a02d8d7ccb81739fbc720e2e5daaf149013dd5088605dc2dce1b71df0784d424",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
     "spark-color.svg": {
       "sha256": "4068581452b808e4d9f8c5b43b42d324512d6801de26e57cf848125c28db85bc",
       "source": "@lobehub/icons-static-svg@1.107.0"
@@ -238,6 +282,10 @@
       "sha256": "f55afc0e6004c8854f76bd5bbcc0fce9fc0ed9316691d54fb02d088c24fab40d",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
+    "sub2api-color.svg": {
+      "sha256": "9abd0ad54fba3284d0fb8add6f5c2f10a19e2b7825e167a65a84f3f88c9f3762",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
     "trae-color.svg": {
       "sha256": "e7aca314ce71b8fa0a7aece005d585772bac24266fc6688cf398e622d4acaf02",
       "source": "@lobehub/icons-static-svg@1.107.0"
@@ -248,6 +296,10 @@
     },
     "vidu-color.svg": {
       "sha256": "66024ae1b72a813287a82bd02ee218258265386ef350c3995ca7bd966e36ec56",
+      "source": "@lobehub/icons-static-svg@1.107.0"
+    },
+    "worldrouter.svg": {
+      "sha256": "d2eb2ef74b6c342f106ce90dd7a088d42adab616cfd09b69e941ed2f342dba75",
       "source": "@lobehub/icons-static-svg@1.107.0"
     },
     "yuanbao-color.svg": {

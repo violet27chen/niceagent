@@ -11,9 +11,44 @@
       "en": "Global AI Agent Directory"
     },
     "description": {
-      "zh": "好用的智能体（niceagent）收录全球正在活跃运营的 AI Agent 与智能工具，按编程、写作、图像、视频、办公、设计等场景分类，帮助你快速发现、对比并直达最合适的 AI 产品。",
-      "en": "niceagent curates AI agents and intelligent tools that are actively running worldwide, organized by coding, writing, image, video, office and design, so you can quickly discover, compare and reach the right AI product."
-    }
+    "zh": "好用的智能体（niceagent）收录全球正在活跃运营的 AI Agent 与智能工具，按编程、写作、图像、视频、办公、设计与 API 中转聚合等场景分类，帮助你快速发现、对比并直达最合适的 AI 产品。",
+    "en": "niceagent curates AI agents and intelligent tools that are actively running worldwide, organized by coding, writing, image, video, office, design and API gateways, so you can quickly discover, compare and reach the right AI product."
+    },
+    "sponsors": [
+      {
+        "id": "codexproapi",
+        "name": "Codex Pro API",
+        "description": {
+          "zh": "作者开源项目：把 ChatGPT Codex 转为 OpenAI 兼容 API，多账号轮询与独立代理，适合 Cline / Cursor 复用。",
+          "en": "By the author: turn ChatGPT Codex into an OpenAI-compatible API with multi-account rotation and per-account proxies."
+        },
+        "url": "https://github.com/violet27chen/codexProapi",
+        "icon": "codexproapi",
+        "label": {
+          "zh": "作者项目",
+          "en": "By the author"
+        },
+        "rel": "sponsored nofollow noopener noreferrer"
+      },
+      {
+        "id": "27capi",
+        "name": {
+          "zh": "27c API",
+          "en": "27c API"
+        },
+        "description": {
+          "zh": "作者开源项目：OpenAI 兼容中转站，自带多用户、Key 管理、用量统计与余额计费，可自建部署。",
+          "en": "By the author: self-hostable OpenAI-compatible relay with multi-user accounts, key management, usage stats and billing."
+        },
+        "url": "https://github.com/violet27chen/27capi",
+        "icon": "27capi",
+        "label": {
+          "zh": "作者项目",
+          "en": "By the author"
+        },
+        "rel": "sponsored nofollow noopener noreferrer"
+      }
+    ]
   },
   "categories": [
     {
@@ -86,6 +121,17 @@
       "description": {
         "zh": "AI 辅助的 UI、品牌与平面设计工具，覆盖线框、配色、Logo 与原型生成。",
         "en": "AI-assisted UI, brand and graphic design tools — wireframes, palettes, logos and prototype generation."
+      }
+    },
+    {
+      "id": "gateway",
+      "name": {
+        "zh": "API 中转与聚合",
+        "en": "API Gateways"
+      },
+      "description": {
+        "zh": "统一接口调用多家大模型、自建或托管的中转网关与资源聚合站，方便用一个 Key 接入多模型。",
+        "en": "Unified gateways, API relays and aggregators for calling multiple AI models through one compatible endpoint."
       }
     }
   ],
@@ -1775,6 +1821,331 @@
         ]
       },
       "pricing": "Freemium"
+    },
+    {
+      "id": "codexproapi",
+      "name": "Codex Pro API",
+      "description": {
+        "zh": "将 ChatGPT Codex 暴露为 OpenAI 兼容 API，支持多账号轮询、故障转移、独立代理与 Web 管理面板，可接入 Cline、Cursor 等客户端，并可聚合上游提供商。",
+        "en": "Exposes ChatGPT Codex as an OpenAI-compatible API with multi-account round-robin, failover, per-account proxies and a web dashboard for Cline, Cursor and other clients."
+      },
+      "url": "https://github.com/violet27chen/codexProapi",
+      "category": "gateway",
+      "icon": "codexproapi",
+      "tags": {
+        "zh": [
+          "API 中转",
+          "Codex",
+          "多账号轮询",
+          "开源自部署"
+        ],
+        "en": [
+          "API Gateway",
+          "Codex",
+          "Round-robin",
+          "Self-hosted"
+        ]
+      },
+      "pricing": "Free"
+    },
+    {
+      "id": "27capi",
+      "name": {
+        "zh": "27c API",
+        "en": "27c API"
+      },
+      "description": {
+        "zh": "基于 Next.js 的 OpenAI 兼容 API 中转站，提供多用户、API Key 管理、Token 用量统计与余额计费，支持品牌定制与全跨域接入。",
+        "en": "Next.js-based OpenAI-compatible API relay with multi-user accounts, API key management, token usage tracking, balance billing and whitelabel branding."
+      },
+      "url": "https://github.com/violet27chen/27capi",
+      "category": "gateway",
+      "icon": "27capi",
+      "tags": {
+        "zh": [
+          "API 中转",
+          "OpenAI 兼容",
+          "多用户",
+          "开源自部署"
+        ],
+        "en": [
+          "API Gateway",
+          "OpenAI-compatible",
+          "Multi-user",
+          "Self-hosted"
+        ]
+      },
+      "pricing": "Free"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "description": {
+        "zh": "统一接口聚合上百家服务商与数百款大模型，提供 OpenAI 兼容端点、自动故障切换与按量付费。",
+        "en": "Unified gateway to hundreds of models from dozens of providers, with an OpenAI-compatible endpoint, automatic failover and pay-as-you-go pricing."
+      },
+      "url": "https://openrouter.ai",
+      "category": "gateway",
+      "icon": "openrouter-color",
+      "tags": {
+        "zh": [
+          "模型聚合",
+          "统一 API",
+          "自动容灾"
+        ],
+        "en": [
+          "Model Aggregator",
+          "Unified API",
+          "Failover"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "aihubmix",
+      "name": "AIHubMix",
+      "description": {
+        "zh": "面向开发者的多模型 API 聚合平台，统一兼容 OpenAI / Anthropic / Gemini 格式，支持多云自动切换与按量计费。",
+        "en": "Developer-focused model API gateway compatible with OpenAI, Anthropic and Gemini formats, offering multi-cloud routing and pay-as-you-go billing."
+      },
+      "url": "https://aihubmix.com",
+      "category": "gateway",
+      "icon": "aihubmix-color",
+      "tags": {
+        "zh": [
+          "模型聚合",
+          "多格式兼容",
+          "按量付费"
+        ],
+        "en": [
+          "Model Aggregator",
+          "Multi-format",
+          "Pay as you go"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "cometapi",
+      "name": "CometAPI",
+      "description": {
+        "zh": "通过单一 OpenAI 兼容 API 访问数百款 AI 模型，覆盖文本、图像与音视频生成，便于统一密钥与用量管理。",
+        "en": "Access hundreds of AI models across text, image, audio and video through one OpenAI-compatible API with unified keys and usage management."
+      },
+      "url": "https://www.cometapi.com",
+      "category": "gateway",
+      "icon": "cometapi-color",
+      "tags": {
+        "zh": [
+          "模型聚合",
+          "统一 API",
+          "多模态"
+        ],
+        "en": [
+          "Model Aggregator",
+          "Unified API",
+          "Multimodal"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "aimlapi",
+      "name": "AI/ML API",
+      "description": {
+        "zh": "面向应用与智能体的统一模型 API 服务，将多家服务商的能力收拢到兼容端点，支持按量调用。",
+        "en": "Unified model API for apps and agents, consolidating multiple providers behind a single compatible endpoint with usage-based billing."
+      },
+      "url": "https://aimlapi.com",
+      "category": "gateway",
+      "icon": "aimlapi",
+      "tags": {
+        "zh": [
+          "模型聚合",
+          "统一 API",
+          "开发者"
+        ],
+        "en": [
+          "Model Aggregator",
+          "Unified API",
+          "Developers"
+        ]
+      },
+      "pricing": "Paid"
+    },
+    {
+      "id": "siliconflow",
+      "name": {
+        "zh": "硅基流动 SiliconFlow",
+        "en": "SiliconFlow"
+      },
+      "description": {
+        "zh": "国内大模型 API 与 AI 云服务平台，提供主流开源模型的推理加速、Embedding 与模型托管服务。",
+        "en": "AI cloud and model API platform offering accelerated inference for popular open-weight models, embeddings and model hosting."
+      },
+      "url": "https://www.siliconflow.cn",
+      "category": "gateway",
+      "icon": "siliconcloud-color",
+      "tags": {
+        "zh": [
+          "模型 API",
+          "推理加速",
+          "国产平台"
+        ],
+        "en": [
+          "Model API",
+          "Fast Inference",
+          "China Platform"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "modelscope",
+      "name": {
+        "zh": "ModelScope 魔搭",
+        "en": "ModelScope"
+      },
+      "description": {
+        "zh": "阿里开源模型社区，提供模型库、数据集、推理 API 与魔搭创空间，适合快速试用与部署开源模型。",
+        "en": "Open-source model community with model hub, datasets, inference APIs and Spaces for trying and deploying open models."
+      },
+      "url": "https://modelscope.cn",
+      "category": "gateway",
+      "icon": "modelscope-color",
+      "tags": {
+        "zh": [
+          "模型社区",
+          "开源模型",
+          "推理 API"
+        ],
+        "en": [
+          "Model Hub",
+          "Open Source",
+          "Inference API"
+        ]
+      },
+      "pricing": "Freemium"
+    },
+    {
+      "id": "newapi",
+      "name": "New API",
+      "description": {
+        "zh": "开源自托管的 AI 模型网关，支持多渠道管理、令牌计费、额度控制与 OpenAI 兼容接口。",
+        "en": "Open-source self-hosted AI gateway with multi-channel routing, token billing, quota controls and OpenAI-compatible endpoints."
+      },
+      "url": "https://www.newapi.ai",
+      "category": "gateway",
+      "icon": "newapi-color",
+      "tags": {
+        "zh": [
+          "自建网关",
+          "开源",
+          "渠道管理"
+        ],
+        "en": [
+          "Self-hosted Gateway",
+          "Open Source",
+          "Channel Routing"
+        ]
+      },
+      "pricing": "Free"
+    },
+    {
+      "id": "llmapi",
+      "name": "LLMAPI",
+      "description": {
+        "zh": "企业级 LLM API 网关，将多家模型供应商统一为单一接口，便于密钥管理、路由与用量统计。",
+        "en": "Enterprise LLM API gateway unifying multiple model providers behind one endpoint for key management, routing and usage analytics."
+      },
+      "url": "https://llmapi.com",
+      "category": "gateway",
+      "icon": "llmapi-color",
+      "tags": {
+        "zh": [
+          "API 网关",
+          "统一接口",
+          "企业"
+        ],
+        "en": [
+          "API Gateway",
+          "Unified Endpoint",
+          "Enterprise"
+        ]
+      },
+      "pricing": "Paid"
+    },
+    {
+      "id": "sub2api",
+      "name": "Sub2API",
+      "description": {
+        "zh": "将订阅制 AI 服务转换为 OpenAI 兼容 API 的网关，便于在代码工具与自动化流程中复用订阅额度。",
+        "en": "API gateway that turns subscription-based AI services into OpenAI-compatible endpoints for use in coding tools and automation."
+      },
+      "url": "https://sub2api.com",
+      "category": "gateway",
+      "icon": "sub2api-color",
+      "tags": {
+        "zh": [
+          "订阅转 API",
+          "API 网关",
+          "OpenAI 兼容"
+        ],
+        "en": [
+          "Subscription to API",
+          "API Gateway",
+          "OpenAI-compatible"
+        ]
+      },
+      "pricing": "Paid"
+    },
+    {
+      "id": "worldrouter",
+      "name": "WorldRouter",
+      "description": {
+        "zh": "统一 API 路由服务，用一个密钥调用文本、图像与视频模型，并提供免订阅的按量计费方式。",
+        "en": "Unified API router for text, image and video models with a single key and pay-as-you-go access without subscriptions."
+      },
+      "url": "https://worldrouter.ai",
+      "category": "gateway",
+      "icon": "worldrouter",
+      "tags": {
+        "zh": [
+          "模型聚合",
+          "统一 API",
+          "多模态"
+        ],
+        "en": [
+          "Model Aggregator",
+          "Unified API",
+          "Multimodal"
+        ]
+      },
+      "pricing": "Paid"
+    },
+    {
+      "id": "mcpso",
+      "name": "MCP.so",
+      "description": {
+        "zh": "MCP 服务器发现与聚合目录，收录面向 Claude、Cursor 与各类 AI Agent 的工具服务器，方便检索与接入。",
+        "en": "Discovery and aggregator directory of MCP servers for Claude, Cursor and AI agents, making it easy to find and connect tools."
+      },
+      "url": "https://mcp.so",
+      "category": "gateway",
+      "icon": "mcpso-color",
+      "tags": {
+        "zh": [
+          "MCP 目录",
+          "聚合站",
+          "Agent 工具"
+        ],
+        "en": [
+          "MCP Directory",
+          "Aggregator",
+          "Agent Tools"
+        ]
+      },
+      "pricing": "Free"
     }
   ]
 }
