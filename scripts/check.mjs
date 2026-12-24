@@ -84,6 +84,7 @@ for (const rel of ['tools.js', 'categories.js', 'tools/[id].js']) {
 check(existsSync(join(root, '.agents/skills')), 'missing canonical .agents/skills');
 check(!existsSync(join(root, '.claude/skills')), 'duplicate .claude/skills still present');
 
+
 // Guard against regressions that broke production: removed data fields must never
 // be read again, and immutable client assets must use content-hashed filenames.
 const buildSrc = readFileSync(join(root, 'scripts/build.mjs'), 'utf8');
@@ -93,6 +94,18 @@ check(/Cache-Control:\s*public, max-age=0, must-revalidate/.test(headers),
   'HTML/default routes must not be cached long-term');
 check(/\/assets\/\*[\s\S]*?Cache-Control:\s*public, max-age=31536000, immutable/.test(headers),
   'hashed /assets/* must be immutable-cached');
+
+// SEO invariants: discovery files, verification support, canonical/hreflang, 404.
+const robots = readFileSync(join(root, 'public/robots.txt'), 'utf8');
+const seoSrc = readFileSync(join(root, 'src/seo.js'), 'utf8');
+check(/Sitemap:\s*https:\/\/niceagent\.cloud\/sitemap\.xml/.test(robots), 'robots.txt missing canonical Sitemap URL');
+check(!/User-agent:\s*\*[\s\S]*?Disallow:\s*\/\s*$/m.test(robots), 'robots.txt blocks all crawlers');
+check(wrangler.assets?.not_found_handling === '404-page' && existsSync(join(root, 'public/404.html')),
+  '404-page handling and public/404.html required');
+check(buildSrc.includes('generate-llms'), 'build must generate llms.txt');
+check(prerender.includes('google-site-verification') && prerender.includes('msvalidate.01')
+  && prerender.includes('baidu-site-verification'), 'missing search console verification meta support');
+check(seoSrc.includes('<lastmod>'), 'sitemap must include lastmod');
 const srcFiles = ['src', 'scripts/prerender.jsx'];
 function walkFiles(p) {
   return statSync(p).isDirectory() ? readdirSync(p).flatMap((f) => walkFiles(join(p, f))) : [p];
@@ -112,6 +125,30 @@ if (process.argv.includes('--dist')) {
     'index.html references unhashed or missing client assets');
   check(!existsSync(join(distDir, 'assets/app.js')), 'stale unhashed assets/app.js in dist');
   check(!/"rating"|"reviews"/.test(indexHtml), 'removed rating/reviews fields leaked into prerendered HTML');
+
+  const expectedPages = 2 * (1 + data.categories.length + data.tools.length);
+  const sitemap = readFileSync(join(distDir, 'sitemap.xml'), 'utf8');
+  check((sitemap.match(/<loc>/g) || []).length === expectedPages, 'sitemap <loc> count mismatch');
+  check((sitemap.match(/<lastmod>/g) || []).length === expectedPages, 'sitemap <lastmod> count mismatch');
+  check((sitemap.match(/xhtml:link/g) || []).length === expectedPages * 3, 'sitemap hreflang alternates incomplete');
+  check(readFileSync(join(distDir, 'robots.txt'), 'utf8').includes('Sitemap: https://niceagent.cloud/sitemap.xml'),
+    'dist/robots.txt missing Sitemap directive');
+  check(existsSync(join(distDir, '404.html')) && /noindex/.test(readFileSync(join(distDir, '404.html'), 'utf8')),
+    'dist/404.html missing or indexable');
+  const llms = readFileSync(join(distDir, 'llms.txt'), 'utf8');
+  check(data.tools.every((t) => llms.includes(t.url)), 'llms.txt missing some tool URLs');
+
+  for (const rel of walkFiles(distDir).filter((p) => p.endsWith('.html'))) {
+    const html = readFileSync(rel, 'utf8');
+    if (!rel.endsWith('404.html')) {
+      check(/<link rel="canonical" href="https:\/\/niceagent\.cloud\//.test(html),
+        `missing primary-domain canonical in ${rel}`);
+      check(/hreflang="(zh-Hans|en|x-default)"/.test(html), `missing hreflang in ${rel}`);
+      for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+        try { JSON.parse(m[1]); } catch { errors.push(`invalid JSON-LD in ${rel}`); }
+      }
+    }
+  }
 }
 
 if (errors.length) {

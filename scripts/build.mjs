@@ -1,6 +1,6 @@
 import esbuild from 'esbuild';
 import { rmSync, mkdirSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import { dirname, join } from 'path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -45,7 +45,7 @@ async function run() {
     target: 'node18',
     minify: false
   });
-  const mod = await import('file://' + prerenderOut);
+  const mod = await import(pathToFileURL(prerenderOut).href);
   await mod.run(distDir, assets);
   rmSync(prerenderOut, { force: true });
   rmSync(join(root, 'tmp'), { recursive: true, force: true });
@@ -65,6 +65,9 @@ async function run() {
   console.log('  public copied');
   mkdirSync(join(distDir, 'data'), { recursive: true });
   writeFileSync(join(distDir, 'data', 'links.json'), readFileSync(join(root, 'data/links.json')));
+  const { run: generateLlms } = await import(pathToFileURL(join(root, 'scripts/generate-llms.mjs')).href);
+  generateLlms(distDir);
+  console.log('  llms.txt generated');
 
   console.log('Build complete ->', distDir);
 }

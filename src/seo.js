@@ -115,15 +115,15 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       },
       {
         q: 'niceagent 会收录国产大模型工具吗？',
-        a: '会。除国际产品外，niceagent 也收录了 DeepSeek、Kimi、腾讯元宝、可灵、海螺等国产 AI 工具，覆盖中英文用户的不同需求。'
+        a: '会。除国际产品外，niceagent 也收录了 DeepSeek、Kimi、腾讯元宝、可灵 Kling、海螺 AI 等国产 AI 工具，覆盖中英文用户的不同需求。'
       },
       {
         q: '有哪些免费的 AI 编程助手？',
-        a: 'niceagent 收录了多个免费或 Freemium 模式的 AI 编程助手，如 GitHub Copilot（免费试用）、Cursor、Codeium 等，它们支持代码补全、重构、调试等功能。'
+        a: 'niceagent 收录了多个免费或 Freemium 模式的 AI 编程助手，如 GitHub Copilot、Cursor、Claude Code 与 Devin 等，它们支持代码补全、重构、调试等功能。'
       },
       {
         q: '如何选择适合的 AI 写作工具？',
-        a: '根据使用场景选择：长文写作推荐 Claude、ChatGPT；营销文案推荐 Jasper、Copy.ai；学术写作推荐 Notion AI、Grammarly。niceagent 提供按场景分类的工具简介与定价信息。'
+        a: '根据使用场景选择：长文写作推荐 Claude、ChatGPT；多语言与中文内容推荐 Qwen、智谱清言；文档整理推荐 Notion AI、DeepL。niceagent 提供按场景分类的工具简介与定价信息。'
       },
       {
         q: 'AI 图像生成工具有哪些？',
@@ -149,15 +149,15 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       },
       {
         q: 'Does niceagent include Chinese AI models?',
-        a: 'Yes. Alongside international products, niceagent lists Chinese AI tools such as DeepSeek, Kimi, Tencent Yuanbao, Kling and Hailuo, covering the needs of both Chinese and English users.'
+        a: 'Yes. Alongside international products, niceagent lists Chinese AI tools such as DeepSeek, Kimi, Tencent Yuanbao, Kling (可灵) and Hailuo (海螺 AI), covering the needs of both Chinese and English users.'
       },
       {
         q: 'What are some free AI coding assistants?',
-        a: 'niceagent lists several free or freemium AI coding assistants including GitHub Copilot (free trial), Cursor, Codeium, and others that support code completion, refactoring, and debugging.'
+        a: 'niceagent lists several free or freemium AI coding assistants including GitHub Copilot, Cursor, Claude Code and Devin, which support code completion, refactoring, and debugging.'
       },
       {
         q: 'How do I choose the right AI writing tool?',
-        a: 'Choose based on use case: for long-form writing try Claude or ChatGPT; for marketing copy try Jasper or Copy.ai; for academic writing try Notion AI or Grammarly. niceagent provides scene-based descriptions and pricing models.'
+        a: 'Choose based on use case: for long-form writing try Claude or ChatGPT; for multilingual and Chinese content try Qwen or Qingyan; for documents try Notion AI or DeepL. niceagent provides scene-based descriptions and pricing models.'
       },
       {
         q: 'What AI image generation tools are available?',
@@ -255,7 +255,7 @@ export function softwareAppJsonLd(tool, site, category, locale = DEFAULT_LOCALE)
 
 // Sitemap with per-URL hreflang alternates. Each application path emits one
 // <url> per locale, and every <url> advertises the full alternate set.
-export function buildSitemap(site, categories, tools) {
+export function buildSitemap(site, categories, tools, lastmod = new Date().toISOString().slice(0, 10)) {
   const appPaths = [
     { path: '/', changefreq: 'daily', priority: '1.0' },
     ...categories.map((c) => ({ path: `/category/${c.id}`, changefreq: 'weekly', priority: '0.8' })),
@@ -269,7 +269,7 @@ export function buildSitemap(site, categories, tools) {
       .join('\n');
     for (const loc of LOCALES) {
       blocks.push(
-        `  <url>\n    <loc>${localizedUrl(loc, path)}</loc>\n${alts}\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`
+        `  <url>\n    <loc>${localizedUrl(loc, path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alts}\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`
       );
     }
   }

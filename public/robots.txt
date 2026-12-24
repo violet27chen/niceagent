@@ -1,52 +1,12 @@
+# niceagent — open to all search and AI answer engines.
+# Note: Cloudflare "AI Crawl Control / Managed robots.txt" may prepend its own
+# Disallow rules here. Disable those overrides in the Cloudflare dashboard,
+# otherwise crawlers such as Baiduspider and GPTBot will be blocked.
+# See DEPLOY.md § 搜索引擎收录.
+
 User-agent: *
 Allow: /
-
-# AI search engine crawlers — allow, with a gentle crawl delay.
-User-agent: GPTBot
-Allow: /
 Crawl-delay: 1
-
-User-agent: CCBot
-Allow: /
-Crawl-delay: 1
-
-User-agent: anthropic-ai
-Allow: /
-Crawl-delay: 1
-
-User-agent: anthropic-ai/0.1
-Allow: /
-Crawl-delay: 1
-
-User-agent: PerplexityBot
-Allow: /
-Crawl-delay: 1
-
-User-agent: PerplexityBot/1.0
-Allow: /
-Crawl-delay: 1
-
-User-agent: Google-Extended
-Allow: /
-Crawl-delay: 1
-
-User-agent: ChatGPT-User
-Allow: /
-Crawl-delay: 1
-
-User-agent: Claude-Web
-Allow: /
-Crawl-delay: 1
-
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-User-agent: FacebookBot
-Allow: /
-Crawl-delay: 1
-
-# Disallow common bot paths
 Disallow: /tmp/
 Disallow: /node_modules/
 Disallow: /.git/

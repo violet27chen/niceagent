@@ -38,8 +38,9 @@ dist/
 ├─ assets/app-<hash>.js/css   # 内容哈希客户端包（hydration + GSAP + 设计系统）
 ├─ icons/*.svg                # 自托管官方品牌 SVG（哈希锁定）
 ├─ data/links.json            # 工具数据集
-├─ robots.txt  _headers  _redirects  icon.png  manifest.json
-└─ sitemap.xml                # 154 条 URL（2 语言 × 77 路径），均使用主域名
+├─ robots.txt  _headers  _redirects  icon.png  manifest.json  404.html
+├─ llms.txt                   # AI 搜索引擎 / LLM 纯文本目录索引（70 款工具）
+└─ sitemap.xml                # 154 条 URL（2 语言 × 77 路径），含 lastmod 与 hreflang
 ```
 
 > `dist/` 与 `node_modules/` 已在 `.gitignore` 中忽略，无需提交。
@@ -53,7 +54,7 @@ dist/
 3. 或在 Cloudflare Dashboard → **Workers & Pages** 创建 Worker 并连接 Git 仓库，构建命令 `npm run build`、部署命令 `npx wrangler deploy`、Node.js 版本 **22**。
 4. 先验证 `*.workers.dev` 预览地址的页面、图标与 JSON-LD，再绑定自定义域名。
 
-`wrangler.jsonc` 关键配置：`assets.directory = "dist"`、`assets.not_found_handling = "none"`（未知路径返回真实 404，避免 soft 404；合法枚举为 `single-page-application`、`404-page`、`none`）、`compatibility_flags = ["nodejs_compat"]`。
+`wrangler.jsonc` 关键配置：`assets.directory = "dist"`、`assets.not_found_handling = "404-page"`（未知路径返回真实 404 状态码并展示 `public/404.html`，避免 soft 404；合法枚举为 `single-page-application`、`404-page`、`none`）、`compatibility_flags = ["nodejs_compat"]`。
 
 ---
 
@@ -80,17 +81,66 @@ dist/
 **自定义域名绑定**：在 Worker 的 **Settings → Domains & Routes** 添加 `niceagent.cloud` 与 `agent.qiyuan.icu`，按提示完成 DNS 与证书签发；两个域名均开启 **Always Use HTTPS**。
 
 > 验证：`curl -I https://agent.qiyuan.icu/category/image` 应返回 `301` 且 `Location: https://niceagent.cloud/category/image`。
+> **实测提醒**：截至 2026-12-24，该地址仍返回 `307 Location: /category/image/`（静态资源自动补斜杠，规则未生效或优先级不足）。请确认 Redirect Rule 已保存并启用、且 catch-all 规则优先级高于 Assets 的默认重定向；否则搜索引擎会把两个域名当作重复站点。
 
 ---
 
-## 五、AI-SEO 校验清单
+## 五、搜索引擎收录（必做清单）
 
-- [ ] `https://niceagent.cloud/robots.txt` 含 `Sitemap:` 及 AI 爬虫放行规则。
-- [ ] `https://niceagent.cloud/sitemap.xml` 含 **154** 条 `<loc>`，全部使用主域名（2 语言 × [首页 + 6 分类 + 70 工具]）。
-- [ ] 首页 HTML `<head>` 含 `Organization` / `WebSite` / `FAQPage` JSON-LD，且 `SearchAction` 指向的 `?q=` 可被前端正确读取。
-- [ ] 工具详情页含 `SoftwareApplication` + `BreadcrumbList` JSON-LD；`Offer` 仅对 `Free` 工具写 `price: "0"`，其余只写定价描述；**不输出虚构的 `AggregateRating`**。
-- [ ] `_headers` 已下发安全响应头、HTML 的 `max-age=0, must-revalidate` 与哈希 `/assets/*` 长缓存。
-- [ ] 在 Google Search Console / Bing Webmaster 提交 `https://niceagent.cloud/sitemap.xml`。
+站内已就绪，并由 `npm test` / `npm run build` 自动校验：
+
+- 154 个 SSG 页面（中英双语），`<title>` / `<meta description>` 全部唯一，主域名 canonical + `zh-Hans` / `en` / `x-default` hreflang。
+- `sitemap.xml`：154 条 URL，含 `<lastmod>` 与完整 hreflang 交替链接。
+- `Organization` / `WebSite(SearchAction)` / `FAQPage` / `CollectionPage` / `SoftwareApplication` / `BreadcrumbList` JSON-LD，无虚构 `AggregateRating`；详情页含同分类工具内链。
+- `robots.txt` 放行全部搜索引擎与 AI 搜索爬虫并声明 Sitemap；真实 404 页面（`noindex`）；`llms.txt` 纯文本目录索引。
+- `_headers` 下发 HTML `max-age=0, must-revalidate` 与哈希 `/assets/*` 长缓存。
+
+### 1. Cloudflare 面板：解除托管 robots.txt 拦截（最关键）
+
+Cloudflare 的 **AI Crawl Control / Managed robots.txt** 会在 `public/robots.txt` 之前注入托管规则；截至 2026-12-24 实测线上返回 `Baiduspider: Disallow: /`、`GPTBot: Disallow: /`、`ClaudeBot: Disallow: /`、`CCBot: Disallow: /`、`Google-Extended: Disallow: /` 等，会导致百度与 AI 搜索无法抓取。**仓库内的 `Allow: /` 无法覆盖这些规则**，必须在控制台处理：
+
+1. 打开 Cloudflare Dashboard → 选中 `niceagent.cloud` zone → **Security → AI Crawl Control**（部分账户在 **Security → Bots → Managed robots.txt**）。
+2. 关闭托管 `Disallow` 规则，或把 `Baiduspider`、`GPTBot`、`ClaudeBot`、`CCBot`、`anthropic-ai`、`Google-Extended`、`PerplexityBot`、`GoogleOther` 全部设为 **Allow**。
+3. 验证：`curl -s https://niceagent.cloud/robots.txt | grep -A1 -E '^(User-agent: (Baiduspider|GPTBot|ClaudeBot)|Content-Signal)'` 不应再出现 `Disallow: /`。
+
+### 2. 站点所有权验证（一次性，拿到 token 后填配置）
+
+预渲染器支持三种 meta 验证标签。在 `data/links.json` 的 `site` 下添加 `verification` 对象后重新部署即可，无需改代码：
+
+```json
+"verification": {
+  "google": "GSC 给的 google-site-verification token",
+  "bing": "Bing 给的 msvalidate.01 token",
+  "baidu": "百度给的 baidu-site-verification token"
+}
+```
+
+- **Google Search Console**：https://search.google.com/search-console → 添加资源 `https://niceagent.cloud/` → HTML 标签验证。
+- **Bing Webmaster Tools**：https://www.bing.com/webmasters → 可从 GSC 一键导入，或 HTML 标签验证。
+- **百度搜索资源平台**：https://ziyuan.baidu.com → 添加网站 → 文件验证 / meta 标签验证。
+
+也可把平台提供的验证文件（`google*.html`、`BingSiteAuth.xml`、`baidu_verify_*.html`）直接放进 `public/`，构建会自动复制到 `dist/` 根目录。
+
+### 3. 提交 sitemap（验证所有权后立即执行）
+
+| 平台 | 入口 | 提交值 |
+|------|------|--------|
+| Google | Search Console → Sitemaps | `https://niceagent.cloud/sitemap.xml` |
+| Bing | Webmaster Tools → Sitemaps | `https://niceagent.cloud/sitemap.xml` |
+| 百度 | 搜索资源平台 → 普通收录 → sitemap | `https://niceagent.cloud/sitemap.xml` |
+| Yandex（可选） | Webmaster → Site maps | `https://niceagent.cloud/sitemap.xml` |
+
+### 4. 发布后自检命令
+
+```bash
+curl -sI https://niceagent.cloud/ | grep -iE 'HTTP/|cache-control|x-robots-tag'
+curl -s https://niceagent.cloud/robots.txt | tail -3
+curl -s https://niceagent.cloud/sitemap.xml | grep -c '<loc>'       # 154
+curl -s https://niceagent.cloud/sitemap.xml | grep -c '<lastmod>'   # 154
+curl -s https://niceagent.cloud/llms.txt | grep -c 'niceagent.cloud/tool/'
+curl -sI https://niceagent.cloud/nonexistent-test-xyz | grep -i HTTP/  # 404
+curl -sI https://agent.qiyuan.icu/category/image | grep -iE 'HTTP/|location:'  # 期望 301
+```
 
 ---
 

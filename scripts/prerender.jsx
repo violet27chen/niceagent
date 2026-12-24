@@ -49,6 +49,15 @@ function doc({ locale, title, description, jsonLd, bodyHtml, initial, canonical,
     .join('\n');
   const ogLocale = locale === 'en' ? 'en_US' : 'zh_CN';
   const ogAlt = locale === 'en' ? 'zh_CN' : 'en_US';
+  // Optional ownership-verification tokens: populate data/site.verification
+  // (google / bing / baidu) after obtaining tokens from each webmaster console.
+  const ver = initial.data.site?.verification || {};
+  const esc = (s) => String(s).replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const verificationTags = [
+    ver.google && `<meta name="google-site-verification" content="${esc(ver.google)}" />`,
+    ver.bing && `<meta name="msvalidate.01" content="${esc(ver.bing)}" />`,
+    ver.baidu && `<meta name="baidu-site-verification" content="${esc(ver.baidu)}" />`
+  ].filter(Boolean).join('\n');
   return `<!doctype html>
 <html lang="${htmlLang(locale)}">
 <head>
@@ -79,6 +88,7 @@ ${alternates}
 <link rel="apple-touch-icon" href="/icon.png" sizes="512x512" />
 <link rel="manifest" href="/manifest.json" />
 <meta name="theme-color" content="#fbfbfc" />
+${verificationTags}
 <meta name="ai-agent" content="niceagent - AI Agent Directory" />
 <meta name="ai-topic" content="AI Agents, AI Tools, Artificial Intelligence" />
 <meta name="ai-category" content="${appPath === '/' ? 'AI Directory' : (appPath.startsWith('/category/') ? 'AI Category' : 'AI Tool')}" />

@@ -15,7 +15,7 @@
 - **70 款真实产品 / 6 大分类**：编程助手、内容创作、图像生成、视频制作、办公效率、设计工具。
 - **服务端渲染（SSG）**：70 张卡片与详情页在构建期烘焙进 HTML，首屏即内容，利于抓取与分享；中英双语共 154 页 + `sitemap.xml`。
 - **GSAP 动效**：卡片入场、悬停微动与分类切换均有动画，尊重 `prefers-reduced-motion`。
-- **AI-SEO 友好**：每页注入 `WebSite` / `FAQPage` / `CollectionPage` / `BreadcrumbList` / `SoftwareApplication` JSON-LD（含真实定价描述，不含虚构评分），独立 `sitemap.xml`、`robots.txt`、`_headers`、`_redirects`。
+- **搜索引擎 / AI-SEO 友好**：每页注入 `Organization` / `WebSite` / `FAQPage` / `CollectionPage` / `BreadcrumbList` / `SoftwareApplication` JSON-LD（含真实定价描述，不含虚构评分），`sitemap.xml` 含 `lastmod` 与 hreflang，另配 `robots.txt`、`404.html`、`llms.txt`、`_headers`、`_redirects`，并支持在 `data/links.json` 的 `site.verification` 配置 Google / Bing / 百度站点验证标签（详见 `DEPLOY.md` § 五）。
 - **双域名 301 策略**：主域 `niceagent.cloud` 归集全部 SEO 权重，辅助域 `agent.qiyuan.icu` 保留路径跳转。
 - **零密钥、零外部图标 CDN**：全部品牌 SVG 取自官方图标包 `@lobehub/icons-static-svg` 1.107.0（Ideogram 为仓库内官方标志），自托管于 `public/icons/`，并由 `icons-lock.json` 记录 SHA-256 哈希；`npm test` 会校验每个图标与官方原件完全一致，禁止自绘或替换。
 
@@ -66,7 +66,7 @@ niceagent/
 │  └─ serve.mjs / dev.mjs / preview.mjs
 ├─ public/
 │  ├─ icons/                  # 自托管官方品牌 SVG
-│  └─ robots.txt / _headers / _redirects / icon.png / manifest.json
+│  └─ robots.txt / _headers / _redirects / icon.png / manifest.json / 404.html
 ├─ icons-lock.json            # 官方图标 SHA-256 锁文件（npm test 校验）
 ├─ functions/api/             # 可选 API 示例（当前静态部署不参与，见 DEPLOY.md § 六）
 ├─ .github/workflows/ci.yml   # CI：npm ci → npm test → npm run build
