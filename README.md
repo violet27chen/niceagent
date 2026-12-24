@@ -12,12 +12,12 @@
 
 ## 特性
 
-- **83 款真实产品 / 7 大分类**：编程助手、内容创作、图像生成、视频制作、办公效率、设计工具、API 中转与聚合。
-- **服务端渲染（SSG）**：83 张卡片与详情页在构建期烘焙进 HTML，首屏即内容，利于抓取与分享；中英双语共 182 页 + `sitemap.xml`。
+- **81 款真实产品 / 7 大分类**：编程助手、内容创作、图像生成、视频制作、办公效率、设计工具、API 中转与聚合。
+- **服务端渲染（SSG）**：81 张卡片与详情页在构建期烘焙进 HTML，首屏即内容，利于抓取与分享；中英双语共 178 页 + `sitemap.xml`。
 - **GSAP 动效**：卡片入场、悬停微动与分类切换均有动画，尊重 `prefers-reduced-motion`。
 - **搜索引擎 / AI-SEO 友好**：每页注入 `Organization` / `WebSite` / `FAQPage` / `CollectionPage` / `BreadcrumbList` / `SoftwareApplication` JSON-LD（含真实定价描述，不含虚构评分），`sitemap.xml` 含 `lastmod` 与 hreflang，另配 `robots.txt`、`404.html`、`llms.txt`、`_headers`、`_redirects`，并支持在 `data/links.json` 的 `site.verification` 配置 Google / Bing / 百度站点验证标签（详见 `DEPLOY.md` § 五）。
 - **双域名 301 策略**：主域 `niceagent.cloud` 归集全部 SEO 权重，辅助域 `agent.qiyuan.icu` 保留路径跳转。
-- **零密钥、零外部图标 CDN**：全部品牌 SVG 取自官方图标包 `@lobehub/icons-static-svg` 1.107.0（Ideogram 与 `codexProapi` / `27capi` 使用各自项目官方标志），自托管于 `public/icons/`，并由 `icons-lock.json` 记录 SHA-256 哈希与来源；`npm test` 会校验每个图标与官方原件完全一致，禁止自绘或替换。
+- **零密钥、零外部图标 CDN**：全部品牌 SVG 取自官方图标包 `@lobehub/icons-static-svg` 1.107.0（Ideogram 使用项目官方仓库标志），自托管于 `public/icons/`，并由 `icons-lock.json` 记录 SHA-256 哈希与来源；`npm test` 会校验每个图标与官方原件完全一致，禁止自绘或替换。
 - **可配置的精选 / 赞助位**：`site.sponsors` 在首页与详情页以独立区块 SSG 直出，强制 `rel="sponsored nofollow noopener noreferrer"` 与可见披露标签，不污染 JSON-LD 与工具官网链接。
 
 ---
@@ -42,7 +42,7 @@ Node.js 22（见 `.node-version`）。
 npm ci           # 按 lockfile 安装依赖
 npm test         # 校验数据集、图标与配置一致性
 npm run dev      # 本地开发：构建一次 + 监听 src/data 自动重建，端口 5173
-npm run build    # 生产构建，输出到 dist/（182 个 HTML + sitemap + llms.txt）
+npm run build    # 生产构建，输出到 dist/（178 个 HTML + sitemap + llms.txt）
 npm run preview  # 预览 dist/ 产物，端口 4173（接近 Cloudflare 行为）
 ```
 
@@ -107,16 +107,16 @@ niceagent/
 
 ## 精选 / 赞助位
 
-在 `data/links.json` 的 `site.sponsors` 数组中增减条目即可控制首页与详情页的推广位（设为 `[]` 即关闭）：
+在 `data/links.json` 的 `site.sponsors` 数组中增减条目即可控制首页与详情页的推广位（当前为 `[]`，即关闭）：
 
 ```json
 {
-  "id": "codexproapi",
-  "name": "Codex Pro API",
+  "id": "example-sponsor",
+  "name": "Example",
   "description": { "zh": "中文简介", "en": "English description" },
-  "url": "https://github.com/violet27chen/codexProapi",
-  "icon": "codexproapi",
-  "label": { "zh": "作者项目", "en": "By the author" },
+  "url": "https://example.com",
+  "icon": "example-color",
+  "label": { "zh": "赞助", "en": "Sponsored" },
   "rel": "sponsored nofollow noopener noreferrer"
 }
 ```

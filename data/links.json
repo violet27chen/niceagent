@@ -14,41 +14,7 @@
     "zh": "好用的智能体（niceagent）收录全球正在活跃运营的 AI Agent 与智能工具，按编程、写作、图像、视频、办公、设计与 API 中转聚合等场景分类，帮助你快速发现、对比并直达最合适的 AI 产品。",
     "en": "niceagent curates AI agents and intelligent tools that are actively running worldwide, organized by coding, writing, image, video, office, design and API gateways, so you can quickly discover, compare and reach the right AI product."
     },
-    "sponsors": [
-      {
-        "id": "codexproapi",
-        "name": "Codex Pro API",
-        "description": {
-          "zh": "作者开源项目：把 ChatGPT Codex 转为 OpenAI 兼容 API，多账号轮询与独立代理，适合 Cline / Cursor 复用。",
-          "en": "By the author: turn ChatGPT Codex into an OpenAI-compatible API with multi-account rotation and per-account proxies."
-        },
-        "url": "https://github.com/violet27chen/codexProapi",
-        "icon": "codexproapi",
-        "label": {
-          "zh": "作者项目",
-          "en": "By the author"
-        },
-        "rel": "sponsored nofollow noopener noreferrer"
-      },
-      {
-        "id": "27capi",
-        "name": {
-          "zh": "27c API",
-          "en": "27c API"
-        },
-        "description": {
-          "zh": "作者开源项目：OpenAI 兼容中转站，自带多用户、Key 管理、用量统计与余额计费，可自建部署。",
-          "en": "By the author: self-hostable OpenAI-compatible relay with multi-user accounts, key management, usage stats and billing."
-        },
-        "url": "https://github.com/violet27chen/27capi",
-        "icon": "27capi",
-        "label": {
-          "zh": "作者项目",
-          "en": "By the author"
-        },
-        "rel": "sponsored nofollow noopener noreferrer"
-      }
-    ]
+    "sponsors": []
   },
   "categories": [
     {
@@ -1821,61 +1787,6 @@
         ]
       },
       "pricing": "Freemium"
-    },
-    {
-      "id": "codexproapi",
-      "name": "Codex Pro API",
-      "description": {
-        "zh": "将 ChatGPT Codex 暴露为 OpenAI 兼容 API，支持多账号轮询、故障转移、独立代理与 Web 管理面板，可接入 Cline、Cursor 等客户端，并可聚合上游提供商。",
-        "en": "Exposes ChatGPT Codex as an OpenAI-compatible API with multi-account round-robin, failover, per-account proxies and a web dashboard for Cline, Cursor and other clients."
-      },
-      "url": "https://github.com/violet27chen/codexProapi",
-      "category": "gateway",
-      "icon": "codexproapi",
-      "tags": {
-        "zh": [
-          "API 中转",
-          "Codex",
-          "多账号轮询",
-          "开源自部署"
-        ],
-        "en": [
-          "API Gateway",
-          "Codex",
-          "Round-robin",
-          "Self-hosted"
-        ]
-      },
-      "pricing": "Free"
-    },
-    {
-      "id": "27capi",
-      "name": {
-        "zh": "27c API",
-        "en": "27c API"
-      },
-      "description": {
-        "zh": "基于 Next.js 的 OpenAI 兼容 API 中转站，提供多用户、API Key 管理、Token 用量统计与余额计费，支持品牌定制与全跨域接入。",
-        "en": "Next.js-based OpenAI-compatible API relay with multi-user accounts, API key management, token usage tracking, balance billing and whitelabel branding."
-      },
-      "url": "https://github.com/violet27chen/27capi",
-      "category": "gateway",
-      "icon": "27capi",
-      "tags": {
-        "zh": [
-          "API 中转",
-          "OpenAI 兼容",
-          "多用户",
-          "开源自部署"
-        ],
-        "en": [
-          "API Gateway",
-          "OpenAI-compatible",
-          "Multi-user",
-          "Self-hosted"
-        ]
-      },
-      "pricing": "Free"
     },
     {
       "id": "openrouter",

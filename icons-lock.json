@@ -2,10 +2,6 @@
   "sourcePackage": "@lobehub/icons-static-svg",
   "version": "1.107.0",
   "files": {
-    "27capi.svg": {
-      "sha256": "455d2ec608ab873d867812cebd48d27990dc8af4695104144723844a7db6b049",
-      "source": "violet27chen/27capi@main:public/favicon.svg"
-    },
     "adobe-color.svg": {
       "sha256": "d82327c1338a20375971b53a2baa96486b7de3480c98894e7fbaaac44bc9528e",
       "source": "@lobehub/icons-static-svg@1.107.0"
@@ -49,10 +45,6 @@
     "codegeex-color.svg": {
       "sha256": "ccd7e2a2c5ee3c15512353d63fd10dfa3cf82b88531220bd16ccb7eacedf2249",
       "source": "@lobehub/icons-static-svg@1.107.0"
-    },
-    "codexproapi.svg": {
-      "sha256": "e289e3d7fec065f3252ec508a54dd4b043abcf22710852e7dba7eb0971ebdce9",
-      "source": "violet27chen/codexProapi@main:public/favicon.svg"
     },
     "cogvideo-color.svg": {
       "sha256": "7350b358f815414a3700bd46bb51161b160f36ff6b8e09be9cd5ff6b0a526168",

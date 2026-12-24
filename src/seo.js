@@ -131,7 +131,7 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       },
       {
         q: '有哪些好用的 AI API 中转与聚合平台？',
-        a: '常见选择包括 OpenRouter、AIHubMix、硅基流动 SiliconFlow、ModelScope 魔搭与 New API，它们通过 OpenAI 兼容接口统一接入多家模型；本站也收录了作者开源的 Codex Pro API 与 27c API，便于自建部署。'
+        a: '常见选择包括 OpenRouter、AIHubMix、硅基流动 SiliconFlow、ModelScope 魔搭与 New API，它们通过 OpenAI 兼容接口统一接入多家模型，并提供自动故障切换、按量计费或自建部署能力。'
       },
       {
         q: '什么是 AI Agent？',
@@ -169,7 +169,7 @@ export function faqJsonLd(locale = DEFAULT_LOCALE) {
       },
       {
         q: 'Which AI API gateways and model aggregators are worth using?',
-        a: 'Popular options include OpenRouter, AIHubMix, SiliconFlow, ModelScope and New API, which expose multiple providers through an OpenAI-compatible endpoint. The directory also lists the author\'s open-source Codex Pro API and 27c API for self-hosting.'
+        a: 'Popular options include OpenRouter, AIHubMix, SiliconFlow, ModelScope and New API, which expose multiple providers through an OpenAI-compatible endpoint with automatic failover, pay-as-you-go billing or self-hosted deployment.'
       },
       {
         q: 'What is an AI Agent?',
