@@ -53,7 +53,7 @@ dist/
 3. 或在 Cloudflare Dashboard → **Workers & Pages** 创建 Worker 并连接 Git 仓库，构建命令 `npm run build`、部署命令 `npx wrangler deploy`、Node.js 版本 **22**。
 4. 先验证 `*.workers.dev` 预览地址的页面、图标与 JSON-LD，再绑定自定义域名。
 
-`wrangler.jsonc` 关键配置：`assets.directory = "dist"`、`assets.not_found_handling = "404"`（未知路径返回真实 404，避免 soft 404）、`compatibility_flags = ["nodejs_compat"]`。
+`wrangler.jsonc` 关键配置：`assets.directory = "dist"`、`assets.not_found_handling = "none"`（未知路径返回真实 404，避免 soft 404；合法枚举为 `single-page-application`、`404-page`、`none`）、`compatibility_flags = ["nodejs_compat"]`。
 
 ---
 

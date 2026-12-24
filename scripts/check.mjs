@@ -9,6 +9,8 @@ const data = JSON.parse(readFileSync(join(root, 'data/links.json'), 'utf8'));
 const iconLock = JSON.parse(readFileSync(join(root, 'icons-lock.json'), 'utf8'));
 const manifest = JSON.parse(readFileSync(join(root, 'public/manifest.json'), 'utf8'));
 const prerender = readFileSync(join(root, 'scripts/prerender.jsx'), 'utf8');
+const wranglerRaw = readFileSync(join(root, 'wrangler.jsonc'), 'utf8');
+const wrangler = JSON.parse(wranglerRaw.replace(/^\s*\/\/.*$/gm, ''));
 const errors = [];
 const check = (cond, msg) => { if (!cond) errors.push(msg); };
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
@@ -65,6 +67,9 @@ const src = ['src/App.jsx', 'src/components/BrandIcon.jsx', 'src/components/Tool
 check(!/unpkg\.com|jsdelivr\.net|cdnjs\.cloudflare\.com/.test(src), 'external icon CDN found in source');
 check(!/AggregateRating/.test(readFileSync(join(root, 'src/seo.js'), 'utf8')), 'AggregateRating found in SEO');
 check(manifest.theme_color === '#fbfbfc', 'manifest theme_color mismatch');
+check(['single-page-application', '404-page', 'none'].includes(wrangler.assets?.not_found_handling),
+  'wrangler.jsonc assets.not_found_handling must be one of single-page-application | 404-page | none');
+check(wrangler.assets?.directory === 'dist', 'wrangler.jsonc assets.directory must be "dist"');
 check((prerender.match(/apple-touch-icon/g) || []).length === 1, 'duplicate apple-touch-icon in prerender');
 const fnDir = join(root, 'functions/api');
 for (const rel of ['tools.js', 'categories.js', 'tools/[id].js']) {
