@@ -57,8 +57,10 @@ for (const t of data.tools) {
 check(Boolean(iconLock.files['github.svg']), 'missing github.svg in icons-lock.json');
 for (const file of readdirSync(join(root, 'public/icons'))) {
   if (!file.endsWith('.svg')) continue;
+  const raw = readFileSync(join(root, 'public/icons', file));
+  check(!raw.includes(13), `CRLF in ${file}: line-ending rewrite breaks hash lock (see .gitattributes)`);
   const locked = iconLock.files[file];
-  check(Boolean(locked) && sha256(readFileSync(join(root, 'public/icons', file))) === locked.sha256,
+  check(Boolean(locked) && sha256(raw) === locked.sha256,
     `unlocked or modified icon: ${file}`);
 }
 

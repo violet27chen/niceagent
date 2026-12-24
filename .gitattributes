@@ -1,0 +1,3 @@
+# Official brand SVGs are hashed byte-for-byte in icons-lock.json.
+# Disable Git line-ending conversion so Windows/macOS/Linux checkouts match.
+*.svg -text
